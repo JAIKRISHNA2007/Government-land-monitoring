@@ -1,0 +1,110 @@
+{
+  "site": "L15-0361E-1300N_1446_2989_13",
+  "split": "train",
+  "source": "https://earth-search.aws.element84.com/v1/collections/sentinel-2-c1-l2a",
+  "windows": [
+    {
+      "months": [
+        "2018_05",
+        "2018_06",
+        "2018_07"
+      ],
+      "full_grid_same_mgrs_items": 16,
+      "distinct_dates": 16,
+      "source_item_ids": [
+        "S2B_T11TNJ_20180603T183037_L2A",
+        "S2A_T11TNJ_20180718T183122_L2A",
+        "S2A_T11TNJ_20180728T183146_L2A",
+        "S2A_T11TNJ_20180529T184206_L2A",
+        "S2B_T11TNJ_20180613T183733_L2A",
+        "S2B_T11TNJ_20180626T183946_L2A",
+        "S2A_T11TNJ_20180708T183656_L2A",
+        "S2A_T11TNJ_20180608T183731_L2A",
+        "S2A_T11TNJ_20180701T184230_L2A",
+        "S2A_T11TNJ_20180601T184245_L2A",
+        "S2A_T11TNJ_20180621T184823_L2A",
+        "S2A_T11TNJ_20180611T184746_L2A",
+        "S2B_T11TNJ_20180606T185001_L2A",
+        "S2A_T11TNJ_20180721T185128_L2A",
+        "S2B_T11TNJ_20180616T184821_L2A",
+        "S2A_T11TNJ_20180731T184407_L2A"
+      ]
+    },
+    {
+      "months": [
+        "2019_05",
+        "2019_06",
+        "2019_07"
+      ],
+      "full_grid_same_mgrs_items": 37,
+      "distinct_dates": 37,
+      "source_item_ids": [
+        "S2A_T11TNJ_20190613T183933_L2A",
+        "S2B_T11TNJ_20190721T184610_L2A",
+        "S2B_T11TNJ_20190711T184032_L2A",
+        "S2B_T11TNJ_20190728T183236_L2A",
+        "S2B_T11TNJ_20190731T184118_L2A",
+        "S2A_T11TNJ_20190706T184151_L2A",
+        "S2B_T11TNJ_20190502T184154_L2A",
+        "S2B_T11TNJ_20190611T184044_L2A",
+        "S2A_T11TNJ_20190504T183243_L2A",
+        "S2A_T11TNJ_20190507T185033_L2A",
+        "S2B_T11TNJ_20190618T184014_L2A",
+        "S2B_T11TNJ_20190512T184617_L2A",
+        "S2A_T11TNJ_20190713T183356_L2A",
+        "S2B_T11TNJ_20190718T183418_L2A",
+        "S2B_T11TNJ_20190701T184310_L2A",
+        "S2A_T11TNJ_20190623T183717_L2A",
+        "S2A_T11TNJ_20190703T184029_L2A",
+        "S2B_T11TNJ_20190601T184216_L2A",
+        "S2A_T11TNJ_20190616T185133_L2A",
+        "S2A_T11TNJ_20190626T184541_L2A",
+        "S2A_T11TNJ_20190514T183250_L2A",
+        "S2A_T11TNJ_20190603T183929_L2A",
+        "S2B_T11TNJ_20190509T183403_L2A",
+        "S2A_T11TNJ_20190527T184435_L2A",
+        "S2B_T11TNJ_20190608T183120_L2A",
+        "S2B_T11TNJ_20190529T183605_L2A",
+        "S2B_T11TNJ_20190621T184302_L2A",
+        "S2A_T11TNJ_20190606T184137_L2A",
+        "S2A_T11TNJ_20190524T183901_L2A",
+        "S2B_T11TNJ_20190708T182955_L2A",
+        "S2A_T11TNJ_20190716T184625_L2A",
+        "S2A_T11TNJ_20190723T183903_L2A",
+        "S2B_T11TNJ_20190522T184701_L2A",
+        "S2A_T11TNJ_20190726T184401_L2A",
+        "S2B_T11TNJ_20190628T183312_L2A",
+        "S2A_T11TNJ_20190517T184620_L2A",
+        "S2B_T11TNJ_20190519T183435_L2A"
+      ]
+    }
+  ],
+  "first_run_completed_twelve_band_reads_in_memory": [
+    "S2B_T11TNJ_20180603T183037_L2A",
+    "S2A_T11TNJ_20180529T184206_L2A"
+  ],
+  "saved_complete_twelve_band_frames": 0,
+  "saved_scl_windows": 1,
+  "failed_scl_cog_windows": [
+    "S2A_T11TNJ_20180718T183122_L2A",
+    "S2A_T11TNJ_20180728T183146_L2A",
+    "S2A_T11TNJ_20180529T184206_L2A",
+    "S2B_T11TNJ_20180613T183733_L2A",
+    "S2B_T11TNJ_20180626T183946_L2A",
+    "S2A_T11TNJ_20180708T183656_L2A",
+    "S2A_T11TNJ_20180608T183731_L2A",
+    "S2A_T11TNJ_20180701T184230_L2A",
+    "S2A_T11TNJ_20180601T184245_L2A",
+    "S2A_T11TNJ_20180621T184823_L2A",
+    "S2A_T11TNJ_20180611T184746_L2A",
+    "S2B_T11TNJ_20180606T185001_L2A",
+    "S2A_T11TNJ_20180721T185128_L2A"
+  ],
+  "single_object_range_probe": {
+    "http_status": 503,
+    "response": "upstream connect error or disconnect/reset before headers. reset reason: remote connection failure",
+    "regional_and_global_bucket_hosts": true,
+    "checked_known_anchor_too": true
+  },
+  "temporal_stacks_acquired": 0
+}

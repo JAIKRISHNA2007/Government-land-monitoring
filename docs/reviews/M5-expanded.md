@@ -36,6 +36,8 @@ Matching uses the established IoU ≥ 0.1 rule. The evidence retains per-site ev
 
 Download the ZIP parts, `manifest.json`, `acquisition-ledger.json` and `SHA256SUMS` from the private Drive subfolder `M5 SpaceNet 7 expanded benchmark v1`. Run `sha256sum -c SHA256SUMS` from the download directory. Extract each ZIP separately and run the same command inside its extraction directory. Merge its `raw` and `labels` subdirectories under `local_data`. Put the two cohort JSON files in `local_data/labels/spacenet7-expanded-v1`. The frozen cohort manifest SHA-256 is `aac712542579b161e3bda21c5d0a9d98c3399f59be659569d6caebca2308e549`. [Archive inventory](m5-expanded/archives.json)
 
+The Drive folder was owner-only. All 19 uploaded files were read back and matched their SHA-256 digests. A clean extraction verified all 200 data members and checked each of the ten prepared arrays and ten aligned-pair manifests with the existing quality reader. Verified benchmark checkpoint `402b0e13445d631f3a1309762d2e968acab41d1b`.
+
 With the restored dataset, run the local comparison in a fresh artifact directory. Published ImageNet weights are fetched on first use if the verified file is absent from the PyTorch cache. The model files and full validation sweep stay outside Git.
 
 ```sh

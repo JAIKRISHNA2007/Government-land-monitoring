@@ -39,7 +39,7 @@ def upstream(root):
     return importlib.import_module("src.modules"), importlib.import_module("src.datasources")
 
 
-def checkpoint_model(path, modules):
+def checkpoint_model(path, modules, metadata=None):
     if sha256_file(path) != CHECKPOINT_SHA256:
         raise ValueError("The checkpoint differs from the verified WorldStrat release")
     allowlist = [
@@ -51,6 +51,16 @@ def checkpoint_model(path, modules):
     ]
     with torch.serialization.safe_globals(allowlist):
         checkpoint = torch.load(path, map_location="cpu", weights_only=True)
+    if metadata is not None:
+        parameters = checkpoint["hyper_parameters"]
+        fields = ("input_size", "output_size", "chip_size", "dataset", "radiometry_depth",
+                  "lr_bands", "lr_bands_to_use", "normalize_lr", "use_masks",
+                  "w_mae", "w_mse", "w_ssim", "w_tv", "shift_px")
+        metadata.update({key: parameters[key] for key in fields if key in parameters})
+        metadata["transform"] = type(parameters.get("transform")).__name__
+        metadata["transform_children"] = [
+            type(item).__name__ for item in getattr(parameters.get("transform"), "transforms", [])
+        ]
     model = checkpoint["hyper_parameters"]["backbone"]
     state = {key.removeprefix("backbone."): value for key, value in checkpoint["state_dict"].items()
              if key.startswith("backbone.")}

@@ -1,0 +1,275 @@
+{
+  "site": "Landcover-1076748",
+  "checkpoint_sha256": "bf073a95a3d40e1c9e07806944de897c336b318e5328c55e96da82d94750edcd",
+  "hyperparameters": {
+    "input_size": [
+      160,
+      160
+    ],
+    "output_size": [
+      500,
+      500
+    ],
+    "chip_size": [
+      50,
+      50
+    ],
+    "dataset": "JIF",
+    "radiometry_depth": 12,
+    "lr_bands_to_use": "all",
+    "use_masks": false,
+    "w_mae": 0.4,
+    "w_mse": 0.3,
+    "w_ssim": 0.3,
+    "w_tv": 0.0,
+    "shift_px": 2,
+    "transform": "Compose",
+    "transform_children": []
+  },
+  "head_layers": [
+    "PixelShuffleBlock",
+    "Sequential",
+    "PixelShuffle",
+    "Conv2d",
+    "Identity",
+    "PReLU",
+    "Conv2d",
+    "Identity",
+    "PReLU"
+  ],
+  "reviewed_upstream_source_sha256": {
+    "Inference.ipynb": "61a1825cbaffd6c2223454f8af8662185437096b31d71ecbc02f01a64704e6e5",
+    "src/datasets.py": "d978763156bc56c791f4683c2d773d6b3452b18b50014d9d84cbcd8c4e434982",
+    "src/lightning_modules.py": "0fd965f72c1ab1d5f35bfb8833bfc673844e5513b09b1ad63655a2fc34f4ef2c",
+    "src/train.py": "c1bd144f289a0c66da1057b5c1b4a657182fae5e795e9d260f2eb9206099c716"
+  },
+  "chip_origin_in_resized_lr": [
+    110,
+    0
+  ],
+  "all_eight_clear_fraction": 0.8184,
+  "scored_pixels": 19904,
+  "hr_target_used_only_for_scoring": true,
+  "runs": {
+    "publisher_bilinear": {
+      "results": {
+        "raw_checkpoint": {
+          "range_per_rgb_band": [
+            [
+              -0.033308740705251694,
+              -0.026154013350605965
+            ],
+            [
+              -0.024667149409651756,
+              -0.01786738447844982
+            ],
+            [
+              -0.016843270510435104,
+              -0.010945427231490612
+            ]
+          ],
+          "mean_per_rgb_band": [
+            -0.029634779319167137,
+            -0.021382303908467293,
+            -0.013785673305392265
+          ],
+          "outside_unit_range_fraction": 1.0,
+          "mae": 0.04300260543823242,
+          "psnr_db": 27.246569155466226,
+          "mean_abs_lr_consistency_error": 0.056205686181783676
+        },
+        "first_revisit_bicubic": {
+          "range_per_rgb_band": [
+            [
+              0.021579422056674957,
+              0.027054667472839355
+            ],
+            [
+              0.032248202711343765,
+              0.03846457600593567
+            ],
+            [
+              0.030609067529439926,
+              0.03784070909023285
+            ]
+          ],
+          "mean_per_rgb_band": [
+            0.024159135296940804,
+            0.03511463478207588,
+            0.0340406708419323
+          ],
+          "outside_unit_range_fraction": 0.0,
+          "mae": 0.009705980308353901,
+          "psnr_db": 39.36464176210964,
+          "mean_abs_lr_consistency_error": 0.0035399794578552246
+        },
+        "same_stack_median_bicubic": {
+          "range_per_rgb_band": [
+            [
+              0.021585796028375626,
+              0.033661480993032455
+            ],
+            [
+              0.032331857830286026,
+              0.04482968896627426
+            ],
+            [
+              0.031034700572490692,
+              0.043986834585666656
+            ]
+          ],
+          "mean_per_rgb_band": [
+            0.028452808037400246,
+            0.038003675639629364,
+            0.03735643997788429
+          ],
+          "outside_unit_range_fraction": 0.0,
+          "mae": 0.013202930800616741,
+          "psnr_db": 36.977913597187296,
+          "mean_abs_lr_consistency_error": 0.00025674342759884894
+        },
+        "lr_mean_anchored": {
+          "range_per_rgb_band": [
+            [
+              0.02477942407131195,
+              0.03193414956331253
+            ],
+            [
+              0.03471986949443817,
+              0.041519634425640106
+            ],
+            [
+              0.03429819270968437,
+              0.04019603505730629
+            ]
+          ],
+          "mean_per_rgb_band": [
+            0.028453385457396507,
+            0.038004714995622635,
+            0.03735579177737236
+          ],
+          "outside_unit_range_fraction": 0.0,
+          "mae": 0.013203057460486889,
+          "psnr_db": 37.13353984801082,
+          "mean_abs_lr_consistency_error": 0.0021348041482269764
+        }
+      },
+      "raw_cpu_seconds": 0.4093637400001171,
+      "lr_rgb_offset": [
+        0.058088164776563644,
+        0.05938702076673508,
+        0.051141463220119476
+      ]
+    },
+    "bicubic_preprocessing_sensitivity": {
+      "results": {
+        "raw_checkpoint": {
+          "range_per_rgb_band": [
+            [
+              -0.03335714712738991,
+              -0.026060953736305237
+            ],
+            [
+              -0.024731360375881195,
+              -0.017745833843946457
+            ],
+            [
+              -0.01691453531384468,
+              -0.010871066711843014
+            ]
+          ],
+          "mean_per_rgb_band": [
+            -0.029653353616595268,
+            -0.02140050008893013,
+            -0.013799136504530907
+          ],
+          "outside_unit_range_fraction": 1.0,
+          "mae": 0.04303736984729767,
+          "psnr_db": 27.234160641709853,
+          "mean_abs_lr_consistency_error": 0.05614349991083145
+        },
+        "first_revisit_bicubic": {
+          "range_per_rgb_band": [
+            [
+              0.021185655146837234,
+              0.027384839951992035
+            ],
+            [
+              0.03177088126540184,
+              0.03868897259235382
+            ],
+            [
+              0.0298929326236248,
+              0.03818293660879135
+            ]
+          ],
+          "mean_per_rgb_band": [
+            0.02415848709642887,
+            0.03511396795511246,
+            0.03404023125767708
+          ],
+          "outside_unit_range_fraction": 0.0,
+          "mae": 0.009697753936052322,
+          "psnr_db": 39.285547671225075,
+          "mean_abs_lr_consistency_error": 0.0034757270477712154
+        },
+        "same_stack_median_bicubic": {
+          "range_per_rgb_band": [
+            [
+              0.021084869280457497,
+              0.033877428621053696
+            ],
+            [
+              0.031771328300237656,
+              0.0446612611413002
+            ],
+            [
+              0.030740343034267426,
+              0.04414530470967293
+            ]
+          ],
+          "mean_per_rgb_band": [
+            0.028372280299663544,
+            0.03793172910809517,
+            0.037271469831466675
+          ],
+          "outside_unit_range_fraction": 0.0,
+          "mae": 0.01310846209526062,
+          "psnr_db": 36.98474360877463,
+          "mean_abs_lr_consistency_error": 0.00031032381230033934
+        },
+        "lr_mean_anchored": {
+          "range_per_rgb_band": [
+            [
+              0.024669136852025986,
+              0.03196533024311066
+            ],
+            [
+              0.034601952880620956,
+              0.041587479412555695
+            ],
+            [
+              0.03415553644299507,
+              0.040199004113674164
+            ]
+          ],
+          "mean_per_rgb_band": [
+            0.028372935950756073,
+            0.03793281689286232,
+            0.037270933389663696
+          ],
+          "outside_unit_range_fraction": 0.0,
+          "mae": 0.01310704555362463,
+          "psnr_db": 37.13722594947794,
+          "mean_abs_lr_consistency_error": 0.002118548145517707
+        }
+      },
+      "raw_cpu_seconds": 0.3397480919993541,
+      "lr_rgb_offset": [
+        0.058026283979415894,
+        0.05933331325650215,
+        0.05107007175683975
+      ]
+    }
+  }
+}
