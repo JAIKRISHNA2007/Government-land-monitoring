@@ -1,0 +1,66 @@
+{
+  "source": "https://stac.dataspace.copernicus.eu/v1",
+  "collection_get_status": 200,
+  "search_status": 200,
+  "process_endpoint": "https://sh.dataspace.copernicus.eu/process/v1",
+  "unauthenticated_process_status": 401,
+  "unauthenticated_response_code": "COMMON_UNAUTHORIZED",
+  "matching_scenes": [
+    {
+      "id": "S1A_IW_GRDH_1SDV_20240225T005617_20240225T005642_052708_06609F_64C3_COG",
+      "datetime": "2024-02-25T00:56:17.913969Z",
+      "relative_orbit": 136,
+      "orbit_state": "descending",
+      "mode": "IW",
+      "polarizations": [
+        "VV",
+        "VH"
+      ],
+      "covers_research_aoi": true,
+      "product": "sentinel-1-grd",
+      "measurement_asset_protocols": {
+        "vv": "s3",
+        "vh": "s3"
+      }
+    },
+    {
+      "id": "S1A_IW_GRDH_1SDV_20240120T005618_20240120T005643_052183_064ED6_ACBE_COG",
+      "datetime": "2024-01-20T00:56:18.704082Z",
+      "relative_orbit": 136,
+      "orbit_state": "descending",
+      "mode": "IW",
+      "polarizations": [
+        "VV",
+        "VH"
+      ],
+      "covers_research_aoi": true,
+      "product": "sentinel-1-grd",
+      "measurement_asset_protocols": {
+        "vv": "s3",
+        "vh": "s3"
+      }
+    },
+    {
+      "id": "S1A_IW_GRDH_1SDV_20240108T005619_20240108T005644_052008_0648EF_AA8A_COG",
+      "datetime": "2024-01-08T00:56:19.267900Z",
+      "relative_orbit": 136,
+      "orbit_state": "descending",
+      "mode": "IW",
+      "polarizations": [
+        "VV",
+        "VH"
+      ],
+      "covers_research_aoi": true,
+      "product": "sentinel-1-grd",
+      "measurement_asset_protocols": {
+        "vv": "s3",
+        "vh": "s3"
+      }
+    }
+  ],
+  "nearest_to_qualified_optical_pair": [
+    "S1A_IW_GRDH_1SDV_20240120T005618_20240120T005643_052183_064ED6_ACBE_COG",
+    "S1A_IW_GRDH_1SDV_20240225T005617_20240225T005642_052708_06609F_64C3_COG"
+  ],
+  "calibrated_rasters_acquired": 0
+}
