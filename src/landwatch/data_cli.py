@@ -3,6 +3,7 @@
 import json
 from argparse import Namespace
 from dataclasses import asdict
+from datetime import datetime, timedelta
 from itertools import pairwise
 from pathlib import Path
 
@@ -141,4 +142,35 @@ def acquire(args: Namespace) -> int:
     }))
     if len(usable) < args.limit:
         raise InsufficientData(f"Only {len(usable)} usable date(s) met the required regional coverage")
+    return 0
+
+
+def preprocess(args: Namespace) -> int:
+    from landwatch.preprocess import aoi_digest, pair, prepare
+    from landwatch.reference import choose_pair
+
+    settings = load_settings(args.config)
+    study, aoi, grid = _study(settings)
+    root = resolve_under(Path.cwd(), settings.data_root)
+    as_of = None
+    if args.as_of:
+        try:
+            as_of = datetime.fromisoformat(args.as_of)
+        except ValueError:
+            raise InvalidData("Supply --as-of as an ISO 8601 UTC timestamp") from None
+        if as_of.utcoffset() != timedelta(0):
+            raise InvalidData("Supply --as-of as an ISO 8601 UTC timestamp")
+    if args.before and args.after:
+        before = prepare(root, args.before, grid, settings.cloud_dilation_pixels)
+        after = prepare(root, args.after, grid, settings.cloud_dilation_pixels)
+        if as_of is not None and max(
+            before.observation.acquired_at, after.observation.acquired_at,
+        ) > as_of:
+            raise InvalidData("Observation falls after the declared replay time")
+        manifest = pair(before, after, aoi, study.area_id, settings, root)
+    elif args.before or args.after or as_of is None:
+        raise InvalidData("Provide both observation manifests or an --as-of timestamp")
+    else:
+        manifest = choose_pair(root, as_of, grid, aoi_digest(aoi), settings)
+    print(manifest.model_dump_json(indent=2))
     return 0

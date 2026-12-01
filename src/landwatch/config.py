@@ -22,6 +22,7 @@ class Settings(Contract):
     context_buffer_m: float = Field(default=20, ge=0, le=100)
     min_valid_fraction: float = Field(default=0.8, gt=0, le=1)
     max_alignment_error_m: float = Field(default=10, gt=0, le=10)
+    cloud_dilation_pixels: int = Field(default=1, ge=0, le=5)
     full_scan_interval_days: int = Field(default=20, ge=15, le=30)
     poll_interval_hours: int = Field(default=24, ge=1)
     selected_method: Method | None = None

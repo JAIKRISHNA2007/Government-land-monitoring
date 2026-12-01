@@ -37,7 +37,7 @@ CORE = {
     "joblib": "joblib",
 }
 PLANNED_COMMANDS = (
-    "preprocess", "train", "evaluate",
+    "train", "evaluate",
     "run", "replay", "export", "backup", "restore", "status",
 )
 
@@ -73,7 +73,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Landwatch research prototype")
     parser.add_argument("--config", type=Path, default=Path("configs/prototype.yaml"))
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("doctor", "data-audit", "acquire", *PLANNED_COMMANDS):
+    for name in ("doctor", "data-audit", "acquire", "preprocess", *PLANNED_COMMANDS):
         command = commands.add_parser(name)
         command.add_argument("--config", type=Path, default=argparse.SUPPRESS)
     audit = commands.choices["data-audit"]
@@ -93,12 +93,16 @@ def main(argv: list[str] | None = None) -> int:
     actions.add_argument("--discover-only", action="store_true")
     actions.add_argument("--radar-catalogue", action="store_true")
     actions.add_argument("--offline-manifest")
+    prep = commands.choices["preprocess"]
+    prep.add_argument("--before", help="Before observation manifest relative to the data root")
+    prep.add_argument("--after", help="After observation manifest relative to the data root")
+    prep.add_argument("--as-of", help="UTC replay cut-off as an ISO 8601 timestamp")
 
     args = parser.parse_args(argv)
     if args.command == "doctor":
         return doctor(args.config)
     try:
-        if args.command in {"data-audit", "acquire"}:
+        if args.command in {"data-audit", "acquire", "preprocess"}:
             from landwatch import data_cli
 
             if args.command == "data-audit":
@@ -107,7 +111,9 @@ def main(argv: list[str] | None = None) -> int:
                     else args.reference.name
                 )
                 return data_cli.data_audit(args)
-            return data_cli.acquire(args)
+            if args.command == "acquire":
+                return data_cli.acquire(args)
+            return data_cli.preprocess(args)
     except LandwatchError as exc:
         print(f"{exc.status.upper()}: {exc}", file=sys.stderr)
         return 1

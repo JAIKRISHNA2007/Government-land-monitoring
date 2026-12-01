@@ -1,0 +1,87 @@
+{
+  "schema_version": 1,
+  "pair": {
+    "schema_version": 1,
+    "pair_id": "pair-551c7f50fe47ebb09e69250b2282df311978448a1d2574d5e0beec25cbe4e8c8",
+    "sensor": "S2",
+    "before_ids": [
+      "obs-ed5f176a83b6419dbb43a81f604ee4f4397678edde189607fa11a5ef09374c29"
+    ],
+    "after_ids": [
+      "obs-b6cc3c7e5ef89998084404b6144a12d013754a460543d53c250fadcae1924011"
+    ],
+    "before_dates": [
+      "2024-01-24T05:44:33.440000Z"
+    ],
+    "after_dates": [
+      "2024-02-23T05:44:37.865000Z"
+    ],
+    "grid": {
+      "schema_version": 1,
+      "crs": "EPSG:32643",
+      "affine": [
+        10.0,
+        0.0,
+        389460.0,
+        0.0,
+        -10.0,
+        1718900.0
+      ],
+      "width": 256,
+      "height": 256,
+      "spacing_m": 10.0,
+      "pixel_origin": "upper_left"
+    },
+    "valid_mask": "aligned/pair-551c7f50fe47ebb09e69250b2282df311978448a1d2574d5e0beec25cbe4e8c8/valid.tif",
+    "coverage": 0.8540832379862701,
+    "registration_residual_m": 2.0615528128088307,
+    "comparison_kind": "single_date",
+    "data_product": "sentinel-2-l2a"
+  },
+  "study_area_id": "amone-goa",
+  "aoi_sha256": "23d027203c245a2cf737f9312a5943576d9229e209d89af5219ab1088fe98b7a",
+  "processing_version": "optical-pair-v1",
+  "before_raster": "aligned/pair-551c7f50fe47ebb09e69250b2282df311978448a1d2574d5e0beec25cbe4e8c8/before-reflectance.tif",
+  "after_raster": "aligned/pair-551c7f50fe47ebb09e69250b2282df311978448a1d2574d5e0beec25cbe4e8c8/after-reflectance.tif",
+  "bands": [
+    "B02",
+    "B03",
+    "B04",
+    "B08",
+    "B11",
+    "B12"
+  ],
+  "source_checksums": {
+    "raw/obs-ed5f176a83b6419dbb43a81f604ee4f4397678edde189607fa11a5ef09374c29/band-values.tif": "69fc716eaedeca143b6df10379533dc9ee7f6339d82fa54abb52fca1c503fcfb",
+    "raw/obs-ed5f176a83b6419dbb43a81f604ee4f4397678edde189607fa11a5ef09374c29/source-masks.tif": "d833c26e115fd8814674069a6259ca58e95b8ef409979b912ef445f8202020ff",
+    "raw/obs-b6cc3c7e5ef89998084404b6144a12d013754a460543d53c250fadcae1924011/band-values.tif": "102a6dc33299aea03af680c62c0a124dc09415d761fdceeffa665abd89c7683b",
+    "raw/obs-b6cc3c7e5ef89998084404b6144a12d013754a460543d53c250fadcae1924011/source-masks.tif": "3e8cc02779ee1df7ae911e60927d98f3b6c2cad11b892e7834697d47e846b776",
+    "raw/obs-ed5f176a83b6419dbb43a81f604ee4f4397678edde189607fa11a5ef09374c29/manifest.json": "a2680751658d443ccd8a1bd4c0f1efd8da4d564c51f27db7a485316bcf7ca6cf",
+    "raw/obs-b6cc3c7e5ef89998084404b6144a12d013754a460543d53c250fadcae1924011/manifest.json": "5d7cb48cdc8ec1bec9be7976388abf36d4e7f94bbb3d0d5b2e682d7bf3a9c7f9"
+  },
+  "checksums": {
+    "aligned/pair-551c7f50fe47ebb09e69250b2282df311978448a1d2574d5e0beec25cbe4e8c8/before-reflectance.tif": "46bd772840baea50c8120b802102e3189c0d2f0a0b792db2c1bc8474f4e1f6cc",
+    "aligned/pair-551c7f50fe47ebb09e69250b2282df311978448a1d2574d5e0beec25cbe4e8c8/after-reflectance.tif": "1812b8f4c50bd88d19b00041d23276f606b9fdde4faa8ec43eb5948976abe4a7",
+    "aligned/pair-551c7f50fe47ebb09e69250b2282df311978448a1d2574d5e0beec25cbe4e8c8/valid.tif": "73d3850e0ff073fa74c688b1ee91813a359a7eeb7a3dfb25cddf32324d05be34"
+  },
+  "quality": {
+    "schema_version": 1,
+    "region_pixels": 55936,
+    "before_valid_pixels": 53205,
+    "after_valid_pixels": 48034,
+    "shared_valid_pixels": 47774,
+    "applied_shift_pixels": [
+      -0.1,
+      -0.2
+    ],
+    "estimation_controls": 7,
+    "validation_residuals_m": [
+      0.5,
+      1.5811388300841898,
+      1.8027756377319948,
+      2.0615528128088307,
+      1.8027756377319948
+    ],
+    "cloud_dilation_pixels": 1
+  }
+}
