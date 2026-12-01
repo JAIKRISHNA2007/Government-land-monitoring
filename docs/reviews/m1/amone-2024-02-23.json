@@ -1,0 +1,157 @@
+{
+  "schema_version": 1,
+  "observation": {
+    "schema_version": 1,
+    "obs_id": "obs-b6cc3c7e5ef89998084404b6144a12d013754a460543d53c250fadcae1924011",
+    "sensor": "S2",
+    "provider": "earth-search",
+    "product": "sentinel-2-l2a",
+    "scene_ids": [
+      "S2A_43PCT_20240223_0_L2A"
+    ],
+    "acquired_at": "2024-02-23T05:44:37.865000Z",
+    "footprint": {
+      "schema_version": 1,
+      "wkb_hex": "01030000000100000005000000C0C0F5263848524025F351B0C5453040E724E9EDCC4852400397D09A958F2E409AA7B3673B8A52403DFAB56FBE922E40026BE741F889524067AD54BB75473040C0C0F5263848524025F351B0C5453040",
+      "crs": "OGC:CRS84"
+    },
+    "native_band_resolution": {
+      "B02": 10.0,
+      "B03": 10.0,
+      "B04": 10.0,
+      "B08": 10.0,
+      "B11": 20.0,
+      "B12": 20.0,
+      "SCL": 20.0
+    },
+    "units": "encoded_dn",
+    "scale": {
+      "B02": 0.0001,
+      "B03": 0.0001,
+      "B04": 0.0001,
+      "B08": 0.0001,
+      "B11": 0.0001,
+      "B12": 0.0001,
+      "SCL": 1.0
+    },
+    "offset": {
+      "B02": -0.1,
+      "B03": -0.1,
+      "B04": -0.1,
+      "B08": -0.1,
+      "B11": -0.1,
+      "B12": -0.1,
+      "SCL": 0.0
+    },
+    "relative_orbit": null,
+    "orbit_direction": null,
+    "coefficient": null,
+    "grid": {
+      "schema_version": 1,
+      "crs": "EPSG:32643",
+      "affine": [
+        10.0,
+        0.0,
+        389460.0,
+        0.0,
+        -10.0,
+        1718900.0
+      ],
+      "width": 256,
+      "height": 256,
+      "spacing_m": 10.0,
+      "pixel_origin": "upper_left"
+    },
+    "bands": [
+      "B02",
+      "B03",
+      "B04",
+      "B08",
+      "B11",
+      "B12",
+      "SCL"
+    ],
+    "raster_path": "raw/obs-b6cc3c7e5ef89998084404b6144a12d013754a460543d53c250fadcae1924011/band-values.tif",
+    "validity_path": "raw/obs-b6cc3c7e5ef89998084404b6144a12d013754a460543d53c250fadcae1924011/source-masks.tif",
+    "mask_types": [
+      "per_band_source_validity",
+      "SCL"
+    ],
+    "checksums": {
+      "raw/obs-b6cc3c7e5ef89998084404b6144a12d013754a460543d53c250fadcae1924011/band-values.tif": "102a6dc33299aea03af680c62c0a124dc09415d761fdceeffa665abd89c7683b",
+      "raw/obs-b6cc3c7e5ef89998084404b6144a12d013754a460543d53c250fadcae1924011/source-masks.tif": "3e8cc02779ee1df7ae911e60927d98f3b6c2cad11b892e7834697d47e846b776"
+    },
+    "source_urls": [
+      "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/43/P/CT/2024/2/S2A_43PCT_20240223_0_L2A/B02.tif",
+      "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/43/P/CT/2024/2/S2A_43PCT_20240223_0_L2A/B03.tif",
+      "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/43/P/CT/2024/2/S2A_43PCT_20240223_0_L2A/B04.tif",
+      "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/43/P/CT/2024/2/S2A_43PCT_20240223_0_L2A/B08.tif",
+      "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/43/P/CT/2024/2/S2A_43PCT_20240223_0_L2A/B11.tif",
+      "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/43/P/CT/2024/2/S2A_43PCT_20240223_0_L2A/B12.tif",
+      "https://sentinel-cogs.s3.us-west-2.amazonaws.com/sentinel-s2-l2a-cogs/43/P/CT/2024/2/S2A_43PCT_20240223_0_L2A/SCL.tif"
+    ],
+    "license": "proprietary",
+    "processing_version": "optical-window-v1",
+    "qa": {
+      "scene_cloud_percent": 0.002104,
+      "regional_valid_fraction": 0.896900028604119,
+      "region_pixels": 55936,
+      "valid_region_pixels": 50169
+    }
+  },
+  "retrieved_at": "2026-12-01T10:11:41.953066Z",
+  "requested_grid_id": "grid-a7ca06e6c8c185d9d8140dc1176365e251f264512daa88fed5c5581ce948e43f",
+  "artifact_bytes": {
+    "raw/obs-b6cc3c7e5ef89998084404b6144a12d013754a460543d53c250fadcae1924011/band-values.tif": 976228,
+    "raw/obs-b6cc3c7e5ef89998084404b6144a12d013754a460543d53c250fadcae1924011/source-masks.tif": 4304
+  },
+  "native_crs": {
+    "B02": "EPSG:32643",
+    "B03": "EPSG:32643",
+    "B04": "EPSG:32643",
+    "B08": "EPSG:32643",
+    "B11": "EPSG:32643",
+    "B12": "EPSG:32643",
+    "SCL": "EPSG:32643"
+  },
+  "band_valid_samples": {
+    "B02": 65536,
+    "B03": 65536,
+    "B04": 65536,
+    "B08": 65536,
+    "B11": 65536,
+    "B12": 65536,
+    "SCL": 65536
+  },
+  "band_min_max": {
+    "B02": [
+      132.0,
+      2344.0
+    ],
+    "B03": [
+      171.0,
+      2386.0
+    ],
+    "B04": [
+      208.0,
+      3804.0
+    ],
+    "B08": [
+      169.0,
+      6264.0
+    ],
+    "B11": [
+      119.5625,
+      4201.6875
+    ],
+    "B12": [
+      78.8125,
+      3845.8125
+    ],
+    "SCL": [
+      2.0,
+      7.0
+    ]
+  },
+  "regional_valid_fraction": 0.896900028604119
+}
