@@ -91,8 +91,8 @@ def test_doctor_redacts_invalid_config(tmp_path, capsys):
     assert all(value not in error for value in ("sensitive-value", "unexpected-secret", "abc123"))
 
 
-def test_unimplemented_command_fails_explicitly(capsys):
+def test_replay_requires_explicit_utc_clock(capsys):
     with pytest.raises(SystemExit) as exc:
         main(["replay"])
     assert exc.value.code == 2
-    assert "'replay' is unavailable" in capsys.readouterr().err
+    assert "the following arguments are required: --as-of" in capsys.readouterr().err

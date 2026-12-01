@@ -232,3 +232,51 @@ class Pair(Contract):
         ):
             raise ValueError("Before and after observations must be separate and time-ordered")
         return self
+
+
+class ResearchObservation(Contract):
+    research_id: str
+    study_area_id: str
+    pair_id: str
+    geometry: Geometry
+    area_m2: Positive
+    score: Fraction
+    score_type: Literal["uncalibrated_rf_score"] = "uncalibrated_rf_score"
+    status: Literal["unvalidated"] = "unvalidated"
+
+
+class Run(Contract):
+    run_id: str = Field(pattern=r"^run-[a-f0-9]{64}$")
+    study_area_id: str
+    pair_id: str
+    model_id: str
+    model_hash: Sha256
+    config_hash: Sha256
+    code_sha256: Sha256
+    processing_version: str
+    mode: Literal["research"] = "research"
+    execution: Literal["replay"] = "replay"
+    as_of: UTC
+    before_at: UTC
+    after_at: UTC
+    started_at: UTC
+    finished_at: UTC
+    scan_kind: Literal["full", "cascade"]
+    status: Literal["unvalidated", "abstained"]
+    region_pixels: int = Field(gt=0)
+    valid_pixels: int = Field(gt=0)
+    scored_pixels: int = Field(ge=0)
+    registration_residual_m: Nonnegative
+    threshold: Fraction
+    validation_precision_gate: bool
+    warnings: tuple[str, ...]
+
+    @model_validator(mode="after")
+    def check_run(self) -> "Run":
+        if (
+            not self.before_at < self.after_at <= self.as_of
+            or not self.scored_pixels <= self.valid_pixels <= self.region_pixels
+            or self.started_at > self.finished_at
+        ):
+            raise ValueError("Research run times or pixel counts are inconsistent")
+        return self

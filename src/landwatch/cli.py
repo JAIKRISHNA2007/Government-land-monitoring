@@ -36,7 +36,7 @@ CORE = {
     "matplotlib": "matplotlib",
     "joblib": "joblib",
 }
-PLANNED_COMMANDS = (
+OPERATIONS = (
     "run", "replay", "export", "backup", "restore", "status",
 )
 
@@ -72,7 +72,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Landwatch research prototype")
     parser.add_argument("--config", type=Path, default=Path("configs/prototype.yaml"))
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("doctor", "data-audit", "acquire", "preprocess", "train", "evaluate", *PLANNED_COMMANDS):
+    for name in ("doctor", "data-audit", "acquire", "preprocess", "train", "evaluate", *OPERATIONS):
         command = commands.add_parser(name)
         command.add_argument("--config", type=Path, default=argparse.SUPPRESS)
     audit = commands.choices["data-audit"]
@@ -102,6 +102,18 @@ def main(argv: list[str] | None = None) -> int:
     target = evaluation.add_mutually_exclusive_group(required=True)
     target.add_argument("--dataset-manifest")
     target.add_argument("--pair-manifest")
+    for name in ("run", "replay"):
+        command = commands.choices[name]
+        command.add_argument("--as-of", required=name == "replay")
+        command.add_argument("--model-manifest")
+        command.add_argument("--dry-run", action="store_true")
+    commands.choices["run"].add_argument("--once", action="store_true", help="Run one local processing cycle")
+    commands.choices["export"].add_argument("--run-id", required=True)
+    for name in ("export", "backup"):
+        commands.choices[name].add_argument("--output", type=Path, required=True)
+    commands.choices["restore"].add_argument("--archive", type=Path, required=True)
+    commands.choices["restore"].add_argument("--into", help="Optional clean data root relative to the checkout")
+    commands.choices["status"].add_argument("--data-root", help="Optional data root relative to the checkout")
 
     args = parser.parse_args(argv)
     if args.command == "doctor":
@@ -121,10 +133,10 @@ def main(argv: list[str] | None = None) -> int:
             return data_cli.preprocess(args)
         if args.command in {"train", "evaluate"}:
             return _benchmark(args)
+        return _operations(args)
     except LandwatchError as exc:
         print(f"{exc.status.upper()}: {exc}", file=sys.stderr)
         return 1
-    parser.error(f"'{args.command}' is unavailable at this implementation stage.")
 
 
 def _benchmark(args: argparse.Namespace) -> int:
@@ -142,6 +154,38 @@ def _benchmark(args: argparse.Namespace) -> int:
     else:
         print(json.dumps(baseline.demo(root, args.pair_manifest, args.model_manifest), indent=2))
     return 0
+
+
+def _operations(args: argparse.Namespace) -> int:
+    import json
+    from datetime import UTC, datetime
+
+    from landwatch import backup, pipeline, store
+    from landwatch.errors import InvalidData
+    from landwatch.paths import resolve_under
+
+    command = args.command
+    if command in {"run", "replay"}:
+        as_of = pipeline.parse_as_of(args.as_of) if args.as_of else datetime.now(UTC)
+        result = pipeline.run_once(args.config, as_of, args.model_manifest, dry_run=args.dry_run)
+        print(json.dumps(result, indent=2) if args.dry_run else result.model_dump_json(indent=2))
+        return 0
+    settings = load_settings(args.config)
+    relative = getattr(args, "into", None) or getattr(args, "data_root", None) or settings.data_root
+    try:
+        root = resolve_under(Path.cwd(), relative)
+    except ValueError:
+        raise InvalidData("Choose a portable data root relative to the checkout") from None
+    if command == "status":
+        print(json.dumps([saved.model_dump(mode="json") for saved in store.list_runs(root)], indent=2))
+    elif command == "export":
+        print(json.dumps({"sha256": backup.export(root, args.run_id, args.output)}))
+    elif command == "backup":
+        print(json.dumps({"sha256": backup.backup(root, args.output)}))
+    else:
+        print(json.dumps({"restored_runs": backup.restore(args.archive, root)}))
+    return 0
+
 
 if __name__ == "__main__":
     raise SystemExit(main())
