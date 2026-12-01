@@ -1,0 +1,145 @@
+[
+  {
+    "name": "train-L15-0361E-1300N_1446_2989_13-part1.zip",
+    "role": "train",
+    "site": "L15-0361E-1300N_1446_2989_13",
+    "bytes": 17516439,
+    "sha256": "8820e8bfd0edc52b4ee50fe6ad35099f44a9f75c41805155e546bc108df6fddd",
+    "members": 14
+  },
+  {
+    "name": "train-L15-0361E-1300N_1446_2989_13-part2.zip",
+    "role": "train",
+    "site": "L15-0361E-1300N_1446_2989_13",
+    "bytes": 2029239,
+    "sha256": "f83bebbc0d5067b08f688b0624a71ef3c994d6fec4fb8e63761ecdc348bfb7e8",
+    "members": 6
+  },
+  {
+    "name": "train-L15-0544E-1228N_2176_3279_13-part1.zip",
+    "role": "train",
+    "site": "L15-0544E-1228N_2176_3279_13",
+    "bytes": 12452780,
+    "sha256": "4979e915c08b3fd2a2447998bc8cbe53ec533b3aa9d6439f54fc598acbafdb5f",
+    "members": 5
+  },
+  {
+    "name": "train-L15-0544E-1228N_2176_3279_13-part2.zip",
+    "role": "train",
+    "site": "L15-0544E-1228N_2176_3279_13",
+    "bytes": 10191640,
+    "sha256": "e8e7a332f575fbed42260753d706a30ffb4396765c3608140217c7fe07bc9c18",
+    "members": 15
+  },
+  {
+    "name": "train-L15-0760E-0887N_3041_4643_13-part1.zip",
+    "role": "train",
+    "site": "L15-0760E-0887N_3041_4643_13",
+    "bytes": 12912806,
+    "sha256": "0dff90e7271b51d4744d4b6bf20e093083dccd1f8928ea34fc0072127280905b",
+    "members": 6
+  },
+  {
+    "name": "train-L15-0760E-0887N_3041_4643_13-part2.zip",
+    "role": "train",
+    "site": "L15-0760E-0887N_3041_4643_13",
+    "bytes": 9310419,
+    "sha256": "df5d93005289329a3f506233ac612ecc8e6b385e75eb9644fde3c814edbed9a1",
+    "members": 14
+  },
+  {
+    "name": "train-L15-1296E-1198N_5184_3399_13-part1.zip",
+    "role": "train",
+    "site": "L15-1296E-1198N_5184_3399_13",
+    "bytes": 13892685,
+    "sha256": "dde1680f6f88dbd734aa78b97c6a15c889e1b59f6530d11d35ec131b51b5d230",
+    "members": 20
+  },
+  {
+    "name": "train-L15-1335E-1166N_5342_3524_13-part1.zip",
+    "role": "train",
+    "site": "L15-1335E-1166N_5342_3524_13",
+    "bytes": 12854529,
+    "sha256": "d898e885be9ce3ec87cd245db023cd63e2c7f67889fba3f20715b3c6bafac7bf",
+    "members": 20
+  },
+  {
+    "name": "train-L15-1479E-1101N_5916_3785_13-part1.zip",
+    "role": "train",
+    "site": "L15-1479E-1101N_5916_3785_13",
+    "bytes": 14838427,
+    "sha256": "0a857640489dcc413124218db87a58875369942ff932c80e96a52f5dd6e8b962",
+    "members": 20
+  },
+  {
+    "name": "validation-L15-0577E-1243N_2309_3217_13-part1.zip",
+    "role": "validation",
+    "site": "L15-0577E-1243N_2309_3217_13",
+    "bytes": 16831719,
+    "sha256": "bb9a5ef2611b89df8bf0494feeea40aff49337436814d7b01ac43fbc18bf5380",
+    "members": 11
+  },
+  {
+    "name": "validation-L15-0577E-1243N_2309_3217_13-part2.zip",
+    "role": "validation",
+    "site": "L15-0577E-1243N_2309_3217_13",
+    "bytes": 3358019,
+    "sha256": "d088fba33720e5fd0be9e65fd290ae938cc7905ac8c1d44723455dd579673d24",
+    "members": 9
+  },
+  {
+    "name": "validation-L15-1138E-1216N_4553_3325_13-part1.zip",
+    "role": "validation",
+    "site": "L15-1138E-1216N_4553_3325_13",
+    "bytes": 17059756,
+    "sha256": "1c3811445496893f513b90558eb9f825f8946feea2d7c7ae169b35ce2421b884",
+    "members": 17
+  },
+  {
+    "name": "validation-L15-1138E-1216N_4553_3325_13-part2.zip",
+    "role": "validation",
+    "site": "L15-1138E-1216N_4553_3325_13",
+    "bytes": 1009233,
+    "sha256": "587f062dd9834a532ae8a97876dcab2448580ae7217e9b14d41603771bd414b7",
+    "members": 3
+  },
+  {
+    "name": "test-L15-1389E-1284N_5557_3054_13-part1.zip",
+    "role": "test",
+    "site": "L15-1389E-1284N_5557_3054_13",
+    "bytes": 13619110,
+    "sha256": "53f371bf53e4e3c014ea4acd543713d52fb40b3f6ff4b9a89f157e4046afbd32",
+    "members": 20
+  },
+  {
+    "name": "test-L15-1703E-1219N_6813_3313_13-part1.zip",
+    "role": "test",
+    "site": "L15-1703E-1219N_6813_3313_13",
+    "bytes": 15353001,
+    "sha256": "1f57aea9dfde9d309e60850217f427c9aeacdf3032af7a4b3927fe95377f0175",
+    "members": 10
+  },
+  {
+    "name": "test-L15-1703E-1219N_6813_3313_13-part2.zip",
+    "role": "test",
+    "site": "L15-1703E-1219N_6813_3313_13",
+    "bytes": 4619190,
+    "sha256": "f0b3db78ad6847ee48824447bda9a1f38ea5f5ddc6218cd94f22b397ed5e9334",
+    "members": 10
+  },
+  {
+    "name": "manifest.json",
+    "bytes": 55900,
+    "sha256": "aac712542579b161e3bda21c5d0a9d98c3399f59be659569d6caebca2308e549"
+  },
+  {
+    "name": "acquisition-ledger.json",
+    "bytes": 59147,
+    "sha256": "fa1ec197739897d6b8e97bb8c0e5398908026e2ed30a6907760f600cefdabacd"
+  },
+  {
+    "name": "SHA256SUMS",
+    "bytes": 1963,
+    "sha256": "b610090987e8b5568b154a5123b0839659d9251b14b2aa12c877a5816dc9ceb7"
+  }
+]

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "source": "https://spacenet.ai/sn7-challenge/",
+  "license": "CC BY-SA 4.0",
+  "endpoint_months": [
+    "2018_06",
+    "2019_06"
+  ],
+  "bracketing_months": [
+    [
+      "2018_05",
+      "2018_06",
+      "2018_07"
+    ],
+    [
+      "2019_05",
+      "2019_06",
+      "2019_07"
+    ]
+  ],
+  "sites": {
+    "L15-0361E-1300N_1446_2989_13": "train",
+    "L15-0457E-1135N_1831_3648_13": "train",
+    "L15-0544E-1228N_2176_3279_13": "train",
+    "L15-0760E-0887N_3041_4643_13": "train",
+    "L15-1049E-1370N_4196_2710_13": "train",
+    "L15-1296E-1198N_5184_3399_13": "train",
+    "L15-1335E-1166N_5342_3524_13": "train",
+    "L15-1479E-1101N_5916_3785_13": "train",
+    "L15-1672E-1207N_6691_3363_13": "train",
+    "L15-1748E-1247N_6993_3202_13": "train",
+    "L15-0586E-1127N_2345_3680_13": "train",
+    "L15-1185E-0935N_4742_4450_13": "train",
+    "L15-0577E-1243N_2309_3217_13": "validation",
+    "L15-1138E-1216N_4553_3325_13": "validation",
+    "L15-1615E-1206N_6460_3366_13": "validation",
+    "L15-0977E-1187N_3911_3441_13": "validation",
+    "L15-0924E-1108N_3699_3757_13": "test",
+    "L15-1389E-1284N_5557_3054_13": "test",
+    "L15-1703E-1219N_6813_3313_13": "test",
+    "L15-0614E-0946N_2459_4406_13": "test",
+    "L15-1276E-1107N_5105_3761_13": "test"
+  },
+  "minimum_site_separation_km": 50,
+  "candidate_limits": {
+    "train": 6,
+    "validation": 2,
+    "test": 2
+  },
+  "support_policy": {
+    "min_positive_train_pixels": 30,
+    "min_positive_evaluation_pixels": 1,
+    "max_scl_checks_per_endpoint": 6
+  },
+  "excluded_pilot_sites": [
+    "L15-0331E-1257N_1327_3160_13",
+    "L15-0358E-1220N_1433_3310_13",
+    "L15-1203E-1203N_4815_3378_13"
+  ]
+}

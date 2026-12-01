@@ -1,0 +1,260 @@
+{
+  "cohort_manifest_sha256": "aac712542579b161e3bda21c5d0a9d98c3399f59be659569d6caebca2308e549",
+  "acquisition_ledger_sha256": "fa1ec197739897d6b8e97bb8c0e5398908026e2ed30a6907760f600cefdabacd",
+  "sites": [
+    {
+      "site": "L15-0361E-1300N_1446_2989_13",
+      "split": "train",
+      "pair_manifest_sha256": "df9804913172d47edeb55ff416cc458ac7b4d0914bd8aa86306a590353d42a01",
+      "dates": [
+        "2018-06-03T18:42:13.551000+00:00",
+        "2019-06-13T18:42:19.633000+00:00"
+      ],
+      "coverage": 0.98779296875,
+      "residual_m": 1.4142135623730954,
+      "green_band_correlations": [
+        0.8817113381934868,
+        0.8743866614796101
+      ],
+      "valid_negative_positive": [
+        63296,
+        618
+      ],
+      "center_lonlat": [
+        -116.43309419159317,
+        43.659936239821455
+      ],
+      "sha256": "fe9b4d9674078370573fed1d78acb285d7c61bbfe399f5a50327564bc810fd65"
+    },
+    {
+      "site": "L15-0544E-1228N_2176_3279_13",
+      "split": "train",
+      "pair_manifest_sha256": "39b784b63b26d1c4abef661808bcbbaba441d71f886d0e40adc8861498ac7419",
+      "dates": [
+        "2018-06-04T16:34:00.474000+00:00",
+        "2019-06-14T16:34:06.545000+00:00"
+      ],
+      "coverage": 0.9920654296875,
+      "residual_m": 0.7071067811865477,
+      "green_band_correlations": [
+        0.8582273699062279,
+        0.8769217092102478
+      ],
+      "valid_negative_positive": [
+        60545,
+        268
+      ],
+      "center_lonlat": [
+        -84.35303301897905,
+        33.742652544633614
+      ],
+      "sha256": "3aacc9917eb5debf2b17bace7873061787c25de3a029424f0c5d5466ffad936e"
+    },
+    {
+      "site": "L15-0760E-0887N_3041_4643_13",
+      "split": "train",
+      "pair_manifest_sha256": "2b814b37e847fad9dfc2d7c098c221d8e89f51c448d7dfc8e8b7677da87e4c9c",
+      "dates": [
+        "2018-06-01T13:18:38.695000+00:00",
+        "2019-06-26T13:18:50.336000+00:00"
+      ],
+      "coverage": 0.9922027587890625,
+      "residual_m": 2.5,
+      "green_band_correlations": [
+        0.9211123058500188,
+        0.9165421054830761
+      ],
+      "valid_negative_positive": [
+        64532,
+        300
+      ],
+      "center_lonlat": [
+        -46.34035441336049,
+        -23.38259572756411
+      ],
+      "sha256": "f2b97be87d8f277eccfbce36a7a0906ce549396b140eae0be74f5c8143a15ed2"
+    },
+    {
+      "site": "L15-1296E-1198N_5184_3399_13",
+      "split": "train",
+      "pair_manifest_sha256": "e9dfab7b91bdc24e0bf4aa5977b6a427e1c99878551422385c99f638a1735aec",
+      "dates": [
+        "2018-06-10T07:41:38.108000+00:00",
+        "2019-06-10T07:41:46.287000+00:00"
+      ],
+      "coverage": 0.9921875,
+      "residual_m": 2.23606797749979,
+      "green_band_correlations": [
+        0.9191436410385958,
+        0.9221555600922297
+      ],
+      "valid_negative_positive": [
+        60932,
+        2204
+      ],
+      "center_lonlat": [
+        47.83442276000329,
+        29.24806048072924
+      ],
+      "sha256": "2e9c5a647f5177f0ccf62543575305eab212df56fd27b057a3b6392cc7443002"
+    },
+    {
+      "site": "L15-1335E-1166N_5342_3524_13",
+      "split": "train",
+      "pair_manifest_sha256": "67ce552a8fef8c8af4a7a706e4d721ea967faf69c1991806edc00ccd8dcfca9e",
+      "dates": [
+        "2018-06-13T07:02:57.919000+00:00",
+        "2019-06-08T07:02:52.435000+00:00"
+      ],
+      "coverage": 0.99609375,
+      "residual_m": 1.4142135623730954,
+      "green_band_correlations": [
+        0.8538277744650656,
+        0.9477657304618449
+      ],
+      "valid_negative_positive": [
+        64084,
+        680
+      ],
+      "center_lonlat": [
+        54.777795602261875,
+        24.34710665978754
+      ],
+      "sha256": "dafdc25b02e01a1775f2376984b190695eff842f57b8420312dc53a0569e9e34"
+    },
+    {
+      "site": "L15-1479E-1101N_5916_3785_13",
+      "split": "train",
+      "pair_manifest_sha256": "83783dd7d66e32b65b7124da74552dd1c8727facfcc933e876e852a48b138c84",
+      "dates": [
+        "2018-06-05T05:15:01.713000+00:00",
+        "2019-06-15T05:15:23.560000+00:00"
+      ],
+      "coverage": 0.9866180419921875,
+      "residual_m": 1.0,
+      "green_band_correlations": [
+        0.9015070828831585,
+        0.9328381933015205
+      ],
+      "valid_negative_positive": [
+        63968,
+        356
+      ],
+      "center_lonlat": [
+        80.00246763209051,
+        13.51781707777435
+      ],
+      "sha256": "460bc4c888af4c1ae14fe84c769dd27ad4457abdcb9eeaaa23d770913d565c67"
+    },
+    {
+      "site": "L15-0577E-1243N_2309_3217_13",
+      "split": "validation",
+      "pair_manifest_sha256": "c0197274ecc23fc0678d915989a5ed734b6f951bfaff42471bec66cdd26f4c2b",
+      "dates": [
+        "2018-06-20T16:03:25.787000+00:00",
+        "2019-06-03T16:13:30.760000+00:00"
+      ],
+      "coverage": 0.9727020263671875,
+      "residual_m": 1.5811388300841898,
+      "green_band_correlations": [
+        0.7924468150275333,
+        0.8352950327026876
+      ],
+      "valid_negative_positive": [
+        63377,
+        210
+      ],
+      "center_lonlat": [
+        -78.50824967248509,
+        35.97800610347497
+      ],
+      "sha256": "04575e20e8c29d5ae4e1970658e09a5d53ae52d08f938dcf2e1d2cdb0bdb36ca"
+    },
+    {
+      "site": "L15-1138E-1216N_4553_3325_13",
+      "split": "validation",
+      "pair_manifest_sha256": "4b46e6070979138e6a71669a1c478091adbd2f0f8b3733025d13d0d7eefc8af0",
+      "dates": [
+        "2018-06-13T09:31:37.869000+00:00",
+        "2019-06-08T09:31:41.378000+00:00"
+      ],
+      "coverage": 1.0,
+      "residual_m": 1.118033988749895,
+      "green_band_correlations": [
+        0.8061720332692304,
+        0.9085972118110414
+      ],
+      "valid_negative_positive": [
+        54308,
+        733
+      ],
+      "center_lonlat": [
+        20.104972812043073,
+        32.0453261055544
+      ],
+      "sha256": "bd64110427d113d4cac4da0ce2ac3d86a9b2db0a8f1a7206f24ddf39ea522e58"
+    },
+    {
+      "site": "L15-1389E-1284N_5557_3054_13",
+      "split": "test",
+      "pair_manifest_sha256": "68104246315d35114dc22117bc667cbf820daead45acf88d5cf581632032edf3",
+      "dates": [
+        "2018-06-15T06:47:42.821000+00:00",
+        "2019-06-17T06:37:50.972000+00:00"
+      ],
+      "coverage": 0.9922027587890625,
+      "residual_m": 1.118033988749895,
+      "green_band_correlations": [
+        0.8021242440255146,
+        0.9184396045669481
+      ],
+      "valid_negative_positive": [
+        64745,
+        121
+      ],
+      "center_lonlat": [
+        64.22605891882583,
+        41.557917712745564
+      ],
+      "sha256": "9845656a73b0aca9a483315922ed55b603a771af2a827b5229d99d90d6f05134"
+    },
+    {
+      "site": "L15-1703E-1219N_6813_3313_13",
+      "split": "test",
+      "pair_manifest_sha256": "85c06c848e4064e0efb70de9f42d18b8a8ddf908f843d68d4c0bd21b6352a266",
+      "dates": [
+        "2018-06-06T02:58:37.599000+00:00",
+        "2019-06-03T02:48:50.079000+00:00"
+      ],
+      "coverage": 0.972564697265625,
+      "residual_m": 2.5,
+      "green_band_correlations": [
+        0.7039372119815953,
+        0.8796386921744793
+      ],
+      "valid_negative_positive": [
+        62446,
+        162
+      ],
+      "center_lonlat": [
+        119.42134418135714,
+        32.49122750628031
+      ],
+      "sha256": "854969c9f68f45c4ea75c5602333d2765c000e0771a8920f80eb4836f86c5a75"
+    }
+  ],
+  "exclusions": {
+    "L15-0457E-1135N_1831_3648_13": {
+      "split": "train",
+      "exclusion": "SpaceNet label CRS differs from the registered mosaic CRS"
+    },
+    "L15-1049E-1370N_4196_2710_13": {
+      "split": "train",
+      "exclusion": "No pair passed the unchanged optical quality checks"
+    },
+    "L15-0924E-1108N_3699_3757_13": {
+      "split": "test",
+      "exclusion": "No pair passed the unchanged optical quality checks"
+    }
+  }
+}
