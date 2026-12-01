@@ -37,7 +37,6 @@ CORE = {
     "joblib": "joblib",
 }
 PLANNED_COMMANDS = (
-    "train", "evaluate",
     "run", "replay", "export", "backup", "restore", "status",
 )
 
@@ -73,7 +72,7 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Landwatch research prototype")
     parser.add_argument("--config", type=Path, default=Path("configs/prototype.yaml"))
     commands = parser.add_subparsers(dest="command", required=True)
-    for name in ("doctor", "data-audit", "acquire", "preprocess", *PLANNED_COMMANDS):
+    for name in ("doctor", "data-audit", "acquire", "preprocess", "train", "evaluate", *PLANNED_COMMANDS):
         command = commands.add_parser(name)
         command.add_argument("--config", type=Path, default=argparse.SUPPRESS)
     audit = commands.choices["data-audit"]
@@ -97,6 +96,12 @@ def main(argv: list[str] | None = None) -> int:
     prep.add_argument("--before", help="Before observation manifest relative to the data root")
     prep.add_argument("--after", help="After observation manifest relative to the data root")
     prep.add_argument("--as-of", help="UTC replay cut-off as an ISO 8601 timestamp")
+    commands.choices["train"].add_argument("--dataset-manifest", required=True)
+    evaluation = commands.choices["evaluate"]
+    evaluation.add_argument("--model-manifest", required=True)
+    target = evaluation.add_mutually_exclusive_group(required=True)
+    target.add_argument("--dataset-manifest")
+    target.add_argument("--pair-manifest")
 
     args = parser.parse_args(argv)
     if args.command == "doctor":
@@ -114,12 +119,29 @@ def main(argv: list[str] | None = None) -> int:
             if args.command == "acquire":
                 return data_cli.acquire(args)
             return data_cli.preprocess(args)
+        if args.command in {"train", "evaluate"}:
+            return _benchmark(args)
     except LandwatchError as exc:
         print(f"{exc.status.upper()}: {exc}", file=sys.stderr)
         return 1
     parser.error(f"'{args.command}' is unavailable at this implementation stage.")
 
 
+def _benchmark(args: argparse.Namespace) -> int:
+    import json
+
+    from landwatch import baseline
+    from landwatch.paths import resolve_under
+
+    settings = load_settings(args.config)
+    root = resolve_under(Path.cwd(), settings.data_root)
+    if args.command == "train":
+        print(baseline.train(root, args.dataset_manifest).model_dump_json(indent=2))
+    elif args.dataset_manifest:
+        print(json.dumps(baseline.evaluate(root, args.dataset_manifest, args.model_manifest), indent=2))
+    else:
+        print(json.dumps(baseline.demo(root, args.pair_manifest, args.model_manifest), indent=2))
+    return 0
 
 if __name__ == "__main__":
     raise SystemExit(main())

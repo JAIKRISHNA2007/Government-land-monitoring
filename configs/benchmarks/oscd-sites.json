@@ -1,0 +1,8 @@
+{
+  "schema_version": 1,
+  "dataset": "Onera Satellite Change Detection",
+  "seed": 42,
+  "train": ["abudhabi", "aguasclaras", "beirut", "bordeaux", "cupertino", "mumbai"],
+  "validation": ["hongkong", "nantes"],
+  "test": ["dubai", "rio"]
+}
