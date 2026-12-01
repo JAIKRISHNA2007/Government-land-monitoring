@@ -1,8 +1,9 @@
 # Actual progress — new repository
-Specification v1 + bootstrap committed, real cadastral seed copied from pinned public source. No detection, satellite acquisition, verified parcel classifications, model training, dependency lock, native Windows test or actual data validation performed here. M0 is first unfinished. Do not inherit claimed tests/commits from old LAND-ENCROACHMENT. Amone source CRS and geometry quality require independent verification; not a mandatory village.
+M0 passed the Linux x64 foundation gate on 2026-12-01. Native Windows execution remains pending. M1 is first unfinished. The pinned Amone file is genuine reference data awaiting CRS and geometry QA. Research imagery, training and verified public classification are pending.
+
 | Module | State | Evidence |
 |---|---|---|
-| M0 Foundation | NOT_STARTED | bootstrap config/CLI/tests provided; 9 config tests passed on Python 3.13.5 only; target 3.11 must run and lock |
+| M0 Foundation | COMPLETE | [M0 evidence](reviews/M0.md), committed lock, 26 tests, Ruff and Linux doctor pass. Checkpoint ref: `dev/prototype`. Native Windows pending. |
 | M1 Data/GIS | NOT_STARTED | real seed file; no validated AOI or pair |
 | M2 Preprocess/reference | NOT_STARTED | |
 | M3 Stage1/A | NOT_STARTED | |
