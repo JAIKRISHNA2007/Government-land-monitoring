@@ -1,0 +1,159 @@
+{
+  "schema_version": 1,
+  "model_id": "model-37fe80185dc3dd0bc286a9ae6e1bb44c515ce969b96a365f9ea35abcafa9edd2",
+  "method": "A",
+  "feature_version": "rgbnir-single-date-v1",
+  "training_version": "oscd-random-forest-v1",
+  "bands": [
+    "B02",
+    "B03",
+    "B04",
+    "B08"
+  ],
+  "artifact_path": "models/model-37fe80185dc3dd0bc286a9ae6e1bb44c515ce969b96a365f9ea35abcafa9edd2/rf.joblib",
+  "artifact_hash": "e2be277db913cc617c435e0fe418dafea6a0cbbc9c97e362999aa527f513222a",
+  "dataset_manifest_hash": "c27ff37d11c49ffad5c57876620139378e064911258ff7518546ba0296a14739",
+  "split_hash": "0fa392d26f4e2d86550d63d22b7422e36cc657ba5e895642130ed8e39f25098f",
+  "threshold": 0.9,
+  "score_type": "uncalibrated_rf_score",
+  "screen_center": [
+    0.00830000638961792,
+    0.011399999260902405,
+    0.01709999144077301,
+    0.024899989366531372,
+    0.037452422082424164
+  ],
+  "screen_scale": [
+    0.007857791148126125,
+    0.011564277112483978,
+    0.016308618709445,
+    0.022832006216049194,
+    0.041076578199863434
+  ],
+  "screen_threshold": 0.07358105480670929,
+  "validation_precision_gate": false,
+  "sklearn_version": "1.9.1",
+  "license": "Research use with OSCD CC BY-NC-SA label provenance",
+  "validation": {
+    "pixel": {
+      "tp": 4936,
+      "fp": 8966,
+      "fn": 11892,
+      "tn": 653310,
+      "precision": 0.35505682635592,
+      "recall": 0.2933206560494414,
+      "f1": 0.32124959323137,
+      "f2": 0.30388849213189845,
+      "iou": 0.19136233232534697
+    },
+    "events": {
+      "0.1": {
+        "tp": 50,
+        "fp": 1317,
+        "fn": 58,
+        "precision": 0.036576444769568395,
+        "recall": 0.46296296296296297,
+        "f1": 0.06779661016949153,
+        "f2": 0.13896609227348528,
+        "iou": 0.03508771929824561,
+        "false_alerts_per_km2": 19.393200452360755
+      },
+      "0.25": {
+        "tp": 28,
+        "fp": 1339,
+        "fn": 80,
+        "precision": 0.020482809070958303,
+        "recall": 0.25925925925925924,
+        "f1": 0.03796610169491525,
+        "f2": 0.07782101167315175,
+        "iou": 0.019350380096751902,
+        "false_alerts_per_km2": 19.717156724154176
+      },
+      "0.5": {
+        "tp": 12,
+        "fp": 1355,
+        "fn": 96,
+        "precision": 0.008778346744696415,
+        "recall": 0.1111111111111111,
+        "f1": 0.016271186440677966,
+        "f2": 0.033351862145636464,
+        "iou": 0.008202323991797676,
+        "false_alerts_per_km2": 19.952761285458482
+      }
+    },
+    "valid_pixels": 679104,
+    "valid_area_km2": 67.91040000000001,
+    "abstention_fraction": 0.0,
+    "screening_positive_recall": 0.9500237699072973,
+    "screening_candidate_fraction": 0.8512319173499199
+  },
+  "training": {
+    "fit_seconds": 10.059187870000187,
+    "site_counts": {
+      "abudhabi": {
+        "unchanged": {
+          "available": 603623,
+          "sampled": 2000
+        },
+        "changed": {
+          "available": 23592,
+          "sampled": 2000
+        }
+      },
+      "aguasclaras": {
+        "unchanged": {
+          "available": 242661,
+          "sampled": 2000
+        },
+        "changed": {
+          "available": 3393,
+          "sampled": 2000
+        }
+      },
+      "beirut": {
+        "unchanged": {
+          "available": 1228682,
+          "sampled": 2000
+        },
+        "changed": {
+          "available": 33918,
+          "sampled": 2000
+        }
+      },
+      "bordeaux": {
+        "unchanged": {
+          "available": 235957,
+          "sampled": 2000
+        },
+        "changed": {
+          "available": 2380,
+          "sampled": 2000
+        }
+      },
+      "cupertino": {
+        "unchanged": {
+          "available": 780878,
+          "sampled": 2000
+        },
+        "changed": {
+          "available": 18942,
+          "sampled": 2000
+        }
+      },
+      "mumbai": {
+        "unchanged": {
+          "available": 465662,
+          "sampled": 2000
+        },
+        "changed": {
+          "available": 12244,
+          "sampled": 2000
+        }
+      }
+    },
+    "sample_pixels": 24000,
+    "model_bytes": 12027395,
+    "n_jobs": 2,
+    "seed": 42
+  }
+}

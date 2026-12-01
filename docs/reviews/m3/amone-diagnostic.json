@@ -1,0 +1,13 @@
+{
+  "pair_id": "pair-551c7f50fe47ebb09e69250b2282df311978448a1d2574d5e0beec25cbe4e8c8",
+  "model_id": "model-37fe80185dc3dd0bc286a9ae6e1bb44c515ce969b96a365f9ea35abcafa9edd2",
+  "mode": "research",
+  "status": "abstained",
+  "scope": "Amone L2A domain-transfer diagnostic with no independent local change labels",
+  "valid_pixels": 47774,
+  "flagged_pixels": 0,
+  "flagged_components": 0,
+  "score_type": "uncalibrated_rf_score",
+  "threshold": 0.9,
+  "predict_seconds": 0.22150757300005353
+}

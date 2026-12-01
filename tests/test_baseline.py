@@ -41,6 +41,13 @@ def test_oscd_labels_use_official_preview_and_checksums(tmp_path):
     image = read_site(tmp_path, site)
     assert image.change.sum() == 4
     assert image.before[0, 0, 0] == pytest.approx(0.2)
+    with Image.open(tmp_path / site.preview) as preview:
+        faded = np.array(preview)
+    faded[3, 3] = 160
+    Image.fromarray(faded).save(tmp_path / site.preview)
+    digests = site.checksums | {site.preview: sha256_file(tmp_path / site.preview)}
+    edge = read_site(tmp_path, site.model_copy(update={"checksums": digests}))
+    assert not edge.valid[3, 3] and edge.change[3, 3]
     Image.new("L", (8, 8)).save(tmp_path / site.preview)
     with pytest.raises(InvalidData, match="checksum"):
         read_site(tmp_path, site)

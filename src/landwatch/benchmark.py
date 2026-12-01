@@ -107,7 +107,9 @@ def read_site(root: Path, site: Site) -> LabelledImage:
         change = label == 1
     else:
         raise InvalidData(f"Unsupported OSCD label codes for {site.name}")
-    if not np.all(preview == np.where(change[:, :, None], 255, 0)):
+    black = (preview == 0).all(axis=2)
+    white = (preview == 255).all(axis=2)
+    if np.any((black & change) | (white & ~change)):
         raise InvalidData(f"TIFF codes disagree with the benchmark preview for {site.name}")
     for relative in (*site.before, *site.after):
         values = arrays[relative]
@@ -115,7 +117,8 @@ def read_site(root: Path, site: Site) -> LabelledImage:
             raise InvalidData(f"Image dimensions or encoding differ from the OSCD label for {site.name}")
     before = np.stack([arrays[path] for path in site.before]).astype(np.float32) / 10000
     after = np.stack([arrays[path] for path in site.after]).astype(np.float32) / 10000
-    valid = (before > 0).all(axis=0) & (after > 0).all(axis=0)
+    # Some author PNGs contain anti-aliased edges. Keep only unambiguous labels.
+    valid = (before > 0).all(axis=0) & (after > 0).all(axis=0) & (black | white)
     if not ((valid & change).any() and (valid & ~change).any()):
         raise InvalidData(f"Benchmark site lacks both classes on valid pixels: {site.name}")
     return LabelledImage(site, before, after, valid, change)

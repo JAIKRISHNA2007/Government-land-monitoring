@@ -1,0 +1,419 @@
+{
+  "schema_version": 1,
+  "source": "OSCD",
+  "product": "Sentinel-2 L1C",
+  "label_license": "CC BY-NC-SA",
+  "sites": [
+    {
+      "schema_version": 1,
+      "name": "abudhabi",
+      "split": "train",
+      "before": [
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/abudhabi/imgs_1_rect/B02.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/abudhabi/imgs_1_rect/B03.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/abudhabi/imgs_1_rect/B04.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/abudhabi/imgs_1_rect/B08.tif"
+      ],
+      "after": [
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/abudhabi/imgs_2_rect/B02.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/abudhabi/imgs_2_rect/B03.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/abudhabi/imgs_2_rect/B04.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/abudhabi/imgs_2_rect/B08.tif"
+      ],
+      "dates": [
+        "2016-01-20",
+        "2018-03-28"
+      ],
+      "label": "labels/oscd/Onera Satellite Change Detection dataset - Train Labels/abudhabi/cm/abudhabi-cm.tif",
+      "preview": "labels/oscd/Onera Satellite Change Detection dataset - Train Labels/abudhabi/cm/cm.png",
+      "extent_lonlat": [
+        54.540252685546875,
+        24.291407914292037,
+        54.61406707763672,
+        24.366488081551143
+      ],
+      "checksums": {
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/abudhabi/imgs_1_rect/B02.tif": "9092e36fb5ee052397aa5d6a24e48701683b5e5592281d1d7cf44ec8e48ed60c",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/abudhabi/imgs_1_rect/B03.tif": "b51008a692070897401e1dc0edddef8313df8cf6861af84b4ebd2d64288c3a7a",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/abudhabi/imgs_1_rect/B04.tif": "d234d2f6fba6c58946d819e822a594fa96637bfe113eeb862ae2758b6760298c",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/abudhabi/imgs_1_rect/B08.tif": "d0ca7c19212d710e955ddfafb5de81b3d1d357b4e2859cd4b9fc0903e1c16a1b",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/abudhabi/imgs_2_rect/B02.tif": "0fc24e8a03d21498654afc454a9525dc302880734be955c74b83bca35f7ab903",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/abudhabi/imgs_2_rect/B03.tif": "58c7d90c2991a4876e67c6ed854bb6916ce284b2918cf3eb88ac4c3caf2ae78f",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/abudhabi/imgs_2_rect/B04.tif": "74833a2d1e22a07d095d61b53fa6e6006370176a5e5a88ddc2e96f2ae7483e5e",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/abudhabi/imgs_2_rect/B08.tif": "3b4fa95b09c01819c12182e92fe1578f1168c90c17414f8755e299cba50cbacb",
+        "labels/oscd/Onera Satellite Change Detection dataset - Train Labels/abudhabi/cm/abudhabi-cm.tif": "2fff7e92b93b09c4909e3a89289e826f7bf6a15a60c55f82c4d2b181ec660eea",
+        "labels/oscd/Onera Satellite Change Detection dataset - Train Labels/abudhabi/cm/cm.png": "18f29ebcd1990e7a3f4011404bc60e2bccb7bcc86b28a24df764cf7c3f313b6a"
+      }
+    },
+    {
+      "schema_version": 1,
+      "name": "aguasclaras",
+      "split": "train",
+      "before": [
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/aguasclaras/imgs_1_rect/B02.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/aguasclaras/imgs_1_rect/B03.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/aguasclaras/imgs_1_rect/B04.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/aguasclaras/imgs_1_rect/B08.tif"
+      ],
+      "after": [
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/aguasclaras/imgs_2_rect/B02.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/aguasclaras/imgs_2_rect/B03.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/aguasclaras/imgs_2_rect/B04.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/aguasclaras/imgs_2_rect/B08.tif"
+      ],
+      "dates": [
+        "2015-09-16",
+        "2017-10-15"
+      ],
+      "label": "labels/oscd/Onera Satellite Change Detection dataset - Train Labels/aguasclaras/cm/aguasclaras-cm.tif",
+      "preview": "labels/oscd/Onera Satellite Change Detection dataset - Train Labels/aguasclaras/cm/cm.png",
+      "extent_lonlat": [
+        -48.049821853637695,
+        -15.859636595173626,
+        -48.00158500671387,
+        -15.816368703814689
+      ],
+      "checksums": {
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/aguasclaras/imgs_1_rect/B02.tif": "78b25ba8685a152b0aaa58173dbb92922e42928a61b84b375ddea6abb646ebb9",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/aguasclaras/imgs_1_rect/B03.tif": "cf2ac920019274c9d5043dfe3da41ba4c5173467f19fef5825b7e9e0a8c0eab3",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/aguasclaras/imgs_1_rect/B04.tif": "45e817c08dcd4b3ce77c57a68f545bcf44767467f471c0d2a2b22e1119956f7c",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/aguasclaras/imgs_1_rect/B08.tif": "2e0ff607f1908049881eb0af96dec70294b68778a050616c3ad6cf4a2390ed62",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/aguasclaras/imgs_2_rect/B02.tif": "8b0d621cc3e3fb24aa6beb9d4fb800b24a59595370c5848068d9326d3346070c",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/aguasclaras/imgs_2_rect/B03.tif": "56b9618602ed65506c3962ea7319c804792e658262f9351a8abd0ff18bb5ecc2",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/aguasclaras/imgs_2_rect/B04.tif": "4fb7587109e69b6d775e620010d2af688febc39844596336b8230496aa1697fe",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/aguasclaras/imgs_2_rect/B08.tif": "1a2a4d16de573e17eef61769286ce007e6046f15918878199de501c04c289d24",
+        "labels/oscd/Onera Satellite Change Detection dataset - Train Labels/aguasclaras/cm/aguasclaras-cm.tif": "0e124b04a1592887b7f2c5c09ffcc1ddaf53eca3964bafb142604a20c05754eb",
+        "labels/oscd/Onera Satellite Change Detection dataset - Train Labels/aguasclaras/cm/cm.png": "877dd65d6f7d1b0ee0eb05b36cb9a264cc221693f3cf06d2c90a9fc8dcc856b1"
+      }
+    },
+    {
+      "schema_version": 1,
+      "name": "beirut",
+      "split": "train",
+      "before": [
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/beirut/imgs_1_rect/B02.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/beirut/imgs_1_rect/B03.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/beirut/imgs_1_rect/B04.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/beirut/imgs_1_rect/B08.tif"
+      ],
+      "after": [
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/beirut/imgs_2_rect/B02.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/beirut/imgs_2_rect/B03.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/beirut/imgs_2_rect/B04.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/beirut/imgs_2_rect/B08.tif"
+      ],
+      "dates": [
+        "2015-08-20",
+        "2017-10-03"
+      ],
+      "label": "labels/oscd/Onera Satellite Change Detection dataset - Train Labels/beirut/cm/beirut-cm.tif",
+      "preview": "labels/oscd/Onera Satellite Change Detection dataset - Train Labels/beirut/cm/cm.png",
+      "extent_lonlat": [
+        35.46180725097656,
+        33.80140293756829,
+        35.56772232055664,
+        33.918149900925556
+      ],
+      "checksums": {
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/beirut/imgs_1_rect/B02.tif": "6baf478e5fec2117df1b9520bd68c2a30bead2c23970040db7e5e96b85b637eb",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/beirut/imgs_1_rect/B03.tif": "b6c46a221cb08fe5d4c1378ef1f9241c9068aed2369d24a02309d0af197c6971",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/beirut/imgs_1_rect/B04.tif": "36d9c32f83c09abf0c551d0ef9c756138d6d1f656489caef84231a4706bf1b49",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/beirut/imgs_1_rect/B08.tif": "375b38718d72c5fcaf68cfed7e42092bec59a268fb8b1d35dd70b3cec35d80b0",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/beirut/imgs_2_rect/B02.tif": "04f556ff9a0afc3986c77a1b66fa4274951bb657444a8d72ffa10a72535b7ccf",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/beirut/imgs_2_rect/B03.tif": "2f49ad54037ab544ee9d4f20e4d5037ff804d6060c21c2fd7daadd263298a741",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/beirut/imgs_2_rect/B04.tif": "1f7cdcf0394da81c5bdafd52985f39484b38086cfe7040b30afb3abf14cc7c0c",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/beirut/imgs_2_rect/B08.tif": "97604fab80829fb080ac26a5da35735b18c995b9805bd403308db4552c300032",
+        "labels/oscd/Onera Satellite Change Detection dataset - Train Labels/beirut/cm/beirut-cm.tif": "0197852420a8958968cede548403d84fcd16b4a47aecd3d4f422def14e2f5452",
+        "labels/oscd/Onera Satellite Change Detection dataset - Train Labels/beirut/cm/cm.png": "b918da00cd472bca8693ed1eddb062a245c4eb606d2b97922b987c1f37aeef2d"
+      }
+    },
+    {
+      "schema_version": 1,
+      "name": "bordeaux",
+      "split": "train",
+      "before": [
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/bordeaux/imgs_1_rect/B02.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/bordeaux/imgs_1_rect/B03.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/bordeaux/imgs_1_rect/B04.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/bordeaux/imgs_1_rect/B08.tif"
+      ],
+      "after": [
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/bordeaux/imgs_2_rect/B02.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/bordeaux/imgs_2_rect/B03.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/bordeaux/imgs_2_rect/B04.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/bordeaux/imgs_2_rect/B08.tif"
+      ],
+      "dates": [
+        "2016-05-04",
+        "2017-10-26"
+      ],
+      "label": "labels/oscd/Onera Satellite Change Detection dataset - Train Labels/bordeaux/cm/bordeaux-cm.tif",
+      "preview": "labels/oscd/Onera Satellite Change Detection dataset - Train Labels/bordeaux/cm/cm.png",
+      "extent_lonlat": [
+        -0.6009864807128906,
+        44.810583121135906,
+        -0.5508613586425781,
+        44.86681967562225
+      ],
+      "checksums": {
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/bordeaux/imgs_1_rect/B02.tif": "6118dfd43332bb22da6c1adb210791421eeb6210e71d1b704c48c95bf64e50d6",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/bordeaux/imgs_1_rect/B03.tif": "909b5a383481a2c3db9b70bcfbe40b26fe2cb3c950c4b307b0f12eb49b7575af",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/bordeaux/imgs_1_rect/B04.tif": "ef6b4703f019e784c0fc48553c9bb13dd886b75594c55fbdccbe50ede47d0714",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/bordeaux/imgs_1_rect/B08.tif": "5198de4b483826839bb37411a81ae36e95a6cc5b4beab652f20e14bb84d94fed",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/bordeaux/imgs_2_rect/B02.tif": "f71ba39f646875fe7ed959216c8a816a7d0d2cc419664f099736d87486f773b8",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/bordeaux/imgs_2_rect/B03.tif": "240922e06a35766f812ee43751bcfd4a42a832d8fcf2ebfe2135fa79b9af2b27",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/bordeaux/imgs_2_rect/B04.tif": "01d4503e60cc77e2bf67898b8208a55fe49ff12a6f77ba6dae7c69b39033cd0e",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/bordeaux/imgs_2_rect/B08.tif": "8c482247718be902bef3805efb4672661fd880aa1a4ebfdf3379467964115841",
+        "labels/oscd/Onera Satellite Change Detection dataset - Train Labels/bordeaux/cm/bordeaux-cm.tif": "655c2280b1aba327bb0830c230b6ff9896ff72bc679b851cf51a05b1d3617125",
+        "labels/oscd/Onera Satellite Change Detection dataset - Train Labels/bordeaux/cm/cm.png": "7ac4e27c74ca3bb7e26157bb2f1eaaf4b23559fce601c3279abae60a598393e5"
+      }
+    },
+    {
+      "schema_version": 1,
+      "name": "cupertino",
+      "split": "train",
+      "before": [
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/cupertino/imgs_1_rect/B02.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/cupertino/imgs_1_rect/B03.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/cupertino/imgs_1_rect/B04.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/cupertino/imgs_1_rect/B08.tif"
+      ],
+      "after": [
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/cupertino/imgs_2_rect/B02.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/cupertino/imgs_2_rect/B03.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/cupertino/imgs_2_rect/B04.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/cupertino/imgs_2_rect/B08.tif"
+      ],
+      "dates": [
+        "2015-09-18",
+        "2018-03-26"
+      ],
+      "label": "labels/oscd/Onera Satellite Change Detection dataset - Train Labels/cupertino/cm/cupertino-cm.tif",
+      "preview": "labels/oscd/Onera Satellite Change Detection dataset - Train Labels/cupertino/cm/cm.png",
+      "extent_lonlat": [
+        -122.05372810363768,
+        37.29761247853017,
+        -121.97330474853516,
+        37.40125554281722
+      ],
+      "checksums": {
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/cupertino/imgs_1_rect/B02.tif": "b2d9d6b9969b297c48f55f644779d6d00e3a6c41b521267f2f8e34a2b420195a",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/cupertino/imgs_1_rect/B03.tif": "d0da23c9c211960b1f7289f5b98d238da75fba95ff649ac30f38c723edf2495a",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/cupertino/imgs_1_rect/B04.tif": "889d134ef3c9650170037c941ede44bd7ee25401d4e026612eec17750fcdc95e",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/cupertino/imgs_1_rect/B08.tif": "bb5683bf7b6c91c58c797dbb2b315b0c6cd4d9e1344f04b2217c47815d59e359",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/cupertino/imgs_2_rect/B02.tif": "dbe914557c6e836c7fb8d72cb318a18f0dba9508b1695c6c5d12c9d5665c3367",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/cupertino/imgs_2_rect/B03.tif": "f0ee5c992fa3a3c2ac15dc53306f17afd2d165ef00d50f9c0c0fc7e1f9052d40",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/cupertino/imgs_2_rect/B04.tif": "10c53b49274f647d8b662af64b322b0eef70bbaa1744048c1db14f64584c82ec",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/cupertino/imgs_2_rect/B08.tif": "00507d41640eb44c808a67124689257c0c4477b5ecdfd8ca3ab076f5a2cbf5b2",
+        "labels/oscd/Onera Satellite Change Detection dataset - Train Labels/cupertino/cm/cupertino-cm.tif": "4b5d2ef20874a514726048dea9fb75fd2bb172b4f1b169ad17f26a680383f1da",
+        "labels/oscd/Onera Satellite Change Detection dataset - Train Labels/cupertino/cm/cm.png": "71a2ddf167741bf1dee447d780b36245b76b632ee3276b9743a9ce1827d1b37d"
+      }
+    },
+    {
+      "schema_version": 1,
+      "name": "mumbai",
+      "split": "train",
+      "before": [
+        "labels/oscd-mumbai/Onera Satellite Change Detection dataset - Images/mumbai/imgs_1_rect/B02.tif",
+        "labels/oscd-mumbai/Onera Satellite Change Detection dataset - Images/mumbai/imgs_1_rect/B03.tif",
+        "labels/oscd-mumbai/Onera Satellite Change Detection dataset - Images/mumbai/imgs_1_rect/B04.tif",
+        "labels/oscd-mumbai/Onera Satellite Change Detection dataset - Images/mumbai/imgs_1_rect/B08.tif"
+      ],
+      "after": [
+        "labels/oscd-mumbai/Onera Satellite Change Detection dataset - Images/mumbai/imgs_2_rect/B02.tif",
+        "labels/oscd-mumbai/Onera Satellite Change Detection dataset - Images/mumbai/imgs_2_rect/B03.tif",
+        "labels/oscd-mumbai/Onera Satellite Change Detection dataset - Images/mumbai/imgs_2_rect/B04.tif",
+        "labels/oscd-mumbai/Onera Satellite Change Detection dataset - Images/mumbai/imgs_2_rect/B08.tif"
+      ],
+      "dates": [
+        "2015-11-30",
+        "2018-03-19"
+      ],
+      "label": "labels/oscd-mumbai/Onera Satellite Change Detection dataset - Train Labels/mumbai/cm/mumbai-cm.tif",
+      "preview": "labels/oscd-mumbai/Onera Satellite Change Detection dataset - Train Labels/mumbai/cm/cm.png",
+      "extent_lonlat": [
+        72.90166854858398,
+        19.02560799192205,
+        72.95333862304688,
+        19.105270320255578
+      ],
+      "checksums": {
+        "labels/oscd-mumbai/Onera Satellite Change Detection dataset - Images/mumbai/imgs_1_rect/B02.tif": "a10cbbac1b5f67811a6ab74ff2e0e7c4e7c21c9fbebfcf0f00ba2e4ea8b7ab1d",
+        "labels/oscd-mumbai/Onera Satellite Change Detection dataset - Images/mumbai/imgs_1_rect/B03.tif": "068dee8426750d69f653631f3f5df46af064ce2b238ec489680f9a6aa1b923c2",
+        "labels/oscd-mumbai/Onera Satellite Change Detection dataset - Images/mumbai/imgs_1_rect/B04.tif": "82ff0b34c2dafe729e0695aad2d16f0e7a356aee11028ac5a12254729347fd2f",
+        "labels/oscd-mumbai/Onera Satellite Change Detection dataset - Images/mumbai/imgs_1_rect/B08.tif": "4eea547b516d93aefad513a0b29af37b05d29f5f1b71f86623159a68b013e363",
+        "labels/oscd-mumbai/Onera Satellite Change Detection dataset - Images/mumbai/imgs_2_rect/B02.tif": "6d3af65a4ed31e33fe32cb21b97a41c1ab17c682417bf7c1aa5a16ea589543af",
+        "labels/oscd-mumbai/Onera Satellite Change Detection dataset - Images/mumbai/imgs_2_rect/B03.tif": "970b355d1a2d599ad60e70e67dc9dc327fd78a34568f83096af625ef4eca9e16",
+        "labels/oscd-mumbai/Onera Satellite Change Detection dataset - Images/mumbai/imgs_2_rect/B04.tif": "cc92269a1562cc6468b94d0556baace96dda962132afadf6a890e51d4b7b7a70",
+        "labels/oscd-mumbai/Onera Satellite Change Detection dataset - Images/mumbai/imgs_2_rect/B08.tif": "46d0d85a2e80555a1eacfb3a9c6e556dd4bf81ceaf684ff51ab458956e77d1ac",
+        "labels/oscd-mumbai/Onera Satellite Change Detection dataset - Train Labels/mumbai/cm/mumbai-cm.tif": "89aea8832301e71eae2a54a3220e06b25b9fe694f590323b920790d5f8d0da95",
+        "labels/oscd-mumbai/Onera Satellite Change Detection dataset - Train Labels/mumbai/cm/cm.png": "cfb149a91d134ea154c048cc03a77f6a8991eff680c493ecb6e7f52cd93cba8e"
+      }
+    },
+    {
+      "schema_version": 1,
+      "name": "hongkong",
+      "split": "validation",
+      "before": [
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/hongkong/imgs_1_rect/B02.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/hongkong/imgs_1_rect/B03.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/hongkong/imgs_1_rect/B04.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/hongkong/imgs_1_rect/B08.tif"
+      ],
+      "after": [
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/hongkong/imgs_2_rect/B02.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/hongkong/imgs_2_rect/B03.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/hongkong/imgs_2_rect/B04.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/hongkong/imgs_2_rect/B08.tif"
+      ],
+      "dates": [
+        "2016-09-27",
+        "2018-03-23"
+      ],
+      "label": "labels/oscd/Onera Satellite Change Detection dataset - Train Labels/hongkong/cm/hongkong-cm.tif",
+      "preview": "labels/oscd/Onera Satellite Change Detection dataset - Train Labels/hongkong/cm/cm.png",
+      "extent_lonlat": [
+        114.22811508178711,
+        22.276389027850755,
+        114.27858352661131,
+        22.34134341446177
+      ],
+      "checksums": {
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/hongkong/imgs_1_rect/B02.tif": "340ef723354609bc0eba189f627a27cf664337d93f22ce3a8d7fe40e3a864120",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/hongkong/imgs_1_rect/B03.tif": "1ad4d1a9fa3ac81e1f0c41c9bb493d3d5cecc9c4c6d67abe7995dbea06267205",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/hongkong/imgs_1_rect/B04.tif": "d5930b2277ef0b4fb67f389532e7917b8aaba656bc8c11a8c4f71a86049a8cd7",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/hongkong/imgs_1_rect/B08.tif": "152ab1691198fb5afd75c74676602c47b547f674dd65aff13068dc1c7fc139a6",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/hongkong/imgs_2_rect/B02.tif": "5edbe6f234811b27ae5f9c3eb2f58866f789ee58336661ac5a289ccdf88eb95b",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/hongkong/imgs_2_rect/B03.tif": "c91c3a48e17faddfe7bf7e5d6ec0856ef4b59ef14108d5194ac2a6ad9c739935",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/hongkong/imgs_2_rect/B04.tif": "0b43b81c32bf89ed421d575a364fadcfb672fc893c2c97e67e429d6416d362e6",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/hongkong/imgs_2_rect/B08.tif": "d68efc1ca3b9cc7ce42ab2ac577706244cd8f3fa7183273e07bf7e12d905b6d3",
+        "labels/oscd/Onera Satellite Change Detection dataset - Train Labels/hongkong/cm/hongkong-cm.tif": "734e2efc4d8b5ffac6351e8db97c695c75ac136b0ba917cb3edec853995b606d",
+        "labels/oscd/Onera Satellite Change Detection dataset - Train Labels/hongkong/cm/cm.png": "507f8b84d8100eaf754ee9208892c6ac5f23f40a66db51abff99308c239a80b2"
+      }
+    },
+    {
+      "schema_version": 1,
+      "name": "nantes",
+      "split": "validation",
+      "before": [
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/nantes/imgs_1_rect/B02.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/nantes/imgs_1_rect/B03.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/nantes/imgs_1_rect/B04.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/nantes/imgs_1_rect/B08.tif"
+      ],
+      "after": [
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/nantes/imgs_2_rect/B02.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/nantes/imgs_2_rect/B03.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/nantes/imgs_2_rect/B04.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/nantes/imgs_2_rect/B08.tif"
+      ],
+      "dates": [
+        "2015-08-21",
+        "2017-10-14"
+      ],
+      "label": "labels/oscd/Onera Satellite Change Detection dataset - Train Labels/nantes/cm/nantes-cm.tif",
+      "preview": "labels/oscd/Onera Satellite Change Detection dataset - Train Labels/nantes/cm/cm.png",
+      "extent_lonlat": [
+        -1.5773963928222656,
+        47.175595157859455,
+        -1.5121650695800781,
+        47.234139960174616
+      ],
+      "checksums": {
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/nantes/imgs_1_rect/B02.tif": "15dffb6d82c11ac32cb56a5ccde44de082a359fae7582457df6ffabab8756d7f",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/nantes/imgs_1_rect/B03.tif": "a19b9b47bfb3cf9c51c0eddcc8051e4600a18f44e17815fa446b37794ec2dd3e",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/nantes/imgs_1_rect/B04.tif": "48665418206452315add611e1b75801a8f53af9bed92e823ec705f1c604d7e41",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/nantes/imgs_1_rect/B08.tif": "2f734483e2d063a1b301d53e978048b6b19fde8d2e267a55da5c2b0ac74270fb",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/nantes/imgs_2_rect/B02.tif": "595342ce4a30ad81932badd7edc32934cc0b29af9203b68174e853a02c023d81",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/nantes/imgs_2_rect/B03.tif": "7b05928f82b2ad22dba5e9b55dafa7bac0a5c43707850a7c738ab7de014fb3d4",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/nantes/imgs_2_rect/B04.tif": "15227bd8338eabca9649067ec7def00499489671ca03b0beb7a1262437c5d5ad",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/nantes/imgs_2_rect/B08.tif": "453771a6c571c4c22dd61f09b7a6805d03f73c93d327411eec72fdf7a42a03cf",
+        "labels/oscd/Onera Satellite Change Detection dataset - Train Labels/nantes/cm/nantes-cm.tif": "9dec7d4eab48802131ce1e62259801f6ae078c39e3567dd2271151b7a369fd54",
+        "labels/oscd/Onera Satellite Change Detection dataset - Train Labels/nantes/cm/cm.png": "b99a5fd5fd7a99b457112113edf152f2c021c445c0d4d5e046c54691459d81d6"
+      }
+    },
+    {
+      "schema_version": 1,
+      "name": "dubai",
+      "split": "test",
+      "before": [
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/dubai/imgs_1_rect/B02.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/dubai/imgs_1_rect/B03.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/dubai/imgs_1_rect/B04.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/dubai/imgs_1_rect/B08.tif"
+      ],
+      "after": [
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/dubai/imgs_2_rect/B02.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/dubai/imgs_2_rect/B03.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/dubai/imgs_2_rect/B04.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/dubai/imgs_2_rect/B08.tif"
+      ],
+      "dates": [
+        "2015-12-11",
+        "2018-03-30"
+      ],
+      "label": "labels/oscd/Onera Satellite Change Detection dataset - Test Labels/dubai/cm/dubai-cm.tif",
+      "preview": "labels/oscd/Onera Satellite Change Detection dataset - Test Labels/dubai/cm/cm.png",
+      "extent_lonlat": [
+        55.19376754760742,
+        25.0003719913183,
+        55.253849029541016,
+        25.073782645952882
+      ],
+      "checksums": {
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/dubai/imgs_1_rect/B02.tif": "ce471039d327aa9ede793d6705c659ed57e83bee725914452311fc73037cdc4f",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/dubai/imgs_1_rect/B03.tif": "8bd5cde493a9f53e30664d068fb40bc2e93e0d629a0566caea2aa625606609e5",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/dubai/imgs_1_rect/B04.tif": "6c5bfd33efdfe37af566f126c15b15ae83df346ec5ec2f29a7c04709b4a919eb",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/dubai/imgs_1_rect/B08.tif": "524a1b62b958454cf3c19e0e554257a31f41b61074a3d69facc5c8e1efba4d29",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/dubai/imgs_2_rect/B02.tif": "1c543715baad13330e3bfc3413bd1b0ad06f9d9c28ddb4a6895f5cc95d7ddf1c",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/dubai/imgs_2_rect/B03.tif": "e7be2e54356fb86c958f95fcb9eda9d24a812c4ef596a6290a116c234fb195c7",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/dubai/imgs_2_rect/B04.tif": "4928507b236e6dda8cce0f80ee77552a81ca758067784135d6afc9e5986b95e0",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/dubai/imgs_2_rect/B08.tif": "1cc883fce116bb53dd4388a32178d86f96cdb9cf4e5f5d02ba617075938d617c",
+        "labels/oscd/Onera Satellite Change Detection dataset - Test Labels/dubai/cm/dubai-cm.tif": "ca0c48d226fe19328373f319a8c25f954c382eadf22ec676d91bbc0c9faeb8b8",
+        "labels/oscd/Onera Satellite Change Detection dataset - Test Labels/dubai/cm/cm.png": "cef09fe4ff88debbb8784d4573f8e5e00ff0470aab1bdbd2ac06d921b9aa8a71"
+      }
+    },
+    {
+      "schema_version": 1,
+      "name": "rio",
+      "split": "test",
+      "before": [
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/rio/imgs_1_rect/B02.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/rio/imgs_1_rect/B03.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/rio/imgs_1_rect/B04.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/rio/imgs_1_rect/B08.tif"
+      ],
+      "after": [
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/rio/imgs_2_rect/B02.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/rio/imgs_2_rect/B03.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/rio/imgs_2_rect/B04.tif",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/rio/imgs_2_rect/B08.tif"
+      ],
+      "dates": [
+        "2016-04-24",
+        "2017-10-11"
+      ],
+      "label": "labels/oscd/Onera Satellite Change Detection dataset - Test Labels/rio/cm/rio-cm.tif",
+      "preview": "labels/oscd/Onera Satellite Change Detection dataset - Test Labels/rio/cm/cm.png",
+      "extent_lonlat": [
+        -43.403377532958984,
+        -22.98462936237051,
+        -43.36329460144042,
+        -22.951438332269273
+      ],
+      "checksums": {
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/rio/imgs_1_rect/B02.tif": "67bae5a5ccd897e29cf0b830e6d27bfd2ec9031b746c4477304c90acea50702a",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/rio/imgs_1_rect/B03.tif": "3bd74509d07bc6eb76066f1a3ca0f7936c09422275af04a68582e1ea04695d8b",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/rio/imgs_1_rect/B04.tif": "7e4cf83d8b102c2ceb59210cbfaab3deb3922b4ed1df2d6dd76e45a021d6fd72",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/rio/imgs_1_rect/B08.tif": "1c296c6ca7a6e59047a612ef0bde891298be129e075c7af14588b73b56375f5b",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/rio/imgs_2_rect/B02.tif": "2bb39e02050dd5d852d324ce372ac14b2d9eaf2e9fe489f8d8aa2d7e44126c78",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/rio/imgs_2_rect/B03.tif": "ab784e079727b95bae2222e095e792db7d5026d3f290781adf2cd7e41795e072",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/rio/imgs_2_rect/B04.tif": "8ea1276b9bfd5b37d1c6f9af3eab00a6c67a8ecae6596e094a6fcefaddc54e8d",
+        "labels/oscd/Onera Satellite Change Detection dataset - Images/rio/imgs_2_rect/B08.tif": "ed190c11c8ae3192336db13b66cc7066e268ce04a0b0564f7196cb414703b6f9",
+        "labels/oscd/Onera Satellite Change Detection dataset - Test Labels/rio/cm/rio-cm.tif": "c8ea0f6f54d0fd956a98a3ff4907fa9dc9904f4001ccf216451f2410bc578716",
+        "labels/oscd/Onera Satellite Change Detection dataset - Test Labels/rio/cm/cm.png": "fba81809c1815fb7b5dbefaa7a01666d4c024a77d426d7c7a10d0541d5e70a8a"
+      }
+    }
+  ],
+  "seed": 42
+}
