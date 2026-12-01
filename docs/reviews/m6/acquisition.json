@@ -1,0 +1,88 @@
+{
+  "site": "Landcover-1076748",
+  "split": "val",
+  "sources": [
+    {
+      "url": "https://zenodo.org/records/15382551/files/lr_dataset_l2a.zip?download=1",
+      "archive_bytes": 25493197186,
+      "downloaded_bytes": 79909250,
+      "files": {
+        "lr_dataset/Landcover-1076748/L2A/Landcover-1076748-1-L2A_data.tiff": {
+          "bytes": 1199680,
+          "sha256": "ce92e627d39d3f296539fbf1c14a289002515f017b38221704873139c0bb0243"
+        },
+        "lr_dataset/Landcover-1076748/L2A/Landcover-1076748-2-L2A_data.tiff": {
+          "bytes": 1199680,
+          "sha256": "5f12d13b45048a0b2e821ffa728a27e3441cfd72f07d9e02ca9614fe2b9462b1"
+        },
+        "lr_dataset/Landcover-1076748/L2A/Landcover-1076748-3-L2A_data.tiff": {
+          "bytes": 1199680,
+          "sha256": "50d8238a8fd72ac48e4bb1045dfb0d87d96efcb61014f272876dedc14b2ca718"
+        },
+        "lr_dataset/Landcover-1076748/L2A/Landcover-1076748-4-L2A_data.tiff": {
+          "bytes": 1199680,
+          "sha256": "976a007e713bb5b8d0f191d73c44676b43969f2f2a7066f98e5ee91812854e50"
+        },
+        "lr_dataset/Landcover-1076748/L2A/Landcover-1076748-5-L2A_data.tiff": {
+          "bytes": 1199680,
+          "sha256": "654d0e678473e2b8b654551b830432cebc8b9dcbddeae3ab6d25b129322d1a43"
+        },
+        "lr_dataset/Landcover-1076748/L2A/Landcover-1076748-6-L2A_data.tiff": {
+          "bytes": 1199680,
+          "sha256": "fd648a42f2ed101e2f966b3d99421d99fb4ecfa5c25873711a5df19a3e87a0d4"
+        },
+        "lr_dataset/Landcover-1076748/L2A/Landcover-1076748-7-L2A_data.tiff": {
+          "bytes": 1199680,
+          "sha256": "014295470b0f27064aa15b4fd4862b5f4aa32a94ed22fc3091829b4b2b6d4be8"
+        },
+        "lr_dataset/Landcover-1076748/L2A/Landcover-1076748-8-L2A_data.tiff": {
+          "bytes": 1199680,
+          "sha256": "31d00999db82e665e3d7180149470490cba2040a757b3dd58ae34079c227b0b5"
+        },
+        "lr_dataset/Landcover-1076748/L2A/Landcover-1076748-1-CLM.tiff": {
+          "bytes": 106638,
+          "sha256": "63d8aaba781f1a7aa286418cd508db1ffbd493b41c11cdbe3464e4d796f119dd"
+        },
+        "lr_dataset/Landcover-1076748/L2A/Landcover-1076748-2-CLM.tiff": {
+          "bytes": 106638,
+          "sha256": "63d8aaba781f1a7aa286418cd508db1ffbd493b41c11cdbe3464e4d796f119dd"
+        },
+        "lr_dataset/Landcover-1076748/L2A/Landcover-1076748-3-CLM.tiff": {
+          "bytes": 106638,
+          "sha256": "63d8aaba781f1a7aa286418cd508db1ffbd493b41c11cdbe3464e4d796f119dd"
+        },
+        "lr_dataset/Landcover-1076748/L2A/Landcover-1076748-4-CLM.tiff": {
+          "bytes": 106638,
+          "sha256": "63d8aaba781f1a7aa286418cd508db1ffbd493b41c11cdbe3464e4d796f119dd"
+        },
+        "lr_dataset/Landcover-1076748/L2A/Landcover-1076748-5-CLM.tiff": {
+          "bytes": 106638,
+          "sha256": "63d8aaba781f1a7aa286418cd508db1ffbd493b41c11cdbe3464e4d796f119dd"
+        },
+        "lr_dataset/Landcover-1076748/L2A/Landcover-1076748-6-CLM.tiff": {
+          "bytes": 106638,
+          "sha256": "63d8aaba781f1a7aa286418cd508db1ffbd493b41c11cdbe3464e4d796f119dd"
+        },
+        "lr_dataset/Landcover-1076748/L2A/Landcover-1076748-7-CLM.tiff": {
+          "bytes": 106638,
+          "sha256": "63d8aaba781f1a7aa286418cd508db1ffbd493b41c11cdbe3464e4d796f119dd"
+        },
+        "lr_dataset/Landcover-1076748/L2A/Landcover-1076748-8-CLM.tiff": {
+          "bytes": 106638,
+          "sha256": "1021dfd1dca812c8e6fc0063579b436459af3e047187d37d59809829e759aea8"
+        }
+      }
+    },
+    {
+      "url": "https://zenodo.org/records/15382551/files/hr_dataset.zip?download=1",
+      "archive_bytes": 40829062202,
+      "downloaded_bytes": 18484282,
+      "files": {
+        "hr_dataset/Landcover-1076748/Landcover-1076748_ps.tiff": {
+          "bytes": 8893956,
+          "sha256": "5ea134f6bfeb7c734a45c44fcceda9eafa4ff3c98158a6e14a8a537c0ed4cb87"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,64 @@
+{
+  "site": "Landcover-1076748",
+  "checkpoint_sha256": "bf073a95a3d40e1c9e07806944de897c336b318e5328c55e96da82d94750edcd",
+  "parameters": 3260452,
+  "input_shape": [
+    1,
+    8,
+    12,
+    50,
+    50
+  ],
+  "output_shape": [
+    1,
+    1,
+    3,
+    156,
+    156
+  ],
+  "chip_origin_in_resized_lr": [
+    110,
+    0
+  ],
+  "common_clear_fraction": 0.8184,
+  "score_pixels": 19904,
+  "target_bias_adjusted": false,
+  "results": {
+    "highresnet": {
+      "mae": 0.04303736984729767,
+      "mse": 0.0018905315082520247,
+      "psnr_db": 27.23416080139077,
+      "target_mean_adjusted_psnr_db": 47.04182672378002,
+      "outside_unit_range_fraction": 1.0,
+      "cpu_seconds": 0.7064688050013501,
+      "value_range": [
+        -0.03353589400649071,
+        -0.010871066711843014
+      ]
+    },
+    "published_bicubic": {
+      "mae": 0.5414913892745972,
+      "mse": 0.35617080330848694,
+      "psnr_db": 4.4834168420380385,
+      "target_mean_adjusted_psnr_db": 29.114228470735675,
+      "outside_unit_range_fraction": 5.024115671403706e-05,
+      "cpu_seconds": 0.0011851390008814633,
+      "value_range": [
+        0.13501740992069244,
+        1.0079877376556396
+      ]
+    },
+    "reflectance_bicubic": {
+      "mae": 0.009697753936052322,
+      "mse": 0.0001178813909064047,
+      "psnr_db": 39.285547484633355,
+      "target_mean_adjusted_psnr_db": 46.89261083613445,
+      "outside_unit_range_fraction": 0.0,
+      "cpu_seconds": null,
+      "value_range": [
+        0.021185655146837234,
+        0.03868897259235382
+      ]
+    }
+  }
+}
