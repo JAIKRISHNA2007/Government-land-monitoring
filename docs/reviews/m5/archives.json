@@ -1,0 +1,20 @@
+[
+  {
+    "archive": "spacenet7-pilot-train.zip",
+    "bytes": 16779165,
+    "sha256": "1daef344cd123ead4dbe56d346438a507c78e640c8ad82d38c03fde719ceda0e",
+    "members": 21
+  },
+  {
+    "archive": "spacenet7-pilot-validation.zip",
+    "bytes": 19271053,
+    "sha256": "c3e9250bd6dbda82f5a5fe9d6fb7b9931e6a4516b6c0b2ebb58fc3bc6945b0ba",
+    "members": 21
+  },
+  {
+    "archive": "spacenet7-pilot-test.zip",
+    "bytes": 14666715,
+    "sha256": "305ced42f1e8fcd39ab1ab53a3ababa5268c09111a712c9a47722742890f4137",
+    "members": 21
+  }
+]

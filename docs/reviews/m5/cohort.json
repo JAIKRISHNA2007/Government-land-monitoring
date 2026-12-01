@@ -1,0 +1,293 @@
+[
+  {
+    "site": "L15-0331E-1257N_1327_3160_13",
+    "split": "train",
+    "pair_manifest_sha256": "f5649815f08212bf997852a17e03866dbcf6066248dd8eb48c75e6157c6c0dd3",
+    "dates": [
+      "2018-06-29T19:03:50.419000+00:00",
+      "2019-06-04T19:03:59.672000+00:00"
+    ],
+    "pair_id": "pair-8fd689c1f24f96b53b3b5ec54b39cc35b9b80312df568e6590ee4f9897180d9f",
+    "coverage": 0.986114501953125,
+    "residual_m": 3.0413812651491097,
+    "green_band_correlations": [
+      0.7783496187436947,
+      0.9040059370408114
+    ],
+    "valid_negative_positive": [
+      64584,
+      19
+    ],
+    "hr_transform": [
+      4.77731426716,
+      0.0,
+      -13545864.404585794,
+      0.0,
+      -4.77731426716,
+      4578883.742395196
+    ],
+    "hr_crs": "EPSG:3857",
+    "low_grid": {
+      "schema_version": 1,
+      "crs": "EPSG:32610",
+      "affine": [
+        10.0,
+        0.0,
+        616180.0,
+        0.0,
+        -10.0,
+        4205590.0
+      ],
+      "width": 256,
+      "height": 256,
+      "spacing_m": 10.0,
+      "pixel_origin": "upper_left"
+    },
+    "original_sources": [
+      {
+        "file": "global_monthly_2018_05_mosaic_L15-0331E-1257N_1327_3160_13_Buildings.geojson",
+        "bytes": 868728,
+        "sha256": "8f92df9caf03484d648b22fbc2a94778fcccb8ba913f3832bf31ec6db00ed1a7",
+        "url": "https://spacenet-dataset.s3.amazonaws.com/spacenet/SN7_buildings/train/L15-0331E-1257N_1327_3160_13/labels_match/global_monthly_2018_05_mosaic_L15-0331E-1257N_1327_3160_13_Buildings.geojson"
+      },
+      {
+        "file": "global_monthly_2018_06_mosaic_L15-0331E-1257N_1327_3160_13_Buildings.geojson",
+        "bytes": 876133,
+        "sha256": "fc1150d1f21396e4c99fcbf04c1d64c36229cd06a045d256684a36e1439b0864",
+        "url": "https://spacenet-dataset.s3.amazonaws.com/spacenet/SN7_buildings/train/L15-0331E-1257N_1327_3160_13/labels_match/global_monthly_2018_06_mosaic_L15-0331E-1257N_1327_3160_13_Buildings.geojson"
+      },
+      {
+        "file": "global_monthly_2018_06_mosaic_L15-0331E-1257N_1327_3160_13.tif",
+        "bytes": 4193671,
+        "sha256": "95ddd384d06c25707ccf762ebc9dc26f8353c8c26428c87e7e9985328652eb3e",
+        "url": "https://spacenet-dataset.s3.amazonaws.com/spacenet/SN7_buildings/train/L15-0331E-1257N_1327_3160_13/images_masked/global_monthly_2018_06_mosaic_L15-0331E-1257N_1327_3160_13.tif"
+      },
+      {
+        "file": "global_monthly_2018_07_mosaic_L15-0331E-1257N_1327_3160_13_Buildings.geojson",
+        "bytes": 878736,
+        "sha256": "30e58abfc1448ad1e98dc41f4421c395fcf475b03fe24c60354b1f6302c9a8e9",
+        "url": "https://spacenet-dataset.s3.amazonaws.com/spacenet/SN7_buildings/train/L15-0331E-1257N_1327_3160_13/labels_match/global_monthly_2018_07_mosaic_L15-0331E-1257N_1327_3160_13_Buildings.geojson"
+      },
+      {
+        "file": "global_monthly_2019_05_mosaic_L15-0331E-1257N_1327_3160_13_Buildings.geojson",
+        "bytes": 895982,
+        "sha256": "dd5e7d7ebd526c5ae9f703bef85494de3ede72a3a29b6eb786ba95b071bd5581",
+        "url": "https://spacenet-dataset.s3.amazonaws.com/spacenet/SN7_buildings/train/L15-0331E-1257N_1327_3160_13/labels_match/global_monthly_2019_05_mosaic_L15-0331E-1257N_1327_3160_13_Buildings.geojson"
+      },
+      {
+        "file": "global_monthly_2019_06_mosaic_L15-0331E-1257N_1327_3160_13_Buildings.geojson",
+        "bytes": 899944,
+        "sha256": "7cd347adb222d01eb5300ac2df07de73d92258d64cb78b9d2e04be1e34b174cb",
+        "url": "https://spacenet-dataset.s3.amazonaws.com/spacenet/SN7_buildings/train/L15-0331E-1257N_1327_3160_13/labels_match/global_monthly_2019_06_mosaic_L15-0331E-1257N_1327_3160_13_Buildings.geojson"
+      },
+      {
+        "file": "global_monthly_2019_06_mosaic_L15-0331E-1257N_1327_3160_13.tif",
+        "bytes": 4193671,
+        "sha256": "f7e3a8532bc82756f33218f24ad3326abb913b8c701cf793ae80e0f7209fd43c",
+        "url": "https://spacenet-dataset.s3.amazonaws.com/spacenet/SN7_buildings/train/L15-0331E-1257N_1327_3160_13/images_masked/global_monthly_2019_06_mosaic_L15-0331E-1257N_1327_3160_13.tif"
+      },
+      {
+        "file": "global_monthly_2019_07_mosaic_L15-0331E-1257N_1327_3160_13_Buildings.geojson",
+        "bytes": 904706,
+        "sha256": "0003406c347fa0b1239d371e4709e1dc8bffd10e941bb5c40d4d1170880065dd",
+        "url": "https://spacenet-dataset.s3.amazonaws.com/spacenet/SN7_buildings/train/L15-0331E-1257N_1327_3160_13/labels_match/global_monthly_2019_07_mosaic_L15-0331E-1257N_1327_3160_13_Buildings.geojson"
+      }
+    ],
+    "file": "L15-0331E-1257N_1327_3160_13.npz",
+    "sha256": "41eec91c1d714f19289df34240fb60e53d63ad3af4d6c277c75f511cd625334c"
+  },
+  {
+    "site": "L15-0358E-1220N_1433_3310_13",
+    "split": "validation",
+    "pair_manifest_sha256": "49c1eb27d2c39b4cb83aa54624a47e833e15ac148ecd0bcf1ae6c1883a7264d3",
+    "dates": [
+      "2018-06-10T18:35:15.222000+00:00",
+      "2019-06-30T18:35:22.110000+00:00"
+    ],
+    "pair_id": "pair-d3dc8c9985ad62fa40c492496147ab06e3a925b96c3c63fd401f1a405fbb5047",
+    "coverage": 0.9464569091796875,
+    "residual_m": 2.5,
+    "green_band_correlations": [
+      0.9782752196309068,
+      0.9534121089508377
+    ],
+    "valid_negative_positive": [
+      60190,
+      791
+    ],
+    "hr_transform": [
+      4.77731426716,
+      0.0,
+      -13027315.604699157,
+      0.0,
+      -4.77731426716,
+      3845088.270857503
+    ],
+    "hr_crs": "EPSG:3857",
+    "low_grid": {
+      "schema_version": 1,
+      "crs": "EPSG:32611",
+      "affine": [
+        10.0,
+        0.0,
+        498310.0,
+        0.0,
+        -10.0,
+        3608490.0
+      ],
+      "width": 256,
+      "height": 256,
+      "spacing_m": 10.0,
+      "pixel_origin": "upper_left"
+    },
+    "original_sources": [
+      {
+        "file": "global_monthly_2018_05_mosaic_L15-0358E-1220N_1433_3310_13_Buildings.geojson",
+        "bytes": 1682951,
+        "sha256": "6ed3c5f35bb55a10759c47f0ce0ed12c8d18fae4b937de2fba2294c8c984caab",
+        "url": "https://spacenet-dataset.s3.amazonaws.com/spacenet/SN7_buildings/train/L15-0358E-1220N_1433_3310_13/labels_match/global_monthly_2018_05_mosaic_L15-0358E-1220N_1433_3310_13_Buildings.geojson"
+      },
+      {
+        "file": "global_monthly_2018_06_mosaic_L15-0358E-1220N_1433_3310_13_Buildings.geojson",
+        "bytes": 1798056,
+        "sha256": "c7ff58ae9e85bd928d72ac34146895ac683b52c2ece3e228933fa1dca4d21c40",
+        "url": "https://spacenet-dataset.s3.amazonaws.com/spacenet/SN7_buildings/train/L15-0358E-1220N_1433_3310_13/labels_match/global_monthly_2018_06_mosaic_L15-0358E-1220N_1433_3310_13_Buildings.geojson"
+      },
+      {
+        "file": "global_monthly_2018_06_mosaic_L15-0358E-1220N_1433_3310_13.tif",
+        "bytes": 4198313,
+        "sha256": "9caf075ab48dfec7d5fe21b22137ad0252cb686ac69613f8a99ad4b220653c8c",
+        "url": "https://spacenet-dataset.s3.amazonaws.com/spacenet/SN7_buildings/train/L15-0358E-1220N_1433_3310_13/images_masked/global_monthly_2018_06_mosaic_L15-0358E-1220N_1433_3310_13.tif"
+      },
+      {
+        "file": "global_monthly_2018_07_mosaic_L15-0358E-1220N_1433_3310_13_Buildings.geojson",
+        "bytes": 1871758,
+        "sha256": "c38e65c24fa8b9602f45cae86963fcc60ea427024c2af216d3e1e474ae2187f2",
+        "url": "https://spacenet-dataset.s3.amazonaws.com/spacenet/SN7_buildings/train/L15-0358E-1220N_1433_3310_13/labels_match/global_monthly_2018_07_mosaic_L15-0358E-1220N_1433_3310_13_Buildings.geojson"
+      },
+      {
+        "file": "global_monthly_2019_05_mosaic_L15-0358E-1220N_1433_3310_13_Buildings.geojson",
+        "bytes": 2008438,
+        "sha256": "a25bcbc56b2db02e7494dfde09aff289773944c26c4d5c7964329b13c5abb033",
+        "url": "https://spacenet-dataset.s3.amazonaws.com/spacenet/SN7_buildings/train/L15-0358E-1220N_1433_3310_13/labels_match/global_monthly_2019_05_mosaic_L15-0358E-1220N_1433_3310_13_Buildings.geojson"
+      },
+      {
+        "file": "global_monthly_2019_06_mosaic_L15-0358E-1220N_1433_3310_13_Buildings.geojson",
+        "bytes": 2015846,
+        "sha256": "1185113ec943dd1da62593d0e85aba7c8881ab74829664f725b6ab9ba8b2c051",
+        "url": "https://spacenet-dataset.s3.amazonaws.com/spacenet/SN7_buildings/train/L15-0358E-1220N_1433_3310_13/labels_match/global_monthly_2019_06_mosaic_L15-0358E-1220N_1433_3310_13_Buildings.geojson"
+      },
+      {
+        "file": "global_monthly_2019_06_mosaic_L15-0358E-1220N_1433_3310_13.tif",
+        "bytes": 4197767,
+        "sha256": "e4db01f8e5f270a4515f09d40f9905918afc709157f8f1aeda5cc3c72fc5baea",
+        "url": "https://spacenet-dataset.s3.amazonaws.com/spacenet/SN7_buildings/train/L15-0358E-1220N_1433_3310_13/images_masked/global_monthly_2019_06_mosaic_L15-0358E-1220N_1433_3310_13.tif"
+      },
+      {
+        "file": "global_monthly_2019_07_mosaic_L15-0358E-1220N_1433_3310_13_Buildings.geojson",
+        "bytes": 2041095,
+        "sha256": "609061e60f46f2402ba612745998a208d071c629a0cfd79c2d4a98eddbf88db7",
+        "url": "https://spacenet-dataset.s3.amazonaws.com/spacenet/SN7_buildings/train/L15-0358E-1220N_1433_3310_13/labels_match/global_monthly_2019_07_mosaic_L15-0358E-1220N_1433_3310_13_Buildings.geojson"
+      }
+    ],
+    "file": "L15-0358E-1220N_1433_3310_13.npz",
+    "sha256": "962b59839ad862bb14eb73ba9430428af44b8e1693abf19c58862a9e670adf66"
+  },
+  {
+    "site": "L15-1203E-1203N_4815_3378_13",
+    "split": "test",
+    "pair_manifest_sha256": "622a5e5f439e3270bbe06ff6a1117547d6ed1fee7a92bff070b3860aa4c7b5ec",
+    "dates": [
+      "2018-06-23T08:41:51.119000+00:00",
+      "2019-06-18T08:42:00.161000+00:00"
+    ],
+    "pair_id": "pair-73d323989ab71b37c09f33197bd2f753821e314f48a052ab41fce23e45b1a483",
+    "coverage": 0.9922027587890625,
+    "residual_m": 2.23606797749979,
+    "green_band_correlations": [
+      0.9491304113246578,
+      0.9470643284758504
+    ],
+    "valid_negative_positive": [
+      63121,
+      991
+    ],
+    "hr_transform": [
+      4.77731426716,
+      0.0,
+      3517326.293088414,
+      0.0,
+      -4.77731426716,
+      3512434.3232788397
+    ],
+    "hr_crs": "EPSG:3857",
+    "low_grid": {
+      "schema_version": 1,
+      "crs": "EPSG:32636",
+      "affine": [
+        10.0,
+        0.0,
+        365550.0,
+        0.0,
+        -10.0,
+        3326420.0
+      ],
+      "width": 256,
+      "height": 256,
+      "spacing_m": 10.0,
+      "pixel_origin": "upper_left"
+    },
+    "original_sources": [
+      {
+        "file": "global_monthly_2018_05_mosaic_L15-1203E-1203N_4815_3378_13_Buildings.geojson",
+        "bytes": 106745,
+        "sha256": "02a8fd88ea8a743acc4aa5196f1d9dfd3e54f7d8d69aaf747ddf1e4f42f96568",
+        "url": "https://spacenet-dataset.s3.amazonaws.com/spacenet/SN7_buildings/train/L15-1203E-1203N_4815_3378_13/labels_match/global_monthly_2018_05_mosaic_L15-1203E-1203N_4815_3378_13_Buildings.geojson"
+      },
+      {
+        "file": "global_monthly_2018_06_mosaic_L15-1203E-1203N_4815_3378_13_Buildings.geojson",
+        "bytes": 113542,
+        "sha256": "d529a32ca530363f18d893b3a0a333e591381da5993cc91797851d3e271905a2",
+        "url": "https://spacenet-dataset.s3.amazonaws.com/spacenet/SN7_buildings/train/L15-1203E-1203N_4815_3378_13/labels_match/global_monthly_2018_06_mosaic_L15-1203E-1203N_4815_3378_13_Buildings.geojson"
+      },
+      {
+        "file": "global_monthly_2018_06_mosaic_L15-1203E-1203N_4815_3378_13.tif",
+        "bytes": 2456866,
+        "sha256": "b063680bf85cc634d9a32bbabc8c6fd09b649f1f6699ba8133a1a80d3196b75c",
+        "url": "https://spacenet-dataset.s3.amazonaws.com/spacenet/SN7_buildings/train/L15-1203E-1203N_4815_3378_13/images_masked/global_monthly_2018_06_mosaic_L15-1203E-1203N_4815_3378_13.tif"
+      },
+      {
+        "file": "global_monthly_2018_07_mosaic_L15-1203E-1203N_4815_3378_13_Buildings.geojson",
+        "bytes": 123307,
+        "sha256": "48d8ac23c589d05596fd3d0f761400c59e7c089dbde3f0e5248fa2661efec1ca",
+        "url": "https://spacenet-dataset.s3.amazonaws.com/spacenet/SN7_buildings/train/L15-1203E-1203N_4815_3378_13/labels_match/global_monthly_2018_07_mosaic_L15-1203E-1203N_4815_3378_13_Buildings.geojson"
+      },
+      {
+        "file": "global_monthly_2019_05_mosaic_L15-1203E-1203N_4815_3378_13_Buildings.geojson",
+        "bytes": 446394,
+        "sha256": "e3b3ec8810829a42725869070d288d6e9bd5ba9143341daf6c82ddf3038ccafa",
+        "url": "https://spacenet-dataset.s3.amazonaws.com/spacenet/SN7_buildings/train/L15-1203E-1203N_4815_3378_13/labels_match/global_monthly_2019_05_mosaic_L15-1203E-1203N_4815_3378_13_Buildings.geojson"
+      },
+      {
+        "file": "global_monthly_2019_06_mosaic_L15-1203E-1203N_4815_3378_13_Buildings.geojson",
+        "bytes": 461001,
+        "sha256": "25dc233b86665e041c94e3fb1b1f8b212306c2e21885a5aa0511f98182bc8e5e",
+        "url": "https://spacenet-dataset.s3.amazonaws.com/spacenet/SN7_buildings/train/L15-1203E-1203N_4815_3378_13/labels_match/global_monthly_2019_06_mosaic_L15-1203E-1203N_4815_3378_13_Buildings.geojson"
+      },
+      {
+        "file": "global_monthly_2019_06_mosaic_L15-1203E-1203N_4815_3378_13.tif",
+        "bytes": 2509108,
+        "sha256": "09643a1a358b227866cb76781670f8257258919fc653fb307a0d6dcc7ed31033",
+        "url": "https://spacenet-dataset.s3.amazonaws.com/spacenet/SN7_buildings/train/L15-1203E-1203N_4815_3378_13/images_masked/global_monthly_2019_06_mosaic_L15-1203E-1203N_4815_3378_13.tif"
+      },
+      {
+        "file": "global_monthly_2019_07_mosaic_L15-1203E-1203N_4815_3378_13_Buildings.geojson",
+        "bytes": 481465,
+        "sha256": "9063f81afb7a18b8f420dde1ecfe543ab71194e366d832e25778a9258f3872c8",
+        "url": "https://spacenet-dataset.s3.amazonaws.com/spacenet/SN7_buildings/train/L15-1203E-1203N_4815_3378_13/labels_match/global_monthly_2019_07_mosaic_L15-1203E-1203N_4815_3378_13_Buildings.geojson"
+      }
+    ],
+    "file": "L15-1203E-1203N_4815_3378_13.npz",
+    "sha256": "83117987a2c988ff59ab9a3190219a0c248fc4175cb0d2c1c4c9baa821602602"
+  }
+]

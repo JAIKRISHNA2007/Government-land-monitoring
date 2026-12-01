@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "source": "https://spacenet.ai/sn7-challenge/",
+  "license": "CC BY-SA 4.0",
+  "endpoint_months": ["2018_06", "2019_06"],
+  "bracketing_months": [["2018_05", "2018_06", "2018_07"], ["2019_05", "2019_06", "2019_07"]],
+  "sites": {
+    "L15-0331E-1257N_1327_3160_13": "train",
+    "L15-0358E-1220N_1433_3310_13": "validation",
+    "L15-1203E-1203N_4815_3378_13": "test"
+  }
+}
