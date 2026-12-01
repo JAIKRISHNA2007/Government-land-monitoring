@@ -16,4 +16,4 @@ Local Streamlit map application + Python CLI with real historical satellite inpu
 ## Status
 The locked foundation has been verified on Linux x64 with Python 3.11. Native Windows execution is pending. See [module status](docs/STATUS.md) for the data, model and prototype gates.
 
-M1 verified a real Amone research boundary and acquired two Sentinel-2 windows. Independent benchmark sample access remains pending. See the [M1 evidence and reproduction commands](docs/reviews/M1.md).
+M1 verified the Amone research boundary and Sentinel-2 pair and restored a licensed OSCD benchmark sample from the private backup. See the [M1 evidence and restoration instructions](docs/reviews/M1.md).

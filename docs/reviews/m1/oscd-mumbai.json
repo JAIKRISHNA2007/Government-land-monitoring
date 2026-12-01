@@ -1,0 +1,106 @@
+{
+  "archive": {
+    "bytes": 5392810,
+    "name": "oscd-mumbai-offline.zip",
+    "sha256": "268ffd1d5aade60c5f2fcf9ea60621ef6fa9595d9cc69658d2e6c36e5a9cb823"
+  },
+  "bands": [
+    "B02",
+    "B03",
+    "B04",
+    "B08"
+  ],
+  "citation_url": "https://rcdaudt.github.io/oscd/",
+  "crs": null,
+  "dataset": "OSCD Mumbai official training site",
+  "dates": [
+    "2015-11-30",
+    "2018-03-19"
+  ],
+  "height": 858,
+  "image_attribution": "Contains modified Copernicus Sentinel data 2015–2018",
+  "image_licence_url": "https://sentinels.copernicus.eu/documents/247904/690755/Sentinel_Data_Legal_Notice",
+  "label_coding_validated_against": "official cm.png",
+  "label_counts": {
+    "1_no_change": 465662,
+    "2_change": 12244
+  },
+  "label_licence": "CC BY-NC-SA; author archive notice does not specify version",
+  "module": "M1",
+  "registration": "author-rectified, by array index",
+  "schema_version": 1,
+  "source_archives": {
+    "images": {
+      "archive_bytes": 512716711,
+      "downloaded_bytes": 8875943,
+      "files": {
+        "Onera Satellite Change Detection dataset - Images/README.txt": {
+          "bytes": 2604,
+          "sha256": "5d00cc6dba9e19196ea60b92f925e8e354814f0d59f44fe07d95f789c2f0e3d4"
+        },
+        "Onera Satellite Change Detection dataset - Images/mumbai/dates.txt": {
+          "bytes": 34,
+          "sha256": "bdb6152a918f8b86f0e1534c0f3cf05501ed750f81a8935866d6d9614f962fec"
+        },
+        "Onera Satellite Change Detection dataset - Images/mumbai/imgs_1_rect/B02.tif": {
+          "bytes": 956080,
+          "sha256": "a10cbbac1b5f67811a6ab74ff2e0e7c4e7c21c9fbebfcf0f00ba2e4ea8b7ab1d"
+        },
+        "Onera Satellite Change Detection dataset - Images/mumbai/imgs_1_rect/B03.tif": {
+          "bytes": 956080,
+          "sha256": "068dee8426750d69f653631f3f5df46af064ce2b238ec489680f9a6aa1b923c2"
+        },
+        "Onera Satellite Change Detection dataset - Images/mumbai/imgs_1_rect/B04.tif": {
+          "bytes": 956080,
+          "sha256": "82ff0b34c2dafe729e0695aad2d16f0e7a356aee11028ac5a12254729347fd2f"
+        },
+        "Onera Satellite Change Detection dataset - Images/mumbai/imgs_1_rect/B08.tif": {
+          "bytes": 956080,
+          "sha256": "4eea547b516d93aefad513a0b29af37b05d29f5f1b71f86623159a68b013e363"
+        },
+        "Onera Satellite Change Detection dataset - Images/mumbai/imgs_2_rect/B02.tif": {
+          "bytes": 956080,
+          "sha256": "6d3af65a4ed31e33fe32cb21b97a41c1ab17c682417bf7c1aa5a16ea589543af"
+        },
+        "Onera Satellite Change Detection dataset - Images/mumbai/imgs_2_rect/B03.tif": {
+          "bytes": 956080,
+          "sha256": "970b355d1a2d599ad60e70e67dc9dc327fd78a34568f83096af625ef4eca9e16"
+        },
+        "Onera Satellite Change Detection dataset - Images/mumbai/imgs_2_rect/B04.tif": {
+          "bytes": 956080,
+          "sha256": "cc92269a1562cc6468b94d0556baace96dda962132afadf6a890e51d4b7b7a70"
+        },
+        "Onera Satellite Change Detection dataset - Images/mumbai/imgs_2_rect/B08.tif": {
+          "bytes": 956080,
+          "sha256": "46d0d85a2e80555a1eacfb3a9c6e556dd4bf81ceaf684ff51ab458956e77d1ac"
+        },
+        "Onera Satellite Change Detection dataset - Images/mumbai/mumbai.geojson": {
+          "bytes": 316,
+          "sha256": "e86d2e0e64ead83cb862134cc0d04f2b5a55f5a7b32d8c314c34975dab88e7a3"
+        }
+      },
+      "url": "https://partage.imt.fr/index.php/s/gKRaWgRnLMfwMGo/download"
+    },
+    "labels": {
+      "archive_bytes": 137873,
+      "downloaded_bytes": 137873,
+      "files": {
+        "Onera Satellite Change Detection dataset - Train Labels/README.txt": {
+          "bytes": 2604,
+          "sha256": "5d00cc6dba9e19196ea60b92f925e8e354814f0d59f44fe07d95f789c2f0e3d4"
+        },
+        "Onera Satellite Change Detection dataset - Train Labels/mumbai/cm/cm.png": {
+          "bytes": 7022,
+          "sha256": "cfb149a91d134ea154c048cc03a77f6a8991eff680c493ecb6e7f52cd93cba8e"
+        },
+        "Onera Satellite Change Detection dataset - Train Labels/mumbai/cm/mumbai-cm.tif": {
+          "bytes": 478660,
+          "sha256": "89aea8832301e71eae2a54a3220e06b25b9fe694f590323b920790d5f8d0da95"
+        }
+      },
+      "url": "https://partage.mines-telecom.fr/index.php/s/2D6n03k58ygBSpu/download"
+    }
+  },
+  "spacing_m": 10,
+  "width": 557
+}
