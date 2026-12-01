@@ -11,7 +11,7 @@ M0 through M5 passed their research gates on Linux x64 on 2026-12-01. The Amone 
 | M5 B | COMPLETE | [Original pilot](reviews/M5.md) and [expanded A/B comparison](reviews/M5-expanded.md). Expanded to six training, two validation and two new test sites. A and B passed the 50% validation precision gate and missed 50% on the new sites. |
 | M6 C | PARTIAL | [M6 evidence](reviews/M6.md). Official preprocessing and target-independent radiometry checks reproduced on the licensed WorldStrat validation chip. Temporal COG access returned HTTP 503 before a before/after stack could be acquired. |
 | M7 Validation | PARTIAL | [M7 evidence](reviews/M7.md). Fresh Linux replay, held-out A/B, cascade and recovery verified. The official radar catalogue confirmed a repeat pair and calibration requires OAuth. Native Windows, radar replay, C detection and authoritative validation remain open. |
-| M8 Delivery | NOT_STARTED | Awaits the remaining validation gate. The [recovery runbook](OPERATIONS.md#restore-the-verified-research-prototype) covers the available Linux prototype and research artifacts. |
+| M8 Delivery | PARTIAL | The [research handoff](reviews/M8.md) covers the verified Linux demo, restoration, model inventory and measured budget. Full acceptance awaits the remaining M7 gate. |
 Update per module: status COMPLETE/PARTIAL/BLOCKED/NOT_STARTED, date, exact inputs/output hashes, tests and observed results, code commit, remote checkpoint or downloadable archive, open blockers, next action. Separate research-ready and verified-ready. Never mark complete if mandatory gate unmet. 
 
 Bootstrap partial test evidence: [reviews/bootstrap.md](reviews/bootstrap.md). No claim of target runtime compatibility.

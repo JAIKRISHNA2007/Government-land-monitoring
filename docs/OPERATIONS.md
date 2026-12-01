@@ -14,6 +14,7 @@ Use a fresh checkout of `dev/prototype`, `uv sync --locked`, and the private `Go
 | Restore all ten OSCD sites and train the original local baseline | [M3](reviews/M3.md) |
 | Replay the study, restore the saved SQLite state, and open the localhost dashboard | [M4](reviews/M4.md) |
 | Restore the matched SpaceNet cohort and reproduce A, B and no-distillation | [M5](reviews/M5.md) |
+| Restore the ten-site expanded SpaceNet cohort and benchmark | [M5 expanded](reviews/M5-expanded.md) |
 | Restore the eight-revisit validation data and reproduce the CPU HighResNet test | [M6](reviews/M6.md) |
 
-The M4 state archive provides the recorded replay and evidence for recovery without a new inference. A new replay requires the verified aligned pair and a trusted locally trained Method A artifact. The M5 and M6 research experiments run separately from the existing dashboard.
+The M4 state archive provides the recorded replay and evidence for recovery without a new inference. A new replay requires the verified aligned pair and a trusted locally trained Method A artifact. The M5 and M6 research experiments run separately from the existing dashboard. The [research handoff](reviews/M8.md) has the short demo, PowerShell verification checklist and measured resource budget.
