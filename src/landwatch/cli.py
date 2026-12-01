@@ -5,7 +5,8 @@ import importlib
 import platform
 import struct
 import sys
-from importlib.metadata import PackageNotFoundError, version
+from datetime import date
+from importlib.metadata import version
 from pathlib import Path
 
 from landwatch.config import load_settings
@@ -36,7 +37,7 @@ CORE = {
     "joblib": "joblib",
 }
 PLANNED_COMMANDS = (
-    "data-audit", "acquire", "preprocess", "train", "evaluate",
+    "preprocess", "train", "evaluate",
     "run", "replay", "export", "backup", "restore", "status",
 )
 
@@ -54,7 +55,7 @@ def doctor(config_path: Path) -> int:
                 print(f"Rasterio GDAL: {module.__gdal_version__}")
             if name == "pyproj":
                 print(f"PyProj PROJ: {module.proj_version_str}")
-        except (ImportError, OSError, RuntimeError, ValueError, AttributeError, PackageNotFoundError) as exc:
+        except (ImportError, OSError, RuntimeError, ValueError, AttributeError) as exc:
             failures.append(f"{distribution}: {type(exc).__name__}")
     try:
         settings = load_settings(config_path)
@@ -70,12 +71,48 @@ def doctor(config_path: Path) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Landwatch research prototype")
-    parser.add_argument("command", choices=("doctor", *PLANNED_COMMANDS))
     parser.add_argument("--config", type=Path, default=Path("configs/prototype.yaml"))
+    commands = parser.add_subparsers(dest="command", required=True)
+    for name in ("doctor", "data-audit", "acquire", *PLANNED_COMMANDS):
+        command = commands.add_parser(name)
+        command.add_argument("--config", type=Path, default=argparse.SUPPRESS)
+    audit = commands.choices["data-audit"]
+    audit.add_argument("--reference", type=Path, default=Path("data/open_reference/Amone.parquet"))
+    audit.add_argument("--source-ref")
+    audit.add_argument("--source-date", default="unknown")
+    audit.add_argument("--landmarks", type=Path)
+    audit.add_argument("--map", type=Path)
+
+    acquire = commands.choices["acquire"]
+    acquire.add_argument("--start", type=date.fromisoformat)
+    acquire.add_argument("--end", type=date.fromisoformat)
+    acquire.add_argument("--limit", type=int, choices=range(1, 9), default=2)
+    acquire.add_argument("--collection", choices=("sentinel-2-l2a", "sentinel-2-c1-l2a"),
+                         default="sentinel-2-l2a")
+    actions = acquire.add_mutually_exclusive_group()
+    actions.add_argument("--discover-only", action="store_true")
+    actions.add_argument("--radar-catalogue", action="store_true")
+    actions.add_argument("--offline-manifest")
+
     args = parser.parse_args(argv)
     if args.command == "doctor":
         return doctor(args.config)
+    try:
+        if args.command in {"data-audit", "acquire"}:
+            from landwatch import data_cli
+
+            if args.command == "data-audit":
+                args.source_ref = args.source_ref or (
+                    data_cli.SEED_SOURCE if args.reference == audit.get_default("reference")
+                    else args.reference.name
+                )
+                return data_cli.data_audit(args)
+            return data_cli.acquire(args)
+    except LandwatchError as exc:
+        print(f"{exc.status.upper()}: {exc}", file=sys.stderr)
+        return 1
     parser.error(f"'{args.command}' is unavailable at this implementation stage.")
+
 
 
 if __name__ == "__main__":

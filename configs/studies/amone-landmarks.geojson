@@ -1,0 +1,31 @@
+{
+  "type": "FeatureCollection",
+  "features": [
+    {
+      "type": "Feature",
+      "geometry": {"type": "Point", "coordinates": [73.98384, 15.53541]},
+      "properties": {
+        "landmark_id": "osm-node-4270082182",
+        "type": "village_centre",
+        "name": "Amona",
+        "source_ref": "https://mapcarta.com/14903154",
+        "source_date": "2026-12-01 (accessed)",
+        "license": "ODbL 1.0; © OpenStreetMap contributors; coordinates as displayed by Mapcarta",
+        "verification": "Public location reference; field accuracy unmeasured"
+      }
+    },
+    {
+      "type": "Feature",
+      "geometry": null,
+      "properties": {
+        "landmark_id": "amona-village-panchayat",
+        "type": "government_office",
+        "name": "Village Panchayat Amona",
+        "source_ref": "https://amonapanchayat.com/amona-village",
+        "source_date": "2026-12-01 (accessed)",
+        "license": "Official factual inventory reference; site content excluded",
+        "verification": "Panchayat website confirms entity. Point geometry unavailable."
+      }
+    }
+  ]
+}

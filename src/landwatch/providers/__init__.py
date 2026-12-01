@@ -1,0 +1,1 @@
+"""Public imagery catalogue adapters."""
