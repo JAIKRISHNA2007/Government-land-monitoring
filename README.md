@@ -14,7 +14,7 @@ This repository is the only source of truth. Do not modify LAND-ENCROACHMENT, UR
 Local Streamlit map application + Python CLI with real historical satellite inputs and a reproducible physical-change research demo. Verified public-land operation is disabled until authoritative public classification and boundaries are validated. Research changes are not encroachment findings. Amone, Goa is an included reference candidate, not mandatory. No guaranteed accuracy or minimum detectable size.
 
 ## Status
-The locked foundation has been verified on Linux x64 with Python 3.11. Native Windows execution is pending. See [module status](docs/STATUS.md) for the data, model and prototype gates.
+The locked foundation has been verified on Linux x64 and Windows AMD64 with Python 3.11. The [P0 Windows baseline](docs/reviews/P0.md) records actual core tests, real replay, benchmark and recovery checks plus remaining UI/optional-test limitations. See [module status](docs/STATUS.md) for the scientific and operational gates.
 
 M1 verified the Amone research boundary and Sentinel-2 pair and restored a licensed OSCD benchmark sample from the private backup. See the [M1 evidence and restoration instructions](docs/reviews/M1.md).
 

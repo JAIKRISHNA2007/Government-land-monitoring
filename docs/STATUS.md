@@ -20,4 +20,25 @@ The [presentation release](PRESENTATION.md) uses the verified Amone replay, inde
 
 ## Local presentation handoff and resumed development — 2026-12-02
 The owner supplied a local Codex execution report: Windows x64 portable Python 3.11.18, 95 pinned offline dependencies, pip check/doctor, Amone replay, benchmark overlays, model comparison, evidence export and launcher restart passed. All 12 listed payload checksums reportedly matched. A separate read of the actual browser tab confirmed the Rio benchmark view and metrics. Full native dev test suite and hashes have not been independently rerun in this documentation update. Earlier Windows-pending statements describe the prior Linux checkpoint; the packaged Windows demo is now reported working. M6/M7/M8 remain PARTIAL due to remaining research/operational gates. No source code or models changed in this handoff.
-The presentation package is frozen at fac570d; the owner authorizes continued development on dev/prototype in a separate local checkout. [P0–P5 continuation plan](NEXT_PHASE.md), [operator UI spec](OPERATOR_UI.md), [local development](LOCAL_DEVELOPMENT.md). P0 not started in the new clone. Preserve existing results and do not mark planned functionality as implemented.
+The presentation package is frozen at fac570d; the owner authorizes continued development on dev/prototype in a separate local checkout. [P0–P5 continuation plan](NEXT_PHASE.md), [operator UI spec](OPERATOR_UI.md), [local development](LOCAL_DEVELOPMENT.md). Preserve existing results and do not mark planned functionality as implemented.
+
+## P0 native Windows development baseline — 2026-12-02
+
+P0 COMPLETE for baseline recovery; scientific acceptance remains unchanged.
+The separate Desktop/LAND/Government-land-monitoring checkout reproduced the
+locked Python 3.11.18 Windows AMD64 baseline at b161935. All 12 delivery archives
+and 181 internal presentation members verified; 60 data/evidence members restored
+without the database, no data downloads or retraining. The installed presentation
+application remained untouched (180 immutable member hashes matched afterward).
+Doctor, Ruff and explicit development-environment dependency check passed.
+Core pytest: 51 passed, 3 skipped (two optional ML tests and Windows symlink
+permission), one upstream warning. Fresh Amone full inference abstained with
+47,774 usable optical pixels; independent radar evidence, repeat-run equality,
+export and SQLite restore passed. Rio/Dubai event counts reproduced. Browser
+rendering passed after one reload; extended AppTest benchmark rerun timed out
+and is explicitly not counted as passed. [Full P0 evidence and recovery](reviews/P0.md).
+
+Next task: P1 simplified monitoring dashboard and genuine GIS readiness workflow,
+including stable automated UI regression coverage. M6–M8 remain PARTIAL: native
+core execution is now observed, but optional ML Windows checks, Method C,
+authoritative public parcels, approval records and field validation remain open.

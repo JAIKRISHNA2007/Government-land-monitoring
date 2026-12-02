@@ -1,0 +1,37 @@
+{
+  "schema_version": 1,
+  "run": {
+    "schema_version": 1,
+    "run_id": "run-6f4b8f5845a882c75f50dab0bc32f01d62b32bd57d8ab0e4cbc7683ed7f07e6e",
+    "study_area_id": "amone-goa",
+    "pair_id": "pair-551c7f50fe47ebb09e69250b2282df311978448a1d2574d5e0beec25cbe4e8c8",
+    "model_id": "model-37fe80185dc3dd0bc286a9ae6e1bb44c515ce969b96a365f9ea35abcafa9edd2",
+    "model_hash": "e2be277db913cc617c435e0fe418dafea6a0cbbc9c97e362999aa527f513222a",
+    "config_hash": "9debe63b201b361bf236a01608443f1feb2c7aee4921400649d12c9b59cd07e6",
+    "code_sha256": "a0fc815fb32adeadc756c6dadf521125ce661fb46f6111afa69958341a5ef700",
+    "processing_version": "research-replay-v1",
+    "mode": "research",
+    "execution": "replay",
+    "as_of": "2024-02-25T06:00:00Z",
+    "before_at": "2024-01-24T05:44:33.440000Z",
+    "after_at": "2024-02-23T05:44:37.865000Z",
+    "started_at": "2026-12-02T10:26:48.644672Z",
+    "finished_at": "2026-12-02T10:26:49.100695Z",
+    "scan_kind": "full",
+    "status": "abstained",
+    "region_pixels": 55936,
+    "valid_pixels": 47774,
+    "scored_pixels": 47774,
+    "registration_residual_m": 2.0615528128088307,
+    "threshold": 0.9,
+    "validation_precision_gate": false,
+    "warnings": [
+      "The local L2A transfer has no independent local change labels.",
+      "Sentinel-1 is shown as independent research evidence.",
+      "Method A missed the provisional benchmark event precision threshold."
+    ]
+  },
+  "observations": [],
+  "evidence_path": "evidence/run-6f4b8f5845a882c75f50dab0bc32f01d62b32bd57d8ab0e4cbc7683ed7f07e6e.zip",
+  "evidence_sha256": "1b7a0cb5a0e3a44f442e0cd7be9110ef06cecc16079e3e67c1da06ce951adf52"
+}

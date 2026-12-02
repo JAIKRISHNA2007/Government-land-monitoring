@@ -1,0 +1,64 @@
+{
+  "rio": {
+    "events": {
+      "tp": 21,
+      "fp": 390,
+      "fn": 13,
+      "precision": 0.051094890510948905,
+      "recall": 0.6176470588235294,
+      "f1": 0.09438202247191012,
+      "f2": 0.19195612431444242,
+      "iou": 0.049528301886792456,
+      "false_alerts_per_km2": 25.934644695367673
+    },
+    "evidence_sha256": "f5ac525362105535979fb9ddfe7f9aad04a9a3d41de1d56b3aace0a6ddddec69"
+  },
+  "dubai": {
+    "events": {
+      "tp": 71,
+      "fp": 787,
+      "fn": 56,
+      "precision": 0.08275058275058275,
+      "recall": 0.5590551181102362,
+      "f1": 0.14416243654822336,
+      "f2": 0.25988286969253294,
+      "iou": 0.07768052516411379,
+      "false_alerts_per_km2": 16.037789678755125
+    },
+    "evidence_sha256": "88a8566a83efbcbc2e3121eda4cbe8c8c28aa1d37333b1a9ce29a139221bbe36"
+  },
+  "comparison": [
+    {
+      "Method": "A \u00b7 Random Forest",
+      "Validation precision": 0.5,
+      "Held-out precision": 0.04,
+      "Held-out recall": 0.014705882352941176,
+      "Matched": 1,
+      "Predicted": 25,
+      "Labelled": 68
+    },
+    {
+      "Method": "B \u00b7 Distilled student",
+      "Validation precision": 0.5234899328859061,
+      "Held-out precision": 0.18085106382978725,
+      "Held-out recall": 0.25,
+      "Matched": 17,
+      "Predicted": 94,
+      "Labelled": 68
+    },
+    {
+      "Method": "B control \u00b7 No distillation",
+      "Validation precision": 0.5089820359281437,
+      "Held-out precision": 0.1724137931034483,
+      "Held-out recall": 0.14705882352941177,
+      "Matched": 10,
+      "Predicted": 58,
+      "Labelled": 68
+    }
+  ],
+  "idempotent": true,
+  "export_sha256": "1b7a0cb5a0e3a44f442e0cd7be9110ef06cecc16079e3e67c1da06ce951adf52",
+  "backup_sha256": "7dfb29ecbbc8786c5b0175e7fb07982212571c5c62e4c1474b3ba89e18634335",
+  "restored_runs": 1,
+  "restored_evidence_sha256": "1b7a0cb5a0e3a44f442e0cd7be9110ef06cecc16079e3e67c1da06ce951adf52"
+}
