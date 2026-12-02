@@ -1,0 +1,22 @@
+[
+  {
+    "name": "SHA256SUMS",
+    "bytes": 290,
+    "sha256": "941c2e347fbdb2876b0498be4860bf0ad7dce2d2c2283ee908dc0de2aefad48c"
+  },
+  {
+    "name": "sentinel-2-eight-revisit-temporal-v1.zip",
+    "bytes": 1404106,
+    "sha256": "3c6b0ef5a4d86fe46a8f7367ac70107eedf86e6636e7360b312012bff50c850f"
+  },
+  {
+    "name": "temporal-results.json",
+    "bytes": 6180,
+    "sha256": "f17c6dcceda2889dc87530e8f7587cbf639de12735384a9bba924142f1f2be1d"
+  },
+  {
+    "name": "temporal-stack-manifest.json",
+    "bytes": 82475,
+    "sha256": "175ba7a90768ff6a3e16c92b0d994eb9a2492f83941803607dde088d974e1d5e"
+  }
+]
