@@ -175,12 +175,12 @@ def acquire_repeat(root, grid, aoi, settings, before_date, after_date):
             if used + cdse.MAX_RESPONSE_BYTES + 12 * grid.width * grid.height > settings.max_raw_cache_bytes:
                 raise QuotaExceeded("Sentinel-1 request would exceed the configured raw cache")
             access = access or cdse.token(session)
-            source, pu = cdse.process_scene(session, access, scene, request)
-            reports.append(_save_observation(root, target, obs_id, scene, grid, region, source, pu))
+            source, pu, process_ids = cdse.process_scene(session, access, scene, request)
+            reports.append(_save_observation(root, target, obs_id, scene, grid, region, source, pu, process_ids))
         return tuple(reports)
 
 
-def _save_observation(root, target, obs_id, scene, grid, region, source, pu):
+def _save_observation(root, target, obs_id, scene, grid, region, source, pu, process_ids):
     try:
         with MemoryFile(source, ext=".tif") as file, file.open(driver="GTiff") as raster:
             if not _schema_matches(raster, grid, len(cdse.PROVIDER_BANDS), "float32"):
@@ -213,7 +213,7 @@ def _save_observation(root, target, obs_id, scene, grid, region, source, pu):
             checksums={relative: sha256_file(file) for relative, file in files.items()},
             source_urls=(scene.source_url, cdse.PROCESS_ENDPOINT), license=cdse.LICENCE,
             processing_version=SOURCE_VERSION,
-            qa={"dem": cdse.DEM, "region_pixels": int(region.sum()),
+            qa={"dem": cdse.DEM, "process_product_ids": ",".join(process_ids), "region_pixels": int(region.sum()),
                 "valid_region_pixels": int((valid & region).sum()),
                 "shadow_region_pixels": int(((data == 1) & (shadow == 1) & region).sum()),
                 "regional_valid_fraction": float((valid & region).sum() / region.sum())},

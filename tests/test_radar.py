@@ -103,7 +103,9 @@ def test_cdse_bounded_acquire_prepare_restore_and_evidence(tmp_path, monkeypatch
             assert payload["input"]["data"][0]["processing"]["backCoeff"] == cdse.COEFFICIENT
             assert payload["input"]["data"][0]["dataFilter"]["polarization"] == "DV"
             assert SCENES[index].product_id in payload["evalscript"]
-            return Response(process_archive(source[index], SCENES[index].product_id),
+            process_id = f"{SCENES[index].item_id}.SAFE"
+            assert process_id in payload["evalscript"]
+            return Response(process_archive(source[index], process_id),
                             **{"X-ProcessingUnits-Spent": "0.625"})
 
     monkeypatch.setattr(radar.requests, "Session", Session)
@@ -111,6 +113,9 @@ def test_cdse_bounded_acquire_prepare_restore_and_evidence(tmp_path, monkeypatch
     args = (tmp_path, GRID, AOI, SETTINGS, date(2024, 1, 20), date(2024, 2, 25))
     rows = radar.acquire_repeat(*args)
     assert [row.process_units for row in rows] == [0.625, 0.625]
+    assert [row.observation.qa["process_product_ids"] for row in rows] == [
+        f"{scene.item_id}.SAFE" for scene in SCENES
+    ]
     assert requests == [cdse.TOKEN_ENDPOINT, cdse.PROCESS_ENDPOINT, cdse.PROCESS_ENDPOINT]
     assert radar.acquire_repeat(*args) == rows
     assert len(requests) == 3

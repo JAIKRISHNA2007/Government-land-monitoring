@@ -47,6 +47,10 @@ class RadarScene(Contract):
     def source_url(self) -> str:
         return f"{CATALOGUE}/collections/{COLLECTION}/items/{self.item_id}"
 
+    @property
+    def process_product_ids(self) -> tuple[str, ...]:
+        return self.product_id, self.item_id, f"{self.item_id}.SAFE"
+
 
 def discover_pair(session, grid: Grid, before: date, after: date) -> tuple[RadarScene, RadarScene]:
     if before >= after:
@@ -139,31 +143,23 @@ def process_request(scene: RadarScene, grid: Grid) -> dict:
     epsg = re.fullmatch(r"EPSG:(\d+)", grid.crs)
     if not epsg or grid.spacing_m != 10 or max(grid.width, grid.height) > 256:
         raise InvalidData("CDSE repeat acquisition requires an EPSG-based 10 m grid of at most 256 pixels")
-    product = json.dumps(scene.product_id)
+    products = json.dumps(scene.process_product_ids)
     bands = json.dumps(list(PROVIDER_BANDS))
     evalscript = f"""//VERSION=3
 function setup() {{
-  return {{input: [{{bands: {bands}}}], output: {{id: "backscatter", bands: 5, sampleType: "FLOAT32"}}, mosaicking: "ORBIT"}};
+  return {{input: [{{bands: {bands}}}], output: {{id: "backscatter", bands: 5, sampleType: "FLOAT32"}}, mosaicking: "TILE"}};
 }}
-function preProcessScenes(collections) {{
-  collections.scenes.orbits = collections.scenes.orbits.filter(function(orbit) {{
-    return orbit.tiles.length > 0 && orbit.tiles.every(function(tile) {{
-      return tile.sentinel1ProductId === {product};
-    }});
-  }});
-  return collections;
-}}
-function evaluatePixel(samples) {{
-  if (!samples.length || !samples[0].dataMask) return [0, 0, 0, 0, 0];
-  const s = samples[0];
-  return [s.VV, s.VH, s.dataMask, s.shadowMask, s.localIncidenceAngle];
+function evaluatePixel(samples, scenes) {{
+  for (let i = 0; i < samples.length; i++) {{
+    const s = samples[i];
+    if (s.dataMask && {products}.includes(scenes.tiles[i].sentinel1ProductId)) {{
+      return [s.VV, s.VH, s.dataMask, s.shadowMask, s.localIncidenceAngle];
+    }}
+  }}
+  return [0, 0, 0, 0, 0];
 }}
 function updateOutputMetadata(scenes, inputMetadata, outputMetadata) {{
-  let productIds = [];
-  for (const orbit of scenes.orbits) {{
-    for (const tile of orbit.tiles) productIds.push(tile.sentinel1ProductId);
-  }}
-  outputMetadata.userData = {{product_ids: productIds}};
+  outputMetadata.userData = {{product_ids: scenes.tiles.map(tile => tile.sentinel1ProductId)}};
 }}
 """
     return {
@@ -208,7 +204,7 @@ def process_scene(session, access_token, scene: RadarScene, request: dict):
         if not isinstance(metadata, dict) or set(metadata) != {"product_ids"}:
             raise ValueError
         ids = metadata["product_ids"]
-        if not isinstance(ids, list) or not ids or any(product != scene.product_id for product in ids):
+        if not isinstance(ids, list) or not ids or any(product not in scene.process_product_ids for product in ids):
             raise InsufficientData("CDSE did not confirm the exact requested Sentinel-1 source product")
         spent = {name.lower(): value for name, value in headers.items()}.get("x-processingunits-spent")
         units = float(spent) if spent is not None else None
@@ -216,4 +212,4 @@ def process_scene(session, access_token, scene: RadarScene, request: dict):
             raise ValueError
     except (OSError, tarfile.TarError, TypeError, ValueError, UnicodeError):
         raise InvalidData("CDSE Process returned an invalid raster archive or quota receipt") from None
-    return raster_bytes, units
+    return raster_bytes, units, tuple(sorted(set(ids)))
