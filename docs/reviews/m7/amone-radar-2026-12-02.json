@@ -1,0 +1,223 @@
+{
+  "date": "2026-12-02",
+  "timezone": "Asia/Kolkata",
+  "platform": "Codex Cloud Linux x86_64",
+  "agent": "Codex GPT-6 (exact variant unavailable)",
+  "published_cloud_configuration": {
+    "active_version": "cecfgver_6b0fa2844c68819981ac2e5a1ec4c2e5",
+    "matches_latest_published": true,
+    "bindings_ready": [
+      "CDSE_CLIENT_ID",
+      "CDSE_CLIENT_SECRET"
+    ],
+    "oauth_http_status": 200,
+    "bearer_issued": true
+  },
+  "catalogue": "https://stac.dataspace.copernicus.eu/v1",
+  "process": "https://sh.dataspace.copernicus.eu/process/v1",
+  "product": "sentinel-1-grd",
+  "polarizations": [
+    "VV",
+    "VH"
+  ],
+  "thermal_noise_correction": true,
+  "coefficient": "GAMMA0_TERRAIN",
+  "orthorectified": true,
+  "dem": "COPERNICUS_30",
+  "relative_orbit": 136,
+  "direction": "descending",
+  "retained_observations": [
+    {
+      "catalogue_id": "S1A_IW_GRDH_1SDV_20240120T005618_20240120T005643_052183_064ED6_ACBE_COG",
+      "process_product_id": "S1A_IW_GRDH_1SDV_20240120T005618_20240120T005643_052183_064ED6_ACBE_COG.SAFE",
+      "acquired_at": "2024-01-20T00:56:18.704082Z",
+      "retrieved_at": "2026-12-02T05:05:11.708421Z",
+      "source_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-1-grd/items/S1A_IW_GRDH_1SDV_20240120T005618_20240120T005643_052183_064ED6_ACBE_COG",
+      "provider_tiff_bytes": 750083,
+      "provider_tiff_sha256": "5099554bd76d58a1b99bf932ebd4f89dcc306a36f63a69b94c1803e940a29de0",
+      "observation_manifest": "raw/s1-obs-f45432024f1bff1f42677f6551a25be50d8abb42c8d9b2036c022d76930191d0/manifest.json",
+      "observation_manifest_sha256": "439724781184f62b54ea45b2df2ac0d0c21473b054eb3cbf92378724cf09d106",
+      "processing_units": 1.666666716337204,
+      "valid_pixels": 55202,
+      "shadow_pixels": 0
+    },
+    {
+      "catalogue_id": "S1A_IW_GRDH_1SDV_20240225T005617_20240225T005642_052708_06609F_64C3_COG",
+      "process_product_id": "S1A_IW_GRDH_1SDV_20240225T005617_20240225T005642_052708_06609F_64C3_COG.SAFE",
+      "acquired_at": "2024-02-25T00:56:17.913969Z",
+      "retrieved_at": "2026-12-02T05:05:13.179719Z",
+      "source_url": "https://stac.dataspace.copernicus.eu/v1/collections/sentinel-1-grd/items/S1A_IW_GRDH_1SDV_20240225T005617_20240225T005642_052708_06609F_64C3_COG",
+      "provider_tiff_bytes": 750257,
+      "provider_tiff_sha256": "878087d69400eeb14373f62009ca88756ee8fc5026aebe3b295dc89d76cfc5c8",
+      "observation_manifest": "raw/s1-obs-da409e0e35b92611e1fc96af9849ae3edbcbcdb57900bd71478cc32333bb608c/manifest.json",
+      "observation_manifest_sha256": "7d33b356694f5adf665d1e4373290adf6c4f450c3f5bf6aafbf1bf40b1f51f9d",
+      "processing_units": 1.666666716337204,
+      "valid_pixels": 55043,
+      "shadow_pixels": 0
+    }
+  ],
+  "processing_units_retained_pair": 3.333333432674408,
+  "cache_reuse_with_both_bindings_unset": true,
+  "pair": {
+    "schema_version": 1,
+    "pair_id": "radar-5ad0b742bd6b5c42723719b79e8f6ae7b2c90f2d94cc22b03237f1c3c7cf07f0",
+    "sensor": "S1",
+    "before_ids": [
+      "s1-obs-f45432024f1bff1f42677f6551a25be50d8abb42c8d9b2036c022d76930191d0"
+    ],
+    "after_ids": [
+      "s1-obs-da409e0e35b92611e1fc96af9849ae3edbcbcdb57900bd71478cc32333bb608c"
+    ],
+    "before_dates": [
+      "2024-01-20T00:56:18.704082Z"
+    ],
+    "after_dates": [
+      "2024-02-25T00:56:17.913969Z"
+    ],
+    "grid": {
+      "schema_version": 1,
+      "crs": "EPSG:32643",
+      "affine": [
+        10.0,
+        0.0,
+        389460.0,
+        0.0,
+        -10.0,
+        1718900.0
+      ],
+      "width": 256,
+      "height": 256,
+      "spacing_m": 10.0,
+      "pixel_origin": "upper_left"
+    },
+    "valid_mask": "aligned/radar-5ad0b742bd6b5c42723719b79e8f6ae7b2c90f2d94cc22b03237f1c3c7cf07f0/valid.tif",
+    "coverage": 0.9484947082379863,
+    "registration_residual_m": 2.5495097567963927,
+    "comparison_kind": "single_date",
+    "data_product": "sentinel-1-grd"
+  },
+  "pair_quality": {
+    "region_pixels": 55936,
+    "shared_pixels": 53055,
+    "shift_row_col_pixels": [
+      -0.22499999999999998,
+      -0.025
+    ],
+    "estimation_controls": 4,
+    "validation_residuals_m": [
+      2.5495097567963927,
+      1.118033988749895
+    ],
+    "absolute_delta_median_db": [
+      1.9967584609985352,
+      2.2994632720947266
+    ]
+  },
+  "pair_asset_sha256": {
+    "aligned/radar-5ad0b742bd6b5c42723719b79e8f6ae7b2c90f2d94cc22b03237f1c3c7cf07f0/delta-db.tif": "54d4fdff84fb543d94fe18b80e78774bb071262ebd08d8b69e705da3fd18f053",
+    "aligned/radar-5ad0b742bd6b5c42723719b79e8f6ae7b2c90f2d94cc22b03237f1c3c7cf07f0/after-db.tif": "49893397d2168b5997525c698cdca47c20c1b9696c6137d181aac246940b6568",
+    "aligned/radar-5ad0b742bd6b5c42723719b79e8f6ae7b2c90f2d94cc22b03237f1c3c7cf07f0/before-db.tif": "c565e5ac6c14b8f9db55f8a854d8d5358a8d9ad5236980592c9c6bf55e6d025f",
+    "aligned/radar-5ad0b742bd6b5c42723719b79e8f6ae7b2c90f2d94cc22b03237f1c3c7cf07f0/valid.tif": "6f32c91df90e9a0cd3513a1ae7843b2b7d9a72d2d2e691fae3698016349a08ea"
+  },
+  "exported_deltas_equal_after_minus_before": true,
+  "replays": [
+    {
+      "run_id": "run-7efb61e60553f4f985a7e6fdccfffe748817144bb6add0286a44fe3bfc333eb3",
+      "as_of": "2024-02-23T06:00:00Z",
+      "status": "abstained",
+      "scan_kind": "full",
+      "valid_pixels": 47774,
+      "scored_pixels": 47774,
+      "radar_included": false,
+      "observations": 0,
+      "evidence_sha256": "ed73540c3234b85b13d713c78c8e9aab29abc9e64ece134ccc9e939ca3a784e5"
+    },
+    {
+      "run_id": "run-6f4b8f5845a882c75f50dab0bc32f01d62b32bd57d8ab0e4cbc7683ed7f07e6e",
+      "as_of": "2024-02-25T06:00:00Z",
+      "status": "abstained",
+      "scan_kind": "cascade",
+      "valid_pixels": 47774,
+      "scored_pixels": 45587,
+      "radar_included": true,
+      "observations": 0,
+      "evidence_sha256": "8febd57aa05bc272b0871a1bfbb23212d95dcb9e838efe59969bca23abbb1e25"
+    }
+  ],
+  "private_drive_readback": [
+    {
+      "name": "amone-sentinel-1-offline.zip",
+      "bytes": 3569951,
+      "sha256": "348c791e952a3c97785888259595669714751eec931134504497e44f271a9e92",
+      "drive_permissions": "owner-only",
+      "drive_download_verified": true
+    },
+    {
+      "name": "amone-radar-replay-state.zip",
+      "bytes": 1091700,
+      "sha256": "659e3f1d287eb700e9e5323dc6d738b463071804682f223fed85ed48a599107f",
+      "drive_permissions": "owner-only",
+      "drive_download_verified": true
+    },
+    {
+      "name": "amone-radar-SHA256SUMS",
+      "bytes": 190,
+      "sha256": "90e471b3ffcfed44db80d75f8a16ae6e1a1af75d688e4121f5bb5e0f5aed5905",
+      "drive_permissions": "owner-only",
+      "drive_download_verified": true
+    }
+  ],
+  "fresh_linux_restore": {
+    "checkpoint": "c8f772daf388dc75d7fcfcd22689dd8e603de603",
+    "doctor": "Python 3.11.18 | Linux x86_64",
+    "radar_members_verified": 13,
+    "pair_rebuilt_byte_for_byte": true,
+    "pair_manifest_sha256": "ea4212d158105d51b889b71205c832166520836e0f984b8ba226a4918f6a5499",
+    "method_a_sha256": "e2be277db913cc617c435e0fe418dafea6a0cbbc9c97e362999aa527f513222a",
+    "pair_rebuild_seconds": 0.98,
+    "training_seconds": 15.12,
+    "radar_replay_seconds": 2.88,
+    "peak_child_rss_kib": 775192,
+    "run_id": "run-6f4b8f5845a882c75f50dab0bc32f01d62b32bd57d8ab0e4cbc7683ed7f07e6e",
+    "replay_scored_pixels": 47774,
+    "replay_status": "abstained",
+    "idempotent": true,
+    "export_sha256": "67759c193df10528680795807d4e0d9fe9ed5e49cf79abc66db211f109c1fa55",
+    "restored_run_evidence_sha256": {
+      "run-6f4b8f5845a882c75f50dab0bc32f01d62b32bd57d8ab0e4cbc7683ed7f07e6e": "8febd57aa05bc272b0871a1bfbb23212d95dcb9e838efe59969bca23abbb1e25",
+      "run-7efb61e60553f4f985a7e6fdccfffe748817144bb6add0286a44fe3bfc333eb3": "ed73540c3234b85b13d713c78c8e9aab29abc9e64ece134ccc9e939ca3a784e5"
+    }
+  },
+  "dashboard": {
+    "checkpoint": "2b9c32349afedfbfdf9b569d7d9167f2c6ebbe56",
+    "browser": "Chromium 156.0.8078.79",
+    "headless": true,
+    "replay_utc": [
+      "2024-02-23T06:00:00Z",
+      "2024-02-25T06:00:00Z"
+    ],
+    "radar_dates": [
+      "2024-01-20",
+      "2024-02-25"
+    ],
+    "checked": [
+      "research area",
+      "research watermark",
+      "offline replay timestamp retention",
+      "VV panels",
+      "optical shared mask",
+      "research map",
+      "run details",
+      "evidence download hash"
+    ],
+    "download_sha256": "8febd57aa05bc272b0871a1bfbb23212d95dcb9e838efe59969bca23abbb1e25"
+  },
+  "method_c_temporal_measurements_reproduced_except_timing": true,
+  "tests": {
+    "core_passed": 52,
+    "core_optional_skips": 2,
+    "cpu_ml_passed": 54,
+    "ruff_passed": true,
+    "locked_packages": 109
+  }
+}

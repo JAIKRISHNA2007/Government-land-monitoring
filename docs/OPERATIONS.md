@@ -16,6 +16,7 @@ Use a fresh checkout of `dev/prototype`, `uv sync --locked`, and the private `Go
 | Restore the matched SpaceNet cohort and reproduce A, B and no-distillation | [M5](reviews/M5.md) |
 | Restore the ten-site expanded SpaceNet cohort and benchmark | [M5 expanded](reviews/M5-expanded.md) |
 | Restore the eight-revisit validation data and reproduce the CPU HighResNet test | [M6](reviews/M6.md) |
+| Restore the calibrated Amone radar observations, aligned pair, and saved radar replay | [Sentinel-1 recovery](#acquire-and-replay-the-amone-sentinel-1-pair) |
 | Restore the distinct before/after eight-revisit Sentinel-2 stacks | [M6 temporal recovery](reviews/M6.md#recovered-eight-revisit-before-and-after-inputs) |
 
 The M4 state archive provides the recorded replay and evidence for recovery without a new inference. A new replay requires the verified aligned pair and a trusted locally trained Method A artifact. The M5 and M6 research experiments run separately from the existing dashboard. The [research handoff](reviews/M8.md) has the short demo, PowerShell verification checklist and measured resource budget.
@@ -34,4 +35,13 @@ uv run --locked --offline landwatch replay --config configs/amone.yaml --as-of 2
 
 Use the two relative manifest paths returned by acquisition. At a replay clock before the February radar observation arrived, the program uses the optical inputs. A qualified radar pair adds its manifest, dated VV thumbnails and signed VV/VH dB difference raster with a separate validity mask to the evidence ZIP.
 
-For private recovery, archive both `raw/s1-obs-...` directories and the `aligned/radar-...` directory with their relative paths under `local_data`. Include the provider attribution, an external archive SHA-256 and a per-member checksum manifest. Verify Drive permission metadata, read the archive back and restore into an empty directory before merging with the optical data. The normal `landwatch backup` command preserves the run database and exported evidence. The radar input archive preserves the separate files required to reprocess a pair. [Live route status](reviews/M7.md#cdse-adapter-and-current-runtime-blocker)
+For offline recovery, download `amone-sentinel-1-offline.zip`, `amone-radar-replay-state.zip` and `amone-radar-SHA256SUMS` from the owner-only Drive folder `Government-land-monitoring / M7 Amone Sentinel-1 and research replay`. Verify both ZIPs against the outer checksum file. Extract the radar input ZIP into a clean temporary directory and verify its internal `SHA256SUMS`. Copy the verified `raw` and `aligned` contents into `local_data`, preserving their relative paths. Restore optical data and rebuild Method A as described above. The 25 February replay can then run without CDSE credentials.
+
+```sh
+uv run --locked --offline landwatch replay --config configs/amone.yaml --as-of 2024-02-25T06:00:00Z
+uv run --locked --offline landwatch restore --config configs/amone.yaml \
+  --archive /path/to/amone-radar-replay-state.zip --into local_data/restored-radar-state
+uv run --locked --offline landwatch status --config configs/amone.yaml --data-root local_data/restored-radar-state
+```
+
+The state ZIP recovers the two saved research runs and their evidence in a separate clean data root. Use the radar input ZIP to rerun preprocessing. Its `RESTORE.md` carries the Copernicus attribution. For PowerShell, use `Expand-Archive -LiteralPath` and compare each `Get-FileHash -Algorithm SHA256 -LiteralPath` result with `SHA256SUMS`. The native Windows run remains pending. [Live acquisition and checksums](reviews/M7.md#live-cdse-acquisition-and-offline-replay)
