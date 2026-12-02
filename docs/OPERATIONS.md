@@ -16,5 +16,22 @@ Use a fresh checkout of `dev/prototype`, `uv sync --locked`, and the private `Go
 | Restore the matched SpaceNet cohort and reproduce A, B and no-distillation | [M5](reviews/M5.md) |
 | Restore the ten-site expanded SpaceNet cohort and benchmark | [M5 expanded](reviews/M5-expanded.md) |
 | Restore the eight-revisit validation data and reproduce the CPU HighResNet test | [M6](reviews/M6.md) |
+| Restore the distinct before/after eight-revisit Sentinel-2 stacks | [M6 temporal recovery](reviews/M6.md#recovered-eight-revisit-before-and-after-inputs) |
 
 The M4 state archive provides the recorded replay and evidence for recovery without a new inference. A new replay requires the verified aligned pair and a trusted locally trained Method A artifact. The M5 and M6 research experiments run separately from the existing dashboard. The [research handoff](reviews/M8.md) has the short demo, PowerShell verification checklist and measured resource budget.
+
+## Acquire and replay the Amone Sentinel-1 pair
+
+Bind the existing CDSE OAuth client to the running shell through the private `CDSE_CLIENT_ID` and `CDSE_CLIENT_SECRET` environment settings. The live action targets the official CDSE free quota. Check remaining quota on the official account dashboard. It submits at most two bounded 256 × 256 Process requests and reports processing units when available.
+
+```sh
+uv run --locked landwatch acquire --config configs/amone.yaml --radar-cdse \
+  --start 2024-01-20 --end 2024-02-25
+uv run --locked --offline landwatch preprocess --config configs/amone.yaml --radar \
+  --before 'raw/<first-observation-id>/manifest.json' --after 'raw/<second-observation-id>/manifest.json'
+uv run --locked --offline landwatch replay --config configs/amone.yaml --as-of 2024-02-25T06:00:00Z
+```
+
+Use the two relative manifest paths returned by acquisition. At a replay clock before the February radar observation arrived, the program uses the optical inputs. A qualified radar pair adds its manifest, dated VV thumbnails and signed VV/VH dB difference raster with a separate validity mask to the evidence ZIP.
+
+For private recovery, archive both `raw/s1-obs-...` directories and the `aligned/radar-...` directory with their relative paths under `local_data`. Include the provider attribution, an external archive SHA-256 and a per-member checksum manifest. Verify Drive permission metadata, read the archive back and restore into an empty directory before merging with the optical data. The normal `landwatch backup` command preserves the run database and exported evidence. The radar input archive preserves the separate files required to reprocess a pair. [Live route status](reviews/M7.md#cdse-adapter-and-current-runtime-blocker)
