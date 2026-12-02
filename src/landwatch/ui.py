@@ -33,7 +33,9 @@ def main() -> None:
         return
     picked = st.sidebar.selectbox("Research area", tuple(choices))
     config, area_id, relative_root = choices[picked]
-    label = st.sidebar.text_input("Replay time (UTC)", datetime.now(UTC).isoformat(timespec="seconds"))
+    if "replay_time_utc" not in st.session_state:
+        st.session_state.replay_time_utc = datetime.now(UTC).isoformat(timespec="seconds")
+    label = st.sidebar.text_input("Replay time (UTC)", key="replay_time_utc")
     if st.sidebar.button("Run offline replay", type="primary"):
         try:
             result = pipeline.run_once(config, pipeline.parse_as_of(label))
