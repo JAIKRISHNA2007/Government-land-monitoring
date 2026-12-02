@@ -23,3 +23,6 @@ The offline research prototype can replay and inspect the qualified Amone pair w
 ## Presentation package
 
 See the [presentation guide](docs/PRESENTATION.md) for Windows setup, the Amone replay, the independently labelled benchmark, and the research freeze.
+
+## Continue development locally (after presentation)
+The owner has authorized continuation on dev/prototype, preserving the presentation release at fac570d. Start with [local Windows handoff](docs/LOCAL_DEVELOPMENT.md), [prioritized gap-closure plan](docs/NEXT_PHASE.md) and [operator dashboard specification](docs/OPERATOR_UI.md). These define the next development order; all original requirements and validation gates remain. Native Windows presentation execution was reported successful by the owner's local Codex session; the development checkout still requires its own baseline verification. Keep the installed demo and archives separate from the working checkout.
