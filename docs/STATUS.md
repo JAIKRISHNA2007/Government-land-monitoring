@@ -15,3 +15,5 @@ M0 through M5 passed their research gates on Linux x64 on 2026-12-01. On 2026-12
 Update per module: status COMPLETE/PARTIAL/BLOCKED/NOT_STARTED, date, exact inputs/output hashes, tests and observed results, code commit, remote checkpoint or downloadable archive, open blockers, next action. Separate research-ready and verified-ready. Never mark complete if mandatory gate unmet. 
 
 Bootstrap partial test evidence: [reviews/bootstrap.md](reviews/bootstrap.md). No claim of target runtime compatibility.
+
+The [presentation release](PRESENTATION.md) uses the verified Amone replay, independently labelled OSCD test sites and frozen SpaceNet 7 comparisons. Experimental development is frozen for delivery. The pending research gates above remain open.
