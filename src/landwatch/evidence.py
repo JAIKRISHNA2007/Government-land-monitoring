@@ -7,6 +7,7 @@ from tempfile import TemporaryDirectory
 from zipfile import ZIP_DEFLATED, ZipFile
 
 import numpy as np
+import rasterio
 from matplotlib.figure import Figure
 from PIL import Image
 from shapely import from_wkb
@@ -14,10 +15,12 @@ from shapely.geometry import mapping
 from shapely.geometry.base import BaseGeometry
 
 from landwatch.contracts import ResearchObservation, Run, StudyArea
+from landwatch.errors import InvalidData
 from landwatch.gis import WGS84, grid_polygon, project
 from landwatch.hashing import sha256_file
 from landwatch.paths import resolve_under
 from landwatch.preprocess import PairManifest
+from landwatch.radar import RadarPairManifest
 from landwatch.store import SavedRun
 
 WATERMARK = "RESEARCH — ownership not verified"
@@ -70,10 +73,24 @@ def _map(pair: PairManifest, aoi: BaseGeometry, observations: tuple[ResearchObse
     return out.getvalue()
 
 
+def _write_radar(archive, root, record):
+    with rasterio.open(resolve_under(root, record.pair.valid_mask)) as file:
+        valid = file.read(1) == 1
+    if valid.sum() != record.shared_pixels:
+        raise InvalidData("Radar coverage disagrees with the saved mask")
+    for side, relative in (("before", record.before_db), ("after", record.after_db)):
+        with rasterio.open(resolve_under(root, relative)) as file:
+            values = file.read(1)
+        image = np.where(valid, np.clip((values + 25) / 25, 0, 1), 0.15)
+        archive.writestr(f"radar-{side}-vv.png", _png((image * 255).astype(np.uint8)))
+    archive.write(resolve_under(root, record.delta_db), "radar-delta-db.tif")
+    archive.write(resolve_under(root, record.pair.valid_mask), "radar-shared-validity.tif")
+
+
 def build_bundle(
     root: Path, run: Run, pair: PairManifest, study: StudyArea, aoi: BaseGeometry,
     observations: tuple[ResearchObservation, ...], before: np.ndarray, after: np.ndarray,
-    valid: np.ndarray,
+    valid: np.ndarray, *, radar_pair: RadarPairManifest | None = None,
 ) -> SavedRun:
     relative = f"evidence/{run.run_id}.zip"
     target = resolve_under(root, relative)
@@ -94,6 +111,12 @@ def build_bundle(
         "observations": [item.model_dump(mode="json") for item in observations],
         "thumbnail_stretch": "shared 2nd–98th percentile, valid RGB pixels only",
     }
+    if radar_pair:
+        manifest["radar"] = radar_pair.model_dump(mode="json")
+        manifest["radar_vv_thumbnail_stretch_db"] = [-25, 0]
+        manifest["radar_attribution"] = "Contains modified Copernicus Sentinel data " + ", ".join(
+            str(year) for year in sorted({stamp.year for stamp in radar_pair.pair.before_dates + radar_pair.pair.after_dates})
+        )
     with TemporaryDirectory(prefix=".evidence-", dir=target.parent) as temporary:
         staged = Path(temporary) / target.name
         with ZipFile(staged, "w", compression=ZIP_DEFLATED) as archive:
@@ -104,6 +127,8 @@ def build_bundle(
             archive.writestr("shared-validity.png", mask_png)
             archive.writestr("map.png", _map(pair, aoi, observations))
             archive.write(resolve_under(root, pair.pair.valid_mask), "shared-validity.tif")
+            if radar_pair:
+                _write_radar(archive, root, radar_pair)
         staged.replace(target)
     return SavedRun(run=run, observations=observations, evidence_path=relative,
                     evidence_sha256=sha256_file(target))

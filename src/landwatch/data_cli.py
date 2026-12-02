@@ -10,7 +10,7 @@ from pathlib import Path
 import requests
 from pydantic import ValidationError
 
-from landwatch import acquisition
+from landwatch import acquisition, radar
 from landwatch.config import load_settings
 from landwatch.errors import InsufficientData, InvalidData
 from landwatch.gis import (
@@ -92,6 +92,14 @@ def acquire(args: Namespace) -> int:
         return 0
     if args.start is None or args.end is None or args.start > args.end:
         raise InvalidData("Provide ordered --start and --end dates, or an --offline-manifest")
+    if args.radar_cdse:
+        reports = radar.acquire_repeat(data_root, grid, aoi, settings, args.start, args.end)
+        print(json.dumps({"observations": [{
+            "manifest": f"raw/{row.observation.obs_id}/manifest.json",
+            "scene": row.scene.item_id, "acquired_at": row.scene.acquired_at.isoformat(),
+            "coverage": row.observation.qa["regional_valid_fraction"], "process_units": row.process_units,
+        } for row in reports]}, indent=2))
+        return 0
     if args.radar_catalogue:
         footprint = project(grid_polygon(grid), grid.crs, WGS84)
         with requests.Session() as session:
@@ -160,7 +168,11 @@ def preprocess(args: Namespace) -> int:
             raise InvalidData("Supply --as-of as an ISO 8601 UTC timestamp") from None
         if as_of.utcoffset() != timedelta(0):
             raise InvalidData("Supply --as-of as an ISO 8601 UTC timestamp")
-    if args.before and args.after:
+    if args.radar:
+        if not args.before or not args.after:
+            raise InvalidData("Provide both Sentinel-1 observation manifests")
+        manifest = radar.make_pair(root, args.before, args.after, aoi, settings, grid=grid, as_of=as_of)
+    elif args.before and args.after:
         before = prepare(root, args.before, grid, settings.cloud_dilation_pixels)
         after = prepare(root, args.after, grid, settings.cloud_dilation_pixels)
         if as_of is not None and max(

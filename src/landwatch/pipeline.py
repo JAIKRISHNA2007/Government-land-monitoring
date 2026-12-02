@@ -10,7 +10,7 @@ from pathlib import Path
 import numpy as np
 import rasterio
 
-from landwatch import evidence, policy, store
+from landwatch import evidence, policy, radar, store
 from landwatch.benchmark import BANDS
 from landwatch.config import load_settings
 from landwatch.contracts import Run, stable_id
@@ -57,6 +57,12 @@ def run_once(config_path: Path, as_of: datetime, model_path: str | None = None, 
     root = resolve_under(Path.cwd(), settings.data_root)
     aligned = choose_pair(root, as_of, grid, aoi_digest(aoi), settings)
     record = aligned.pair
+    radar_warning = "Sentinel-1 replay is unavailable for this pair."
+    try:
+        radar_pair = radar.select_for_replay(root, aligned, as_of, settings)
+    except InvalidData:
+        radar_pair = None
+        radar_warning = "Sentinel-1 data failed the local integrity checks."
     if model_path is None:
         candidates = sorted(resolve_under(root, "models").glob("model-*/manifest.json"))
         if len(candidates) != 1:
@@ -66,8 +72,9 @@ def run_once(config_path: Path, as_of: datetime, model_path: str | None = None, 
     config = settings.model_dump(mode="json", exclude={"data_root"})
     config_hash = sha256(json.dumps(config, sort_keys=True).encode()).hexdigest()
     code_hash = _code_digest()
+    radar_ids = (radar_pair.pair.pair_id,) if radar_pair else ()
     run_id = stable_id("run", study.area_id, record.pair_id, artifact.artifact_hash, config_hash,
-                       PROCESSING_VERSION)
+                       PROCESSING_VERSION, *radar_ids)
     if dry_run:
         if resolve_under(root, store.DB_PATH).exists():
             with closing(store.connect(root)) as db:
@@ -77,8 +84,11 @@ def run_once(config_path: Path, as_of: datetime, model_path: str | None = None, 
                 )
         else:
             existing, kind = None, "full"
-        return {"run_id": run_id, "pair_id": record.pair_id, "model_id": artifact.model_id,
+        plan = {"run_id": run_id, "pair_id": record.pair_id, "model_id": artifact.model_id,
                 "as_of": as_of.isoformat(), "scan_kind": kind, "already_recorded": existing is not None}
+        if radar_pair:
+            plan["radar_pair_id"] = radar_pair.pair.pair_id
+        return plan
     try:
         with closing(store.connect(root, create=True)) as db, store.transaction(db):
             existing = store.read_run(db, run_id)
@@ -106,8 +116,8 @@ def run_once(config_path: Path, as_of: datetime, model_path: str | None = None, 
             observations = policy.research_observations(
                 scores, grid, aoi, artifact.threshold, study.area_id, record.pair_id, artifact.model_id,
             )
-            warnings = ["The local L2A transfer has no independent local change labels.",
-                        "Sentinel-1 replay is unavailable for this pair."]
+            warnings = ["The local L2A transfer has no independent local change labels."]
+            warnings.append("Sentinel-1 is shown as independent research evidence." if radar_pair else radar_warning)
             if not artifact.validation_precision_gate:
                 warnings.append("Method A missed the provisional benchmark event precision threshold.")
             run = Run(
@@ -122,7 +132,8 @@ def run_once(config_path: Path, as_of: datetime, model_path: str | None = None, 
                 registration_residual_m=record.registration_residual_m, threshold=artifact.threshold,
                 validation_precision_gate=artifact.validation_precision_gate, warnings=tuple(warnings),
             )
-            saved = evidence.build_bundle(root, run, aligned, study, aoi, observations, before, after, valid)
+            saved = evidence.build_bundle(root, run, aligned, study, aoi, observations, before, after, valid,
+                                          radar_pair=radar_pair)
             store.write_run(db, saved)
             return saved
     except sqlite3.OperationalError as exc:

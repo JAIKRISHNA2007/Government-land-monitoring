@@ -91,11 +91,14 @@ def main(argv: list[str] | None = None) -> int:
     actions = acquire.add_mutually_exclusive_group()
     actions.add_argument("--discover-only", action="store_true")
     actions.add_argument("--radar-catalogue", action="store_true")
+    actions.add_argument("--radar-cdse", action="store_true",
+                         help="Acquire two exact dates with the free Copernicus Process API")
     actions.add_argument("--offline-manifest")
     prep = commands.choices["preprocess"]
     prep.add_argument("--before", help="Before observation manifest relative to the data root")
     prep.add_argument("--after", help="After observation manifest relative to the data root")
     prep.add_argument("--as-of", help="UTC replay cut-off as an ISO 8601 timestamp")
+    prep.add_argument("--radar", action="store_true", help="Prepare a same-orbit Sentinel-1 pair")
     commands.choices["train"].add_argument("--dataset-manifest", required=True)
     evaluation = commands.choices["evaluate"]
     evaluation.add_argument("--model-manifest", required=True)

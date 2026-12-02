@@ -1,0 +1,20 @@
+{
+  "date": "2026-12-02",
+  "timezone": "Asia/Kolkata",
+  "platform": "Codex Cloud Linux x86_64",
+  "agent": "Codex GPT-6, exact variant unavailable",
+  "configuration_observation_current": true,
+  "active_source_version": "cecfgver_6b0e90618c5881998a235d4e949e8f27",
+  "latest_published_version": "cecfgver_6b0fa2844c68819981ac2e5a1ec4c2e5",
+  "running_revision": "4",
+  "secret_bindings": 0,
+  "direct_runtime_variable_bindings": 0,
+  "cdse_client_id_present": false,
+  "cdse_client_secret_present": false,
+  "catalogue_http_status": 200,
+  "full_grid_candidate_dates": ["2024-01-20", "2024-02-25"],
+  "upstream_oauth_requests": 0,
+  "upstream_process_requests": 0,
+  "calibrated_rasters_acquired": 0,
+  "processing_units_spent": 0
+}

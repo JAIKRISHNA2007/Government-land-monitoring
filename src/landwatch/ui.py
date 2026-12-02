@@ -1,5 +1,6 @@
 """Local Streamlit view for the offline Landwatch research workflow."""
 
+import json
 from datetime import UTC, datetime
 from pathlib import Path
 from zipfile import ZipFile
@@ -76,6 +77,15 @@ def main() -> None:
             after.image(archive.read("after.png"), caption=str(run.after_at.date()), width="stretch")
             if st.checkbox("Show the shared validity mask"):
                 st.image(archive.read("shared-validity.png"), caption="White pixels are usable on both dates.")
+            if "radar-before-vv.png" in archive.namelist():
+                radar = json.loads(archive.read("manifest.json"))["radar"]
+                radar_pair = radar["pair"]
+                st.subheader("Sentinel-1 VV")
+                st.caption(f"Relative orbit {radar['relative_orbit']} · "
+                           f"{radar_pair['coverage']:.1%} shared radar coverage · −25 to 0 dB")
+                for side, column in zip(("before", "after"), st.columns(2), strict=True):
+                    column.image(archive.read(f"radar-{side}-vv.png"),
+                                 caption=radar_pair[f"{side}_dates"][0][:10], width="stretch")
         with map_tab:
             st.image(archive.read("map.png"), caption="Research area in teal and optical tile in dashed blue.")
         with status_tab:
