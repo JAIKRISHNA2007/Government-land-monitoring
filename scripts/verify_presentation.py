@@ -25,36 +25,36 @@ def run():
         ui.ROOT = root
         started = perf_counter()
         original = prepare(root)
-        (root / 'result.json').unlink()
+        (root / 'result-image-only.json').unlink()
+        # Detection must work with every footprint file removed.
+        for label in (root / 'source').glob('*.geojson'):
+            label.unlink()
         rebuilt = prepare(root)
         assert json.dumps(rebuilt, sort_keys=True) == json.dumps(original, sort_keys=True)
         elapsed = perf_counter() - started
         app = AppTest.from_string('from landwatch.presentation_ui import main\nmain()',
                                   default_timeout=30).run()
         assert not app.exception
-        widget(app, 'button', 'Open monitoring').click().run()
-        widget(app, 'button', 'Analyze Land Changes').click().run()
+        widget(app, 'button', 'Find changes').click().run()
         assert not app.exception and app.success
-        widget(app, 'button', 'Inspect location').click().run()
         assert not app.exception
-        oid = widget(app, 'selectbox', 'Detected location').value
-        widget(app, 'selectbox', 'Inspection status').set_value('Site visit planned')
-        widget(app, 'text_area', 'Officer remarks / next step').set_value('AUTOMATED DEMO TEST — no actual visit.')
+        oid = widget(app, 'selectbox', 'Choose a location').value
+        widget(app, 'selectbox', 'Next step').set_value('Site visit planned')
+        widget(app, 'text_area', 'Review note').set_value('AUTOMATED DEMO TEST — no actual visit.')
         widget(app, 'button', 'Save review').click().run()
         assert not app.exception and app.success
-        widget(app, 'button', 'Open report').click().run()
+        widget(app, 'radio', 'Workspace').set_value('Reports').run()
         assert not app.exception and len(app.get('download_button')) == 1
         saved = reviews(root, original['run_id'])[oid]
         app = AppTest.from_string('from landwatch.presentation_ui import main\nmain()',
                                   default_timeout=30).run()
-        widget(app, 'radio', 'Workspace').set_value('Inspections').run()
-        assert widget(app, 'selectbox', 'Inspection status').value == 'Site visit planned'
-        assert widget(app, 'text_area', 'Officer remarks / next step').value == saved['remarks']
+        assert widget(app, 'selectbox', 'Next step').value == 'Site visit planned'
+        assert widget(app, 'text_area', 'Review note').value == saved['remarks']
         # Simulate the component's documented return contract to test callback navigation.
         ui.MAP = lambda **_: {'id': oid, 'nonce': 1}
-        widget(app, 'radio', 'Workspace').set_value('Monitoring').run()
+        widget(app, 'radio', 'Workspace').set_value('Area map').run()
         assert not app.exception
-        assert widget(app, 'radio', 'Workspace').value == 'Inspections'
+        assert widget(app, 'radio', 'Workspace').value == 'Compare & review'
         chosen = next(r for r in original['observations'] if r['id'] == oid)
         (output / 'verified-inspection.html').write_text(report(root, original, chosen, saved), encoding='utf-8')
         source = next((root / 'source').glob('*.tif'))

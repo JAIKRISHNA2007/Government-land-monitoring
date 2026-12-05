@@ -93,3 +93,19 @@ browser print-to-PDF, not a built-in PDF renderer. Optional ML tests not run.
 Next research task after presentation: resume P1 GIS import/readiness and
 authoritative record acquisition, then P2 independent reliability evaluation.
 Do not use this demonstration's labels to claim detector performance.
+
+## Image-only upgrade, 2026-12-05
+
+This historical review describes the earlier footprint-assisted mode. The active
+presentation now uses `image-only-texture-change-v2`: 368 RGB-derived change
+regions, 108 overlapping the genuine original research monitoring extent.
+Footprint files are not read by detection. Teacher weights were absent in the
+recovered package; no Torch installation, retraining or new download was added.
+
+Final UI is one guided Compare & review screen with clear side-by-side imagery,
+inline review and report download, with optional Area map, Reports and Research.
+The default Location 03 is visually selected for explanation, not validation.
+See the updated [demonstration guide](../PRESENTATION_TODAY.md). Current run and
+actual checks are recorded at the end of STATUS.md. Earlier scores, counts and
+method descriptions in this review remain historical and do not describe the
+new detector. This upgrade does not demonstrate validated construction accuracy.

@@ -55,3 +55,42 @@ Next task: P1 simplified monitoring dashboard and genuine GIS readiness workflow
 including stable automated UI regression coverage. M6–M8 remain PARTIAL: native
 core execution is now observed, but optional ML Windows checks, Method C,
 authoritative public parcels, approval records and field validation remain open.
+
+## 2026-12-05 — image-only presentation upgrade (owner-prioritized)
+
+Supersedes the reference-guided presentation method for the active demo only.
+Two verified existing SpaceNet RGB mosaics now drive image-only registration,
+normalization, texture/difference detection and connected regions, without any
+building-footprint input. Real original pilot monitoring extent supplies a
+separate UTM intersection check, explicitly not cadastral ownership. Result:
+368 regions, 108 overlapping; these are unvalidated review candidates, not
+confirmed buildings or encroachment. Run `639220eaf90bf8c5fe7d`; result SHA256
+`8cc1fd33bffe4daadb0e669c045b4c06664a5dc414c0dd305385ede92ad22786`.
+Teacher unavailable in recovered package and Torch absent; user-authorized
+fast image-only fallback uses existing dependencies. No training or downloads.
+Updated map layers, priorities, compact inspection evidence and offline reports.
+Original research and installed presentation preserved. Guide: PRESENTATION_TODAY.md.
+Offline isolated workflow, source-corruption rejection, footprint-free exact
+rebuild and review restart persistence passed. Full validation recorded below.
+
+Final presentation UI now opens directly on Compare & review: side-by-side
+imagery, a single Find changes button, readable Location numbers, inline review
+and download. Default Location 03 is a visually checked example, not an accuracy
+claim. Map and Research are optional tabs. No additional source download or model
+training. Full regression: 61 passed, 3 skipped (Windows symlink and unavailable
+Torch), 3 deprecation warnings; focused detector/report checks: 5 passed.
+Ruff passes. Offline AppTest journey, persistence, footprint-free rebuild and
+corruption rejection pass; rebuild 3.744 s in the last measured verification.
+Runtime: separate user-local Python 3.11.18 on Windows. Browser visuals, map
+selection and slider extremes inspected; corrected wide-panel slider alignment,
+header rendering and button wrapping. Demo review rows in current run: zero.
+Local 10-file backup: backups/presentation-20261205T015015Z.zip,
+SHA256 772b024e1029f8651811d453d114023175826fdd92fc6568d1d77e5e99659b54.
+Original reference-guided result remains historical; current result is image-only.
+Next development task after the presentation: independent candidate evaluation
+and recovery of compatible teacher weights, before making learned-model accuracy
+claims. Original scientific gates remain open.
+Browser acceptance on the final guided screen: Find changes completed with
+368 regions / 108 overlaps; the Download report action emitted a real browser
+download. Actual rendered before/after images, boundary map and selected-location
+routing were inspected. The app is left running at http://127.0.0.1:8503/.

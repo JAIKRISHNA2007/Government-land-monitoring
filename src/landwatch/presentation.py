@@ -1,8 +1,4 @@
-"""Isolated historical presentation service. Reference differencing, NOT model inference.
-
-Uses published footprint additions with >=80% new area and >=100 m² ground area.
-No research registry, policy, trained model or original database is modified.
-"""
+"""Isolated image-only historical presentation service and local review store."""
 import base64
 import html
 import io
@@ -17,17 +13,21 @@ import numpy as np
 import rasterio
 from PIL import Image, ImageDraw
 from pyproj import Transformer
-from rasterio.features import geometry_mask
+from rasterio.features import geometry_mask, shapes
+from rasterio.transform import Affine
 from shapely.geometry import box, mapping, shape
 from shapely.ops import transform, unary_union
 
-VERSION = 'reference-guided-rgb-change-v2'
+from landwatch.image_changes import detect
+
+VERSION = 'image-only-texture-change-v2'
 STATUSES = ('Pending inspection', 'Site visit planned', 'Needs further evidence',
             'Reviewed physical change', 'Dismissed after review')
-SOURCE = 'SpaceNet 7 / Planet monthly mosaics and published building footprints · CC BY-SA 4.0'
-METHOD = ('Reference-guided image differencing, not AI inference. New mapped building areas '
-          'between June 2018 and June 2019 are screened by RGB change and ranked by size × contrast. '
-          'Labels are inputs, so this demonstration is not an accuracy evaluation.')
+SOURCE = 'SpaceNet 7 / Planet monthly RGB mosaics · CC BY-SA 4.0'
+METHOD = ('Image-only computer vision: registration, brightness normalization, RGB difference '
+          'and new texture identify possible construction. No building footprints are used. '
+          'This is not U-Net inference; accuracy is not independently evaluated. '
+          'Boundary overlap is a separate geometric check, not proof of encroachment.')
 
 
 def digest(path):
@@ -101,20 +101,23 @@ def additions(before, after, extent, to_metric, minimum_area=100):
     return sorted(candidates, key=lambda r: (-r[1], r[0].wkb_hex))
 
 
-def prepare(root):
+def prepare(root, rebuild=False):
     """Verify every source on each load; reuse only checksum-valid derived assets."""
-    sources = json.loads((root / 'sources.json').read_text())
-    pinned = json.loads((Path(__file__).resolve().parents[2] /
-                         'docs/reviews/m5/cohort.json').read_text())[-1]['original_sources']
-    expected = [r for r in pinned if '_06_' in r['file']]
+    sources = [r for r in json.loads((root / 'sources.json').read_text())
+               if r['file'].endswith('.tif')]
+    cohort = json.loads((Path(__file__).resolve().parents[2] /
+                         'docs/reviews/m5/cohort.json').read_text())[-1]
+    expected = [r for r in cohort['original_sources'] if r['file'].endswith('.tif')]
     if sources != expected:
         raise ValueError('Presentation source manifest differs from pinned research sources')
     for source in sources:
         if digest(root / 'source' / source['file']) != source['sha256']:
             raise ValueError('Satellite source verification failed; restore the pinned file.')
-    run_id = sha256((VERSION + ''.join(r['sha256'] for r in sources)).encode()).hexdigest()[:20]
-    manifest = root / 'result.json'
-    if manifest.exists():
+    boundary_grid = cohort['low_grid']
+    run_id = sha256((VERSION + json.dumps(boundary_grid, sort_keys=True) +
+                     ''.join(r['sha256'] for r in sources)).encode()).hexdigest()[:20]
+    manifest = root / 'result-image-only.json'
+    if manifest.exists() and not rebuild:
         result = json.loads(manifest.read_text())
         if (result['run_id'] == run_id and all(digest(root / f) == h
                                              for f, h in result['assets'].items())):
@@ -123,7 +126,7 @@ def prepare(root):
             expected_hash = payload.pop('result_sha256', None)
             if sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest() == expected_hash:
                 return result
-    images = sorted((root / 'source').glob('*.tif'))
+    images = sorted(root / 'source' / r['file'] for r in sources)
     with rasterio.open(images[0]) as a, rasterio.open(images[1]) as b:
         if (a.crs, a.transform, a.shape) != (b.crs, b.transform, b.shape):
             raise ValueError('Source image grids differ')
@@ -139,31 +142,35 @@ def prepare(root):
         to_metric = Transformer.from_crs(a.crs, utm, always_xy=True).transform
         valid = (before[3] > 0) & (after[3] > 0)
         arrays = [before[:3].transpose(1, 2, 0), after[:3].transpose(1, 2, 0)]
-        for name, array in zip(('before.png', 'after.png'), arrays):
-            Image.fromarray(array).save(root / name)
         pixel_w, pixel_h = a.width, a.height
-    labels = sorted((root / 'source').glob('*.geojson'))
-    sets = []
-    for path in labels:
-        value = json.loads(path.read_text())
-        if '3857' not in str(value.get('crs', '')):
-            raise ValueError('Footprint CRS is not explicitly EPSG:3857')
-        polygons = [shape(f['geometry']) for f in value['features']]
-        if any(not g.is_valid for g in polygons):
-            raise ValueError('Invalid source footprint')
-        sets.append(polygons)
-    difference = arrays[1].astype(float) - arrays[0].astype(float)
-    difference -= np.median(difference[valid], axis=0)
-    contrast = np.mean(np.abs(difference), axis=2)
+    registered, change, score, diagnostic = detect(*arrays, valid)
+    for name, array in zip(('before.png', 'after.png'), (registered, arrays[1])):
+        Image.fromarray(array).save(root / name)
+    # Real pre-existing research tile extent. It is NOT a cadastral/public parcel.
+    boundary_affine = Affine(*boundary_grid['affine'])
+    west, north = boundary_affine * (0, 0)
+    east, south = boundary_affine * (boundary_grid['width'], boundary_grid['height'])
+    boundary_metric = box(west, south, east, north)
+    boundary_projected = transform(Transformer.from_crs(boundary_grid['crs'], 3857,
+                                  always_xy=True).transform, boundary_metric)
+    boundary_wgs = transform(to_wgs, boundary_projected)
+    boundary_pixel = transform(lambda x, y, z=None: (~affine)*(x, y), boundary_projected)
     observations = []
-    for geometry, area in additions(*sets, extent, to_metric):
+    for value, code in shapes(change.astype(np.uint8), mask=change, transform=affine):
+        if code != 1:
+            continue
+        geometry = shape(value)
+        metric = transform(to_metric, geometry)
+        area = metric.area
         mask = geometry_mask([mapping(geometry)], out_shape=valid.shape,
                              transform=affine, invert=True)
-        if not mask.any() or not valid[mask].all():
+        if area < 150 or not mask.any():
             continue
-        image_change = float(np.median(contrast[mask]))
-        if image_change < 12:
-            continue
+        image_change = float(np.median(score[mask]))
+        overlap = metric.intersection(boundary_metric).area
+        rectangle = list(metric.minimum_rotated_rectangle.exterior.coords)
+        lengths = [np.linalg.norm(np.subtract(rectangle[i+1], rectangle[i])) for i in range(4)]
+        elongated = max(lengths) / max(min(lengths), .001) > 6
         wgs = transform(to_wgs, geometry)
         point = wgs.representative_point()
         # Screen-coordinate polygons map exactly onto the source raster, no resampling.
@@ -172,13 +179,27 @@ def prepare(root):
         observations.append({'id': oid, 'area_m2': round(area, 1), 'latitude': point.y,
                                  'longitude': point.x, 'geometry': mapping(wgs),
                                  'image_change': round(image_change, 3),
-                                 'pixels': mapping(pixel), 'priority': 'High' if area >= 1000 else 'Standard'})
-    observations.sort(key=lambda r: -(r['area_m2'] ** .5 * r['image_change']))
+                                 'overlap_m2': round(overlap, 1),
+                                 'overlap_fraction': round(overlap/area, 4),
+                                 'candidate_type': 'Linear surface change' if elongated else 'Possible construction',
+                                 'boundary_status': 'Overlaps monitored area' if overlap > 0 else 'Outside monitored area',
+                                 'pixels': mapping(pixel),
+                                 'priority': 'High' if overlap >= 500 and not elongated else 'Standard' if overlap > 0 else 'Context only'})
+    observations.sort(key=lambda r: (r['overlap_m2'] <= 0,
+                                    r['candidate_type'] == 'Linear surface change',
+                                    -(r['area_m2'] ** .5 * r['image_change'])))
     result = {'run_id': run_id, 'method': METHOD, 'version': VERSION, 'source': SOURCE,
                   'site': 'L15-1203E-1203N_4815_3378_13', 'dates': ['2018-06', '2019-06'],
                   'bounds': bounds, 'width': pixel_w, 'height': pixel_h,
                   'extent': mapping(transform(to_wgs, extent)),
                   'area_km2': round(transform(to_metric, extent).area / 1e6, 2),
+                  'boundary': {'name': 'Existing research monitoring extent',
+                               'source': 'Original SpaceNet pilot low_grid, EPSG:32636',
+                               'geometry': mapping(boundary_wgs), 'pixels': mapping(boundary_pixel),
+                               'area_km2': round(boundary_metric.area/1e6, 2),
+                               'legal_status': 'Research monitoring boundary — ownership not verified'},
+                  'diagnostic': diagnostic,
+                  'overlap_count': sum(r['overlap_m2'] > 0 for r in observations),
                   'nominal_resolution_m': 4, 'projected_pixel_spacing_m': abs(affine.a),
                   'count': len(observations), 'observations': observations,
                   'assets': {f: digest(root / f) for f in ('before.png', 'after.png')}}
@@ -206,12 +227,14 @@ def evidence_images(root, observation):
         left = max(0, min(image.width-size, int(cx-half)))
         top = max(0, min(image.height-size, int(cy-half)))
         crop = (left, top, left+size, top+size)
-        draw = ImageDraw.Draw(image)
+        enlarged = image.crop(crop).resize((600, 600), Image.Resampling.NEAREST)
+        draw = ImageDraw.Draw(enlarged)
         polygons = [geom] if geom.geom_type == 'Polygon' else geom.geoms
         for poly in polygons:
-            draw.line(list(poly.exterior.coords), fill='#FFD566', width=2)
+            points = [((x-left)*600/size, (y-top)*600/size) for x, y in poly.exterior.coords]
+            draw.line(points, fill='#FFD566', width=3)
         buffer = io.BytesIO()
-        image.crop(crop).resize((600, 600), Image.Resampling.NEAREST).save(buffer, format='PNG')
+        enlarged.save(buffer, format='PNG')
         results.append(buffer.getvalue())
     return results
 
@@ -229,16 +252,21 @@ footer{{border-top:1px solid #ccd6cf;font-size:12px;margin-top:30px}}button{{pad
 <header><span class="eyebrow">LANDWATCH / HISTORICAL DEMONSTRATION</span><h1>Inspection report</h1>
 <p>{e(observation['id'])} · {e(review['status'])}</p></header>
 <p><b>Location</b> {observation['latitude']:.6f}, {observation['longitude']:.6f} ·
-<b>Estimated added footprint</b> {observation['area_m2']:,.0f} m² · <b>Priority</b> {observation['priority']} (size based)</p>
+<b>Image-change area</b> {observation['area_m2']:,.0f} m² · <b>Priority</b> {observation['priority']} (overlap, shape and area)</p>
+<p><b>Monitored-area overlap:</b> {observation.get('overlap_m2', 0):,.0f} m².
+Boundary: original research tile extent, not verified public land. Candidate: {e(observation.get('candidate_type', 'Image change'))}.</p>
 <p>Study: {e(result['site'])} · June 2018 → June 2019 (monthly mosaics; exact acquisition days unavailable).</p>
 <div class="pair"><figure><img src="{data_url(before)}"><figcaption>Before · June 2018</figcaption></figure>
 <figure><img src="{data_url(after)}"><figcaption>After · June 2019</figcaption></figure></div>
-<p>Yellow outline: added area in published reference footprints. Enlarged native pixels; no super-resolution.</p>
+<p>Yellow outline: independently computed image-change region. Enlarged native pixels; no super-resolution.
+The before image is registered to the after image. No building footprints were used for detection.</p>
 <h2>Review notes</h2><pre>{e(review.get('remarks') or 'No review has been recorded.')}</pre>
 <p>Recorded: {e(review.get('recorded_at', 'Not yet recorded'))}</p>
 <h2>Interpretation</h2><p>Physical-change review only. Ownership and permission are unknown.
 This record does not confirm encroachment or a field inspection. Demonstration review decisions are operator-entered.</p>
-<p>{e(METHOD)} Nominal source resolution: ~4 m. Area estimated in local UTM; not a cadastral survey.</p>
+<p>{e(METHOD)} This demonstration is not an accuracy evaluation. Nominal source resolution: ~4 m.
+Area estimated in local UTM; not a cadastral survey. The intended final system uses Sentinel-1/2,
+validated learned detection, authorized land records and field verification; those capabilities are not demonstrated here.</p>
 <footer><p>{e(SOURCE)}. <a href="https://spacenet.ai/sn7-challenge/">Source</a> ·
 <a href="https://creativecommons.org/licenses/by-sa/4.0/">License</a>. Cropped imagery and computed overlays by Landwatch.</p>
 <p>Run {e(result['run_id'])} · Result SHA256 {e(result['result_sha256'])}</p></footer>
