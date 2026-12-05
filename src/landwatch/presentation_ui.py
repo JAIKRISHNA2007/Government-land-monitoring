@@ -19,7 +19,7 @@ def navigate(page):
     st.session_state['presentation_page'] = page
 
 
-def satellite(result, root, selected=None, mode='map', height=340, key='map'):
+def satellite(result, root, selected=None, mode='map', height=340, key='map', workflow_root=None):
     view = None
     if selected and mode == 'compare':
         x0, y0, x1, y1 = shape(selected['pixels']).bounds
@@ -33,7 +33,7 @@ def satellite(result, root, selected=None, mode='map', height=340, key='map'):
                 selected=selected['id'] if selected else None, view=view, key=key, default=None)
     if event and st.session_state.get('last_map_event_'+key) != event:
         st.session_state['last_map_event_'+key] = event
-        matches = [c for c in monthly.inbox(ROOT) if c['run_id'] == result['run_id']
+        matches = [c for c in monthly.inbox(workflow_root or ROOT) if c['run_id'] == result['run_id']
                    and c['observation_id'] == event['id']]
         if matches:
             st.session_state['selected_case'] = matches[0]['case_id']
@@ -53,7 +53,8 @@ def evidence(result, root, observation):
     b.image(after, width='stretch')
 
 
-def main():
+def main(root=None, hosted=False):
+    workspace = root or ROOT
     st.set_page_config(page_title='Landwatch · Monthly monitoring', page_icon='🌿', layout='wide')
     if 'pending_page' in st.session_state:
         navigate(st.session_state.pop('pending_page'))
@@ -71,14 +72,22 @@ def main():
     .brand{font-size:27px;font-weight:750;color:#125744;letter-spacing:-1px}
     .tag{font-size:12px;color:#52685d;background:#e8efe9;border-radius:20px;padding:6px 12px}
     @media(max-width:700px){.block-container{padding:1rem}.tag{font-size:10px}}
-    </style><div class="masthead"><span class="brand">◈ Landwatch</span><span class="tag">MONTHLY HISTORICAL DEMO · LOCAL WORKFLOW</span></div>''', unsafe_allow_html=True)
+    </style>''', unsafe_allow_html=True)
+    mode = 'ONLINE DEMO' if hosted else 'LOCAL WORKFLOW'
+    st.markdown('<div class="masthead"><span class="brand">◈ Landwatch</span>'
+                '<span class="tag">MONTHLY HISTORICAL DEMO · '+mode+'</span></div>',
+                unsafe_allow_html=True)
+    if hosted:
+        st.caption('Your demo inbox is separate from other visitors. Notes last only for this '
+                   'session and may reset on refresh or restart. Download reports to keep them. '
+                   'Use demonstration notes only; nothing is submitted to a government office.')
     page = st.radio('Workspace', PAGES, key='presentation_page', horizontal=True,
                     label_visibility='collapsed')
     catalog = monthly.catalog()
     labels = {s['site']: s['label'] for s in catalog['sites']}
     pairs = {p['id']: p for p in catalog['pairs']}
-    jobs = monthly.jobs(ROOT)
-    cases = monthly.inbox(ROOT)
+    jobs = monthly.jobs(workspace)
+    cases = monthly.inbox(workspace)
     if page == 'Monitoring':
         st.title('Compare each month. Flag changes for review.')
         left, right = st.columns([3, 1], vertical_alignment='bottom')
@@ -90,9 +99,16 @@ def main():
             def update(i, n, pair, job):
                 progress.progress(i/n, text=f"{i}/{n} · {labels[pair['site']]} · {monthly.month_label(pair['dates'][1])} · {job['status']}")
 
-            monthly.run_monitoring(ROOT, sites, update)
-            jobs, cases = monthly.jobs(ROOT), monthly.inbox(ROOT)
-            st.success('Monitoring finished. Overlapping changes are available in Panchayat review on this computer.')
+            summaries = monthly.run_monitoring(workspace, sites, update)
+            jobs, cases = monthly.jobs(workspace), monthly.inbox(workspace)
+            if all(job['status'] == 'Completed' for job in summaries):
+                st.success('Monitoring finished. Overlapping changes are available in your Panchayat review inbox.')
+            elif any(job['status'] == 'Completed' for job in summaries):
+                st.warning('Some comparisons could not finish. See Monthly processing results for the reason. '
+                           'Unavailable data does not mean no change.')
+            else:
+                st.error('Monitoring could not complete any comparisons. See Monthly processing results for the reason. '
+                         'Unavailable data does not mean no change.')
         st.caption('8 images · May–Aug 2019 · ~4 m resolution · 6 consecutive-month comparisons. Processing runs now; these are not live satellite acquisitions.')
         if jobs:
             a, b, c = st.columns(3)
@@ -105,7 +121,8 @@ def main():
                                'Status': j['status'], 'Change regions': j['count'],
                                'Inside boundary': j['overlap_count'], 'Seconds': j['seconds'],
                                'Issue': j['error']} for j in jobs], hide_index=True, width='stretch')
-            st.button('Open Panchayat inbox', type='primary', on_click=navigate, args=(PAGES[1],))
+            if cases or any(j['status'] == 'Completed' for j in jobs):
+                st.button('Open Panchayat inbox', type='primary', on_click=navigate, args=(PAGES[1],))
             completed = [j['pair_id'] for j in jobs if j['status'] == 'Completed']
             if completed:
                 default = next((p for p in completed if pairs[p]['site'] == catalog['sites'][0]['site']
@@ -113,31 +130,40 @@ def main():
                 pair_id = st.selectbox('View a monthly comparison', completed, index=completed.index(default),
                                      format_func=lambda p: labels[pairs[p]['site']]+' · '+' → '.join(monthly.month_label(d) for d in pairs[p]['dates']))
                 try:
-                    result = monthly.load_result(ROOT, pair_id)
-                    satellite(result, monthly.pair_root(ROOT, pair_id), height=360, key='monitoring_map_'+pair_id)
+                    result = monthly.load_result(workspace, pair_id)
+                    satellite(result, monthly.pair_root(workspace, pair_id), height=360,
+                              key='monitoring_map_'+pair_id, workflow_root=workspace)
                     st.caption('Green: monitoring boundary · amber: overlapping image changes · gray: outside. Select an amber region to review it.')
                 except (OSError, ValueError, KeyError) as error:
                     st.error('This comparison cannot be verified. Run monitoring to check its inputs.')
                     st.caption(str(error))
         else:
-            st.info('Run monthly monitoring to compare all selected areas and create the local review inbox.')
+            st.info('Run monthly monitoring to compare all selected areas and create your review inbox.')
     else:
         st.title('Panchayat review inbox')
-        st.caption('Review the evidence → plan a site visit → record the outcome. Records stay on this computer; nothing has been sent to an external office.')
+        st.caption('Review the evidence → plan a site visit → record the outcome. '+
+                   ('These are temporary demo records for your session.' if hosted else
+                    'Records stay on this computer; nothing has been sent to an external office.'))
         if not cases:
             st.info('No review records are available. Run monthly monitoring first. An empty inbox does not prove there is no change.')
             st.button('Open monitoring', on_click=navigate, args=(PAGES[0],))
             st.stop()
+        site_options = ['All areas'] + list(labels)
+        priority_options = ['All priorities', 'High', 'Standard']
+        status_options = ['All statuses'] + list(monthly.STATUSES)
         if st.session_state.pop('reset_filters', False):
             st.session_state.update(review_site='All areas', review_priority='All priorities',
                                     review_status='All statuses')
+        else:
+            st.session_state.setdefault('review_site', site_options[1])
+            st.session_state.setdefault('review_priority', priority_options[1])
+            st.session_state.setdefault('review_status', status_options[0])
         with st.expander('Filter review queue'):
             a, b, c = st.columns([1.6, 1, 1])
-            site = a.selectbox('Study area', ['All areas']+list(labels), index=1,
+            site = a.selectbox('Study area', site_options,
                               format_func=lambda k: labels.get(k, k), key='review_site')
-            priority = b.selectbox('Priority', ['All priorities', 'High', 'Standard'], index=1,
-                                   key='review_priority')
-            status_filter = c.selectbox('Review status', ['All statuses']+list(monthly.STATUSES), key='review_status')
+            priority = b.selectbox('Priority', priority_options, key='review_priority')
+            status_filter = c.selectbox('Review status', status_options, key='review_status')
         visible = [row for row in cases if (site == 'All areas' or pairs[row['pair_id']]['site'] == site)
                    and (priority == 'All priorities' or row['priority'] == priority)
                    and (status_filter == 'All statuses' or row['status'] == status_filter)]
@@ -158,12 +184,12 @@ def main():
         st.session_state['selected_case'] = selected_id
         current = lookup[selected_id]
         try:
-            result = monthly.load_result(ROOT, current['pair_id'])
+            result = monthly.load_result(workspace, current['pair_id'])
             selected = next(o for o in result['observations'] if o['id'] == current['observation_id'])
         except (OSError, ValueError, KeyError, StopIteration):
             st.error('The imagery or detection record cannot be verified. Re-run monitoring before reviewing it.')
             st.stop()
-        root = monthly.pair_root(ROOT, current['pair_id'])
+        root = monthly.pair_root(workspace, current['pair_id'])
         left, right = st.columns([2.2, 1], gap='large')
         with left:
             view = st.radio('Evidence view', ['Before / after', 'Swipe', 'Location map'], horizontal=True)
@@ -172,7 +198,7 @@ def main():
                 st.caption('Yellow outlines the image-derived change. Review whether this is construction, vegetation, shadow or another surface change.')
             else:
                 satellite(result, root, selected, 'compare' if view == 'Swipe' else 'map',
-                          key='case_'+selected_id+view)
+                          key='case_'+selected_id+view, workflow_root=workspace)
             st.caption(f"{selected['latitude']:.6f}, {selected['longitude']:.6f} · {selected['id']}")
         with right:
             st.subheader(selected['candidate_type'])
@@ -186,16 +212,17 @@ def main():
                                      max_chars=4000, placeholder='Record what needs checking or what was actually observed.')
                 if st.form_submit_button('Save decision', type='primary', width='stretch'):
                     try:
-                        monthly.save_decision(ROOT, selected_id, status, notes, visit)
-                        current.update(monthly.history(ROOT, selected_id)[-1])
-                        st.success('Decision saved. The review history is preserved.')
+                        monthly.save_decision(workspace, selected_id, status, notes, visit)
+                        current.update(monthly.history(workspace, selected_id)[-1])
+                        st.success('Decision saved for this demo session. Download the report to keep it.'
+                                   if hosted else 'Decision saved. The review history is preserved.')
                     except ValueError as error:
                         st.error(str(error))
             st.download_button('Download inspection report', report(root, result, selected, current).encode(),
                                file_name=selected['id']+'-inspection.html', mime='text/html',
                                on_click='ignore', width='stretch')
             with st.expander('Review history'):
-                events = monthly.history(ROOT, selected_id)
+                events = monthly.history(workspace, selected_id)
                 if events:
                     st.dataframe([{'Saved': e['recorded_at'], 'Decision': e['status'],
                                    'Visit date': e['visit_date'], 'Notes': e['remarks']} for e in events],
@@ -204,10 +231,14 @@ def main():
                     st.caption('No officer decision recorded yet.')
     with st.expander('Data & system limits'):
         st.write(METHOD)
-        st.write('Today: eight genuine ~4 m monthly images, two historical sites and a local monitoring-to-review workflow. Compactness screening lowers the priority of broad or irregular surface changes; accuracy remains unvalidated.')
+        st.write('Today: eight genuine ~4 m monthly images, two historical sites and a monitoring-to-review workflow. Compactness screening lowers the priority of broad or irregular surface changes; accuracy remains unvalidated.')
         st.write('Live Sentinel monitoring needs a configured real area and acquisition setup. Higher-resolution current imagery needs an appropriate source and access. Government delivery needs an authorized recipient or integration; this demo does not send messages.')
         st.caption('The intended final system uses Sentinel-1/2, validated models, official boundaries and field verification. Existing research and the original installed application remain separate.')
     st.caption(SOURCE+' · Historical research imagery; no public-ownership classification.')
+    if hosted:
+        st.markdown('[Imagery source](https://spacenet.ai/sn7-challenge/) · '
+                    '[CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). '
+                    'Crops and computed overlays by Landwatch.')
 
 
 if __name__ == '__main__':

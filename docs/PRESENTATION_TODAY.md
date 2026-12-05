@@ -65,7 +65,12 @@ python -m uv run --locked --offline python scripts/package_presentation.py
 ```
 
 `--offline` controls uv, not the recovery script's explicit HTTPS download.
-The application itself never downloads. Backups are under `backups/`, with
+The local application (`src/landwatch/presentation_ui.py`) never downloads.
+For Streamlit Community Cloud, set the main file path to `streamlit_app.py`,
+which automatically downloads and caches the eight pinned SpaceNet images once
+via `landwatch.hosting.restore_sources` (shared with `scripts/prepare_monthly.py`)
+and isolates each visitor session's records from local databases.
+Backups are under `backups/`, with
 SHA256 sidecars and per-member checksums. Restore into an empty directory with
 the matching checkout; never overwrite a running database. Logs and screenshots
 are under `runs/presentation/`. Launch Research.cmd opens preserved research.

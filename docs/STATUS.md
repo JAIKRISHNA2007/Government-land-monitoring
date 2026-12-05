@@ -135,3 +135,36 @@ collapsed and default to the Egypt high-priority review queue (25 items). Final
 report download does not rerun the screen. No actual officer decisions were
 created by browser testing. A leftover isolated test folder could not be deleted
 because automatic approval review blocked cleanup; it was left untouched.
+
+## 2026-12-05 — hosted Streamlit entry point and imagery recovery
+
+Completed the Streamlit Community Cloud entry point (`streamlit_app.py`) and
+`src/landwatch/hosting.py`, sharing `restore_sources` with `scripts/prepare_monthly.py`
+and the pinned checksums in `docs/data/presentation_monthly.json`. Downloaded
+imagery is cached via `@st.cache_resource` and on disk (with a temp fallback if
+the app mount is read-only), and each visitor receives an isolated temporary
+workspace so online demo notes never touch local databases. Fixed
+`src/landwatch/presentation_ui.py` so failed or partial monitoring runs report
+`st.error` or `st.warning` instead of a misleading `st.success` message.
+
+Verified on Windows AMD64 (Python 3.11.18):
+- `pytest -q`: 69 passed, 3 skipped (3 existing upstream warnings), including
+  `tests/test_hosting.py` (7 offline tests covering download, caching,
+  checksum/size/URL rejection, read-only fallback, workspace isolation,
+  `prepare_monthly.py`, and UI failure messaging).
+- `ruff check .`: All checks passed.
+- Live SpaceNet S3 recovery into an isolated temp directory downloaded and
+  checksum-verified all 8 GeoTIFFs; `scripts/prepare_monthly.py` verified all 8
+  local cached files.
+- `AppTest` end-to-end verification of `streamlit_app.py` completed 6/6 monthly
+  comparisons (1,318 overlapping items, 386 high priority), isolated a second
+  visitor session, saved a temporary session decision, generated a 78,582-byte
+  HTML inspection report with 2 embedded PNGs, and left local SQLite databases
+  unchanged (`workflow.sqlite3` SHA256 `3d7d69dd...`, `inspections.sqlite3`
+  SHA256 `2c1aab1d...`).
+- Local `streamlit run streamlit_app.py` health endpoint returned HTTP 200; live
+  Chrome DevTools browser automation was not run because Chrome remote debugging
+  was not active on this host.
+- Preserved offline workflows: `scripts/verify_monthly.py` (6/6 pairs, HTTP
+  blocked) and `landwatch replay --config configs/amone.yaml --as-of 2024-02-25T06:00:00Z`
+  (`status: abstained`, `valid_pixels: 47774`) both passed.
