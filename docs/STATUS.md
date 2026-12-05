@@ -94,3 +94,44 @@ Browser acceptance on the final guided screen: Find changes completed with
 368 regions / 108 overlaps; the Download report action emitted a real browser
 download. Actual rendered before/after images, boundary map and selected-location
 routing were inspected. The app is left running at http://127.0.0.1:8503/.
+
+## 2026-12-05 — monthly monitoring and Panchayat review
+
+Owner requested a simpler two-part system, multiple images and monthly changes.
+Implemented Monitoring → persistent local Panchayat inbox → visit plan/outcome
+→ downloadable evidence report. No external delivery or live acquisition is
+claimed. UI has only two top-level destinations; optional filters/limits collapse.
+
+Added eight source-verified ~4 m monthly images across two existing cohort sites
+(May–Aug 2019), six adjacent comparisons. One cached source reused; seven necessary
+public image downloads, no labels or weights. Source manifest is committed at
+`docs/data/presentation_monthly.json`; rasters remain ignored. Original annual
+results, review DB, research and installed application preserved.
+
+Monthly detector adds analysis-only sharpness matching and conservative shape
+priority screening. Actual latest run: 2,945 image-change regions, 1,318 overlapping
+review items, 386 meeting the high-priority heuristic. These are not distinct
+buildings, validated construction detections or encroachment findings. Vegetation,
+shadows and appearance changes remain confounders; no accuracy claim is made.
+
+Offline acceptance passed: six real pairs, local handoff, decision persistence,
+append-only history, rerun deduplication, report dates, map routing, rejection of
+future completed visits and corrupt sources. Tests use an isolated temporary copy
+with HTTP requests blocked. Fixed a test-only SQLite handle cleanup issue; rerun
+exited successfully. Regression 61 passed / 3 skipped; new sharpness test plus
+focused service checks 6 passed; Ruff passed. Actual app review events: zero.
+Evidence: `runs/presentation/monthly-acceptance.json`.
+
+Consistent backup includes both SQLite stores: 37 files in
+`backups/presentation-20261205T041916Z.zip`, SHA256
+`fdb8c30c4344d6f2b378246cc5ca4431da9afd1c4a91873707e0278201e9d4da`.
+Next actual blockers for live deployment: configured real monitoring area,
+authorized/current imagery and government records, recipient/integration for
+external delivery, independent detection validation. No original gate is closed.
+Final browser check: Run monthly monitoring reached 6/6 Completed; Open Panchayat
+inbox showed the matching monthly evidence, visit-date controls and report.
+The report download emitted a real browser download event. Optional filters are
+collapsed and default to the Egypt high-priority review queue (25 items). Final
+report download does not rerun the screen. No actual officer decisions were
+created by browser testing. A leftover isolated test folder could not be deleted
+because automatic approval review blocked cleanup; it was left untouched.

@@ -7,7 +7,7 @@ PARAMETERS = {'rgb_delta': 18, 'texture_gain': 2.5, 'minimum_pixels': 9,
               'maximum_shift_pixels': 3, 'maximum_component_pixels': 2500}
 
 
-def detect(before, after, valid):
+def detect(before, after, valid, match_sharpness=False):
     """Return registered before, candidate mask and diagnostics from RGB only.
 
     Construction candidates combine radiometric change with newly visible local
@@ -28,11 +28,35 @@ def detect(before, after, valid):
     registered = ndi.shift(before, (*shift, 0), order=1, mode='nearest')
     valid &= ndi.shift(valid, shift, order=0, mode='constant', cval=0)
     normalized = registered.copy()
+    blur = {'before_sigma': 0.0, 'after_sigma': 0.0}
+    if match_sharpness:
+        # Different monthly mosaics can have different effective sharpness.
+        # Match analysis detail to the softer observation; never invent pixels.
+        def detail(array):
+            gray = array.mean(2)
+            return float(np.percentile(np.abs(gray-ndi.gaussian_filter(gray, 1))[valid], 80))
+
+        levels = [detail(normalized), detail(after)]
+        target = min(levels)
+        if target > 0:
+            for index, array in enumerate((normalized, after)):
+                if levels[index] <= target*1.15:
+                    continue
+                choices = [(0.0, array, levels[index])]
+                for sigma in (.4, .7, 1.0, 1.4):
+                    candidate = ndi.gaussian_filter(array, (sigma, sigma, 0))
+                    choices.append((sigma, candidate, detail(candidate)))
+                sigma, matched, _ = min(choices, key=lambda c: abs(c[2]-target))
+                blur['before_sigma' if index == 0 else 'after_sigma'] = sigma
+                if index == 0:
+                    normalized = matched
+                else:
+                    after = matched
     # Robust shared percentiles correct broad illumination without looking at labels.
     for band in range(3):
-        lo_a, hi_a = np.percentile(registered[..., band][valid], [10, 90])
+        lo_a, hi_a = np.percentile(normalized[..., band][valid], [10, 90])
         lo_b, hi_b = np.percentile(after[..., band][valid], [10, 90])
-        normalized[..., band] = ((registered[..., band]-lo_a) *
+        normalized[..., band] = ((normalized[..., band]-lo_a) *
                                  (hi_b-lo_b)/max(hi_a-lo_a, 1) + lo_b)
     gray_a, gray_b = normalized.mean(2), after.mean(2)
 
@@ -55,6 +79,7 @@ def detect(before, after, valid):
     return np.clip(registered, 0, 255).astype(np.uint8), mask, score, {
         'registration_shift_yx_pixels': shift.tolist(), 'valid_fraction': float(valid.mean()),
         'raw_components': int(count), 'parameters': PARAMETERS,
+        **({'analysis_sharpness_matching': blur} if match_sharpness else {}),
         'method': 'RGB normalization + temporal difference + local texture gain + connected components',
         'accuracy': 'Not independently evaluated; construction candidates, not confirmed buildings',
     }

@@ -101,20 +101,33 @@ def additions(before, after, extent, to_metric, minimum_area=100):
     return sorted(candidates, key=lambda r: (-r[1], r[0].wkb_hex))
 
 
-def prepare(root, rebuild=False):
+def prepare(root, rebuild=False, pair_id=None, source_root=None):
     """Verify every source on each load; reuse only checksum-valid derived assets."""
-    sources = [r for r in json.loads((root / 'sources.json').read_text())
-               if r['file'].endswith('.tif')]
-    cohort = json.loads((Path(__file__).resolve().parents[2] /
-                         'docs/reviews/m5/cohort.json').read_text())[-1]
-    expected = [r for r in cohort['original_sources'] if r['file'].endswith('.tif')]
-    if sources != expected:
-        raise ValueError('Presentation source manifest differs from pinned research sources')
+    root.mkdir(parents=True, exist_ok=True)
+    project = Path(__file__).resolve().parents[2]
+    if pair_id:
+        catalog = json.loads((project / 'docs/data/presentation_monthly.json').read_text())
+        pair = next((p for p in catalog['pairs'] if p['id'] == pair_id), None)
+        if pair is None:
+            raise ValueError('Unknown monthly observation pair')
+        cohort = next(s for s in catalog['sites'] if s['site'] == pair['site'])
+        dates = pair['dates']
+        sources = [r for r in cohort['frames'] if r['month'] in dates]
+    else:
+        sources = [r for r in json.loads((root / 'sources.json').read_text())
+                   if r['file'].endswith('.tif')]
+        cohort = json.loads((project / 'docs/reviews/m5/cohort.json').read_text())[-1]
+        expected = [r for r in cohort['original_sources'] if r['file'].endswith('.tif')]
+        if sources != expected:
+            raise ValueError('Presentation source manifest differs from pinned research sources')
+        dates = ['2018-06', '2019-06']
+    source_root = source_root or root / 'source'
     for source in sources:
-        if digest(root / 'source' / source['file']) != source['sha256']:
+        if digest(source_root / source['file']) != source['sha256']:
             raise ValueError('Satellite source verification failed; restore the pinned file.')
     boundary_grid = cohort['low_grid']
-    run_id = sha256((VERSION + json.dumps(boundary_grid, sort_keys=True) +
+    version = VERSION + ('-monthly-structure-v2' if pair_id else '')
+    run_id = sha256((version + json.dumps(boundary_grid, sort_keys=True) +
                      ''.join(r['sha256'] for r in sources)).encode()).hexdigest()[:20]
     manifest = root / 'result-image-only.json'
     if manifest.exists() and not rebuild:
@@ -126,7 +139,7 @@ def prepare(root, rebuild=False):
             expected_hash = payload.pop('result_sha256', None)
             if sha256(json.dumps(payload, sort_keys=True).encode()).hexdigest() == expected_hash:
                 return result
-    images = sorted(root / 'source' / r['file'] for r in sources)
+    images = sorted(source_root / r['file'] for r in sources)
     with rasterio.open(images[0]) as a, rasterio.open(images[1]) as b:
         if (a.crs, a.transform, a.shape) != (b.crs, b.transform, b.shape):
             raise ValueError('Source image grids differ')
@@ -143,7 +156,7 @@ def prepare(root, rebuild=False):
         valid = (before[3] > 0) & (after[3] > 0)
         arrays = [before[:3].transpose(1, 2, 0), after[:3].transpose(1, 2, 0)]
         pixel_w, pixel_h = a.width, a.height
-    registered, change, score, diagnostic = detect(*arrays, valid)
+    registered, change, score, diagnostic = detect(*arrays, valid, match_sharpness=bool(pair_id))
     for name, array in zip(('before.png', 'after.png'), (registered, arrays[1])):
         Image.fromarray(array).save(root / name)
     # Real pre-existing research tile extent. It is NOT a cadastral/public parcel.
@@ -171,6 +184,13 @@ def prepare(root, rebuild=False):
         rectangle = list(metric.minimum_rotated_rectangle.exterior.coords)
         lengths = [np.linalg.norm(np.subtract(rectangle[i+1], rectangle[i])) for i in range(4)]
         elongated = max(lengths) / max(min(lengths), .001) > 6
+        compact = (not elongated and metric.area / metric.convex_hull.area >= .6 and
+                   4*np.pi*metric.area / metric.length**2 >= .15 and area <= 5000)
+        candidate_type = 'Linear surface change' if elongated else 'Possible construction'
+        priority = 'High' if overlap >= 500 and not elongated else 'Standard' if overlap > 0 else 'Context only'
+        if pair_id:
+            candidate_type = 'Compact structural change' if compact else 'Other surface change'
+            priority = 'High' if overlap >= 300 and compact else 'Standard' if overlap > 0 else 'Context only'
         wgs = transform(to_wgs, geometry)
         point = wgs.representative_point()
         # Screen-coordinate polygons map exactly onto the source raster, no resampling.
@@ -181,20 +201,24 @@ def prepare(root, rebuild=False):
                                  'image_change': round(image_change, 3),
                                  'overlap_m2': round(overlap, 1),
                                  'overlap_fraction': round(overlap/area, 4),
-                                 'candidate_type': 'Linear surface change' if elongated else 'Possible construction',
+                                 'candidate_type': candidate_type,
                                  'boundary_status': 'Overlaps monitored area' if overlap > 0 else 'Outside monitored area',
                                  'pixels': mapping(pixel),
-                                 'priority': 'High' if overlap >= 500 and not elongated else 'Standard' if overlap > 0 else 'Context only'})
+                                 'priority': priority})
     observations.sort(key=lambda r: (r['overlap_m2'] <= 0,
                                     r['candidate_type'] == 'Linear surface change',
                                     -(r['area_m2'] ** .5 * r['image_change'])))
-    result = {'run_id': run_id, 'method': METHOD, 'version': VERSION, 'source': SOURCE,
-                  'site': 'L15-1203E-1203N_4815_3378_13', 'dates': ['2018-06', '2019-06'],
+    if pair_id:
+        diagnostic['priority_screening'] = {'minimum_solidity': .6, 'minimum_circularity': .15,
+                                             'maximum_area_m2': 5000, 'minimum_overlap_m2': 300,
+                                             'validated': False}
+    result = {'run_id': run_id, 'method': METHOD, 'version': version, 'source': SOURCE,
+                  'site': cohort['site'], 'dates': dates,
                   'bounds': bounds, 'width': pixel_w, 'height': pixel_h,
                   'extent': mapping(transform(to_wgs, extent)),
                   'area_km2': round(transform(to_metric, extent).area / 1e6, 2),
                   'boundary': {'name': 'Existing research monitoring extent',
-                               'source': 'Original SpaceNet pilot low_grid, EPSG:32636',
+                               'source': 'Original SpaceNet pilot low_grid, '+boundary_grid['crs'],
                                'geometry': mapping(boundary_wgs), 'pixels': mapping(boundary_pixel),
                                'area_km2': round(boundary_metric.area/1e6, 2),
                                'legal_status': 'Research monitoring boundary — ownership not verified'},
@@ -242,6 +266,7 @@ def evidence_images(root, observation):
 def report(root, result, observation, review):
     before, after = evidence_images(root, observation)
     e = html.escape
+    dates = [datetime.strptime(d, '%Y-%m').strftime('%B %Y') for d in result.get('dates', ['2018-06', '2019-06'])]
     return f'''<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1"><title>Landwatch inspection report</title>
 <style>body{{font:16px/1.6 system-ui;color:#203d32;max-width:1000px;margin:40px auto;padding:24px}}
@@ -255,13 +280,14 @@ footer{{border-top:1px solid #ccd6cf;font-size:12px;margin-top:30px}}button{{pad
 <b>Image-change area</b> {observation['area_m2']:,.0f} m² · <b>Priority</b> {observation['priority']} (overlap, shape and area)</p>
 <p><b>Monitored-area overlap:</b> {observation.get('overlap_m2', 0):,.0f} m².
 Boundary: original research tile extent, not verified public land. Candidate: {e(observation.get('candidate_type', 'Image change'))}.</p>
-<p>Study: {e(result['site'])} · June 2018 → June 2019 (monthly mosaics; exact acquisition days unavailable).</p>
-<div class="pair"><figure><img src="{data_url(before)}"><figcaption>Before · June 2018</figcaption></figure>
-<figure><img src="{data_url(after)}"><figcaption>After · June 2019</figcaption></figure></div>
+<p>Study: {e(result['site'])} · {dates[0]} → {dates[1]} (monthly mosaics; exact acquisition days unavailable).</p>
+<div class="pair"><figure><img src="{data_url(before)}"><figcaption>Before · {dates[0]}</figcaption></figure>
+<figure><img src="{data_url(after)}"><figcaption>After · {dates[1]}</figcaption></figure></div>
 <p>Yellow outline: independently computed image-change region. Enlarged native pixels; no super-resolution.
 The before image is registered to the after image. No building footprints were used for detection.</p>
 <h2>Review notes</h2><pre>{e(review.get('remarks') or 'No review has been recorded.')}</pre>
-<p>Recorded: {e(review.get('recorded_at', 'Not yet recorded'))}</p>
+<p>Recorded: {e(review.get('recorded_at') or 'Not yet recorded')}</p>
+<p>Visit date (operator entered): {e(str(review.get('visit_date') or 'Not recorded'))}</p>
 <h2>Interpretation</h2><p>Physical-change review only. Ownership and permission are unknown.
 This record does not confirm encroachment or a field inspection. Demonstration review decisions are operator-entered.</p>
 <p>{e(METHOD)} This demonstration is not an accuracy evaluation. Nominal source resolution: ~4 m.

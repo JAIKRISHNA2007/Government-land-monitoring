@@ -27,3 +27,13 @@ def test_added_structure_detected_without_labels_and_invalid_data_rejected():
     with pytest.raises(ValueError, match='Too little'):
         detect(before, after, np.zeros((128, 128), bool))
 
+
+
+def test_monthly_matching_softens_analysis_not_displayed_source():
+    from scipy import ndimage as ndi
+    sharp = scene()
+    soft = ndi.gaussian_filter(sharp.astype(float), (.7, .7, 0)).astype(np.uint8)
+    original = sharp.copy()
+    _, _, _, diagnostic = detect(soft, sharp, np.ones((128, 128), bool), match_sharpness=True)
+    assert diagnostic['analysis_sharpness_matching']['after_sigma'] > 0
+    assert np.array_equal(sharp, original)

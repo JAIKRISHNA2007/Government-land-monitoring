@@ -25,8 +25,8 @@ The offline research prototype can replay and inspect the qualified Amone pair w
 For today's separate customer demonstration, double-click **Launch-Presentation.cmd**
 and open **http://127.0.0.1:8503/**. See the [three-minute guide](docs/PRESENTATION_TODAY.md)
 and [actual verification](docs/reviews/P1-presentation.md). Uses genuine SpaceNet
-historical imagery, independent image-only change regions, monitored-area overlap, persistent inspections
-and downloadable reports. This is not validated live encroachment monitoring.
+monthly historical imagery at two sites, independent image-only change regions,
+monitored-area overlap and a separate Panchayat review/visit workflow with reports. This is not validated live encroachment monitoring.
 
 See the [presentation guide](docs/PRESENTATION.md) for Windows setup, the Amone replay, the independently labelled benchmark, and the research freeze.
 

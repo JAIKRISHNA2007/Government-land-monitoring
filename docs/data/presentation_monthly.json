@@ -1,0 +1,166 @@
+{
+  "source": "SpaceNet 7 / Planet monthly mosaics",
+  "resolution_m": 4,
+  "license": "CC BY-SA 4.0",
+  "historical": true,
+  "sites": [
+    {
+      "site": "L15-1203E-1203N_4815_3378_13",
+      "label": "Construction study \u2014 Egypt",
+      "low_grid": {
+        "schema_version": 1,
+        "crs": "EPSG:32636",
+        "affine": [
+          10.0,
+          0.0,
+          365550.0,
+          0.0,
+          -10.0,
+          3326420.0
+        ],
+        "width": 256,
+        "height": 256,
+        "spacing_m": 10.0,
+        "pixel_origin": "upper_left"
+      },
+      "frames": [
+        {
+          "file": "global_monthly_2019_05_mosaic_L15-1203E-1203N_4815_3378_13.tif",
+          "month": "2019-05",
+          "bytes": 2548619,
+          "sha256": "e7e608e49eb972cb6096877f1a74bf15e7537cbd73134309c9686a7b636326db",
+          "url": "https://spacenet-dataset.s3.amazonaws.com/spacenet/SN7_buildings/train/L15-1203E-1203N_4815_3378_13/images_masked/global_monthly_2019_05_mosaic_L15-1203E-1203N_4815_3378_13.tif",
+          "etag": "8d7ec0805893c36e4590aba2fbd06f75"
+        },
+        {
+          "file": "global_monthly_2019_06_mosaic_L15-1203E-1203N_4815_3378_13.tif",
+          "month": "2019-06",
+          "bytes": 2509108,
+          "sha256": "09643a1a358b227866cb76781670f8257258919fc653fb307a0d6dcc7ed31033",
+          "url": "https://spacenet-dataset.s3.amazonaws.com/spacenet/SN7_buildings/train/L15-1203E-1203N_4815_3378_13/images_masked/global_monthly_2019_06_mosaic_L15-1203E-1203N_4815_3378_13.tif",
+          "etag": "62f05ff8d5d2224d30de1f1177ebbeec"
+        },
+        {
+          "file": "global_monthly_2019_07_mosaic_L15-1203E-1203N_4815_3378_13.tif",
+          "month": "2019-07",
+          "bytes": 2849945,
+          "sha256": "c7b5edfd0df129e785a582a974f07b07c7219b58c7009484f0c070a5e9c33d08",
+          "url": "https://spacenet-dataset.s3.amazonaws.com/spacenet/SN7_buildings/train/L15-1203E-1203N_4815_3378_13/images_masked/global_monthly_2019_07_mosaic_L15-1203E-1203N_4815_3378_13.tif",
+          "etag": "493f9e6c13849b15c0a3333bf8e60619"
+        },
+        {
+          "file": "global_monthly_2019_08_mosaic_L15-1203E-1203N_4815_3378_13.tif",
+          "month": "2019-08",
+          "bytes": 2796248,
+          "sha256": "de693b3d7fd441e708627c0f354214dbe78cb60cc85c1ccde28f2b139846a492",
+          "url": "https://spacenet-dataset.s3.amazonaws.com/spacenet/SN7_buildings/train/L15-1203E-1203N_4815_3378_13/images_masked/global_monthly_2019_08_mosaic_L15-1203E-1203N_4815_3378_13.tif",
+          "etag": "ef84d9c9668208c643de0574b139b342"
+        }
+      ]
+    },
+    {
+      "site": "L15-0331E-1257N_1327_3160_13",
+      "label": "Urban study \u2014 California",
+      "low_grid": {
+        "schema_version": 1,
+        "crs": "EPSG:32610",
+        "affine": [
+          10.0,
+          0.0,
+          616180.0,
+          0.0,
+          -10.0,
+          4205590.0
+        ],
+        "width": 256,
+        "height": 256,
+        "spacing_m": 10.0,
+        "pixel_origin": "upper_left"
+      },
+      "frames": [
+        {
+          "file": "global_monthly_2019_05_mosaic_L15-0331E-1257N_1327_3160_13.tif",
+          "month": "2019-05",
+          "bytes": 4193671,
+          "sha256": "579b9231368b9e98f21f4f72ff608e6dcebc5d1acf57f22d37ce24f8dfd1eabe",
+          "url": "https://spacenet-dataset.s3.amazonaws.com/spacenet/SN7_buildings/train/L15-0331E-1257N_1327_3160_13/images_masked/global_monthly_2019_05_mosaic_L15-0331E-1257N_1327_3160_13.tif",
+          "etag": "672273489ef1fe74a3944182e7b9315b"
+        },
+        {
+          "file": "global_monthly_2019_06_mosaic_L15-0331E-1257N_1327_3160_13.tif",
+          "month": "2019-06",
+          "bytes": 4193671,
+          "sha256": "f7e3a8532bc82756f33218f24ad3326abb913b8c701cf793ae80e0f7209fd43c",
+          "url": "https://spacenet-dataset.s3.amazonaws.com/spacenet/SN7_buildings/train/L15-0331E-1257N_1327_3160_13/images_masked/global_monthly_2019_06_mosaic_L15-0331E-1257N_1327_3160_13.tif",
+          "etag": "8dfb7fdb814f68e41386924291c64a51"
+        },
+        {
+          "file": "global_monthly_2019_07_mosaic_L15-0331E-1257N_1327_3160_13.tif",
+          "month": "2019-07",
+          "bytes": 4193671,
+          "sha256": "c6a50fe170cbaf3e7679f35c2721395f2528f98cbff11f566e24bc5936a4ec5c",
+          "url": "https://spacenet-dataset.s3.amazonaws.com/spacenet/SN7_buildings/train/L15-0331E-1257N_1327_3160_13/images_masked/global_monthly_2019_07_mosaic_L15-0331E-1257N_1327_3160_13.tif",
+          "etag": "5ce3a3b4d31163c53f9e14a14f0e1177"
+        },
+        {
+          "file": "global_monthly_2019_08_mosaic_L15-0331E-1257N_1327_3160_13.tif",
+          "month": "2019-08",
+          "bytes": 4193671,
+          "sha256": "b1901cc5ad450616f64e2e305bb890845cea18e5b4fe1c13f885afae7d8774fe",
+          "url": "https://spacenet-dataset.s3.amazonaws.com/spacenet/SN7_buildings/train/L15-0331E-1257N_1327_3160_13/images_masked/global_monthly_2019_08_mosaic_L15-0331E-1257N_1327_3160_13.tif",
+          "etag": "76d770815b2bbeab152e8268c050ae2d"
+        }
+      ]
+    }
+  ],
+  "pairs": [
+    {
+      "id": "L15-1203E-1203N_4815_3378_13_2019-05_2019-06",
+      "site": "L15-1203E-1203N_4815_3378_13",
+      "dates": [
+        "2019-05",
+        "2019-06"
+      ]
+    },
+    {
+      "id": "L15-1203E-1203N_4815_3378_13_2019-06_2019-07",
+      "site": "L15-1203E-1203N_4815_3378_13",
+      "dates": [
+        "2019-06",
+        "2019-07"
+      ]
+    },
+    {
+      "id": "L15-1203E-1203N_4815_3378_13_2019-07_2019-08",
+      "site": "L15-1203E-1203N_4815_3378_13",
+      "dates": [
+        "2019-07",
+        "2019-08"
+      ]
+    },
+    {
+      "id": "L15-0331E-1257N_1327_3160_13_2019-05_2019-06",
+      "site": "L15-0331E-1257N_1327_3160_13",
+      "dates": [
+        "2019-05",
+        "2019-06"
+      ]
+    },
+    {
+      "id": "L15-0331E-1257N_1327_3160_13_2019-06_2019-07",
+      "site": "L15-0331E-1257N_1327_3160_13",
+      "dates": [
+        "2019-06",
+        "2019-07"
+      ]
+    },
+    {
+      "id": "L15-0331E-1257N_1327_3160_13_2019-07_2019-08",
+      "site": "L15-0331E-1257N_1327_3160_13",
+      "dates": [
+        "2019-07",
+        "2019-08"
+      ]
+    }
+  ]
+}
