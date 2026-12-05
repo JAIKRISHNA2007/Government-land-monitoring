@@ -168,3 +168,9 @@ Verified on Windows AMD64 (Python 3.11.18):
 - Preserved offline workflows: `scripts/verify_monthly.py` (6/6 pairs, HTTP
   blocked) and `landwatch replay --config configs/amone.yaml --as-of 2024-02-25T06:00:00Z`
   (`status: abstained`, `valid_pixels: 47774`) both passed.
+
+Owner-authorized follow-up (2026-12-05): committed the eight verified public
+CC BY-SA 4.0 SpaceNet monthly GeoTIFFs (Egypt and California, 27,478,604 bytes
+total) under `local_data/presentation/monthly/source/` so Streamlit Cloud has
+the imagery directly in the GitHub repository while keeping all SQLite stores,
+research datasets, and model weights excluded from Git.

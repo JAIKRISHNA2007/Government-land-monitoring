@@ -67,9 +67,13 @@ python -m uv run --locked --offline python scripts/package_presentation.py
 `--offline` controls uv, not the recovery script's explicit HTTPS download.
 The local application (`src/landwatch/presentation_ui.py`) never downloads.
 For Streamlit Community Cloud, set the main file path to `streamlit_app.py`,
-which automatically downloads and caches the eight pinned SpaceNet images once
+which verifies and caches the eight pinned SpaceNet images once
 via `landwatch.hosting.restore_sources` (shared with `scripts/prepare_monthly.py`)
 and isolates each visitor session's records from local databases.
+At owner request, those eight public CC BY-SA 4.0 monthly GeoTIFFs are also
+tracked under `local_data/presentation/monthly/source/` so cloud deployments
+work without waiting for external downloads; all review databases, research
+datasets, and weights remain outside Git.
 Backups are under `backups/`, with
 SHA256 sidecars and per-member checksums. Restore into an empty directory with
 the matching checkout; never overwrite a running database. Logs and screenshots
