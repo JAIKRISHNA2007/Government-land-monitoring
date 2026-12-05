@@ -1,5 +1,9 @@
 # Local Codex handoff — Windows
 
+Latest presentation entry point: **Launch-Presentation.cmd**, localhost:8503.
+This uses the development `.venv` and separate presentation module/data root;
+the installed fallback is unchanged. [Current runbook](PRESENTATION_TODAY.md).
+
 Use a separate Git checkout for development, not the installed presentation app or original archives. The current working demo and its portable Python remain an independent rollback path. Only one agent writes this repo. Use local Codex with workspace-scoped approval-based permissions. If no clean checkout exists, run in PowerShell (Git authentication may prompt):
 ```powershell
 Set-Location "$HOME\Documents"

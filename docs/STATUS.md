@@ -1,4 +1,17 @@
 # Actual progress — new repository
+
+## Latest owner-prioritized delivery — 2026-12-05
+
+P1 interface improvements preserved and tested. Separate presentation mode is
+implemented at localhost:8503 via `Launch-Presentation.cmd`, with genuine SpaceNet
+monthly imagery, 346 reference-guided RGB-change candidates, interactive map and
+comparison, persistent inspection notes and offline HTML reports. No retraining,
+dependency changes or scientific gate changes. Core tests: 59 passed / 3 skipped;
+real-data presentation and original research UI checks passed. One explicit test
+review was backed up and removed; the delivered review queue is clean.
+[Delivery guide](PRESENTATION_TODAY.md) · [Evidence and limitations](reviews/P1-presentation.md).
+P1 GIS readiness, P2–P5 and outstanding M6–M8 gates remain open.
+
 M0 through M5 passed their research gates on Linux x64 on 2026-12-01. On 2026-12-02 the Linux prototype replayed the Amone Sentinel-2 pair with independently qualified Sentinel-1 evidence and abstained. The Amone cadastral reference remains quarantined because its CRS is undeclared. Method C detection, native Windows execution and authoritative local validation remain pending.
 
 | Module | State | Evidence |

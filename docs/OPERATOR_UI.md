@@ -1,5 +1,12 @@
 # Monitoring dashboard specification — planned, not implemented
 
+Update 2026-12-05: the owner-requested P1 interface now has Overview, Monitoring,
+Reports and Research, simple calendar replay and explicit missing-data states.
+The separate urgent presentation interface adds Inspections and uses genuine
+SpaceNet imagery. [Implemented scope and testing](reviews/P1-presentation.md).
+The specification below retains the long-term requirements; GIS import and
+verified public-land operation are not claimed complete.
+
 Goal: a nontechnical Panchayat user can understand data availability, changes requiring review and evidence in under a minute. Keep current Streamlit, Python, SQLite and local/offline design; no framework rewrite. Research remains the default and verified mode remains disabled until all eligibility gates pass.
 
 ## Navigation

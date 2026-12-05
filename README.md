@@ -22,6 +22,12 @@ The offline research prototype can replay and inspect the qualified Amone pair w
 
 ## Presentation package
 
+For today's separate customer demonstration, double-click **Launch-Presentation.cmd**
+and open **http://127.0.0.1:8503/**. See the [three-minute guide](docs/PRESENTATION_TODAY.md)
+and [actual verification](docs/reviews/P1-presentation.md). Uses genuine SpaceNet
+historical imagery, reference-guided change candidates, persistent inspections
+and downloadable reports. This is not validated live encroachment monitoring.
+
 See the [presentation guide](docs/PRESENTATION.md) for Windows setup, the Amone replay, the independently labelled benchmark, and the research freeze.
 
 ## Continue development locally (after presentation)
